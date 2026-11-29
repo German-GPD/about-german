@@ -30,18 +30,24 @@
 
 ### 🧩 Проекты в портфолио
 
-На сайте собраны собственные продукты и эксперименты с честно обозначенными статусами:
+На сайте собраны собственные продукты, эксперименты и инструменты. Статусы отделяют опубликованные версии от разработки и раннего планирования:
 
-- [School Calc](https://german-gpd.github.io/school-calc/) — веб-калькулятор школьных оценок.
-- [German OS Backup](https://german-gpd.github.io/German-OS-Backup/) — локальная утилита резервного копирования для Windows.
-- [ChatGPT Desktop](https://github.com/German-GPD/AI-Desktop-App-Chat-GPT) и [Claude Desktop](https://github.com/German-GPD/AI-Desktop-App-Claude) — отдельные Windows-приложения для официальных веб-сервисов.
+- [School Calc](https://german-gpd.github.io/school-calc/) — калькулятор школьных оценок: веб-версия и Android APK.
+- [German OS Backup](https://www.german-gpd.github.io/German-OS-Backup/) — локальная утилита резервного копирования для Windows.
+- [ChatGPT Desktop](https://github.com/German-GPD/AI-Desktop-App-Chat-GPT), [Claude Desktop](https://github.com/German-GPD/AI-Desktop-App-Claude) и [Telegram Desktop](https://github.com/German-GPD/Web-Desktop-App-Telegram) — отдельные Windows-приложения на базе официальных веб-сервисов.
 - [Cash Converter](https://german-gpd.github.io/Cash-Converter/) — конвертер валют, Bitcoin и золота.
-- [G_Tweaker](https://github.com/German-GPD/g_tweaker) — утилита настройки Windows в разработке.
+- [G_Tweaker](https://github.com/German-GPD/g_tweaker) — обратимые настройки Windows 10/11.
 - [Calculator](https://github.com/German-GPD/calculator) — веб- и Android-калькулятор.
 - [SuperLuxCalc](https://github.com/German-GPD/SuperLuxCalc) — коллекция калькуляторов на разных языках программирования.
-- You Daily — приватная концепция персональной ИИ-газеты на раннем этапе планирования.
+- [You Daily](https://github.com/German-GPD/you-daily) — приватный проект персональной ИИ-газеты на раннем этапе планирования.
 - [German'$ Games Library](https://german-gpd.github.io/german-games-library-/) — личный каталог игровой коллекции.
 - [AERO7 GRAM](https://github.com/German-GPD/aero7-gram) — ранняя разработка Telegram-клиента в стиле Windows 7 Aero.
+- [PDF Workspace](https://github.com/German-GPD/pdf-workspace) — приложение для чтения, поиска и аннотирования PDF; доступен ранний функциональный MVP.
+- [German'$ Device Tray Hub](https://github.com/German-GPD/device-try-hub) — проект Windows-утилиты для состояния подключения и батареи периферии; пока на стадии планирования.
+- [Fake GTA VI](https://github.com/German-GPD/fake-gta6) — компаньон Discord Rich Presence в эстетике Vice City.
+- [JetBrains Resource Hub](https://github.com/German-GPD/jetbra-hack) — справочник официальных ресурсов JetBrains и легальных вариантов доступа.
+
+На сайте также есть подборка сторонних программ из Telegram Resources. Она отделена от собственных проектов и не означает, что все перечисленные инструменты установлены или используются автором..
 
 ### 🧰 Стек
 

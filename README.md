@@ -33,7 +33,7 @@
 На сайте собраны собственные продукты, эксперименты и инструменты. Статусы отделяют опубликованные версии от разработки и раннего планирования:
 
 - [School Calc](https://german-gpd.github.io/school-calc/) — калькулятор школьных оценок: веб-версия и Android APK.
-- [German OS Backup](https://www.german-gpd.github.io/German-OS-Backup/) — локальная утилита резервного копирования для Windows.
+- [German OS Backup](https://german-gpd.github.io/German-OS-Backup/) — локальная утилита резервного копирования для Windows.
 - [ChatGPT Desktop](https://github.com/German-GPD/AI-Desktop-App-Chat-GPT), [Claude Desktop](https://github.com/German-GPD/AI-Desktop-App-Claude) и [Telegram Desktop](https://github.com/German-GPD/Web-Desktop-App-Telegram) — отдельные Windows-приложения на базе официальных веб-сервисов.
 - [Cash Converter](https://german-gpd.github.io/Cash-Converter/) — конвертер валют, Bitcoin и золота.
 - [G_Tweaker](https://github.com/German-GPD/g_tweaker) — обратимые настройки Windows 10/11.

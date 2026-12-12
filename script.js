@@ -8,19 +8,20 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=$(a.ge
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 const reveal=$$('.reveal');
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.12});reveal.forEach(el=>io.observe(el))}else reveal.forEach(el=>el.classList.add('is-visible'));
-const topNav=$('.topbar nav'),topNavLinks=topNav?$$('a[href^="#"]',topNav):[];
+const topNav=$('.topbar nav'),topNavLinks=topNav?$('a[href^="#"]',topNav):[];
 if(topNavLinks.length&&'IntersectionObserver'in window){
+ const navSections=[$('#top'),...topNavLinks.map(link=>$(link.getAttribute('href')))].filter(Boolean);
  const sectionObserver=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
    if(!entry.isIntersecting)return;
    topNavLinks.forEach(link=>{
-    const active=link.getAttribute('href')==='#'+entry.target.id;
+    const active=entry.target.id!=='top'&&link.getAttribute('href')==='#'+entry.target.id;
     link.classList.toggle('is-current',active);
     if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
    });
   });
  },{rootMargin:'-25% 0px -65% 0px',threshold:0});
- topNavLinks.forEach(link=>{const target=$(link.getAttribute('href'));if(target)sectionObserver.observe(target)});
+ navSections.forEach(section=>sectionObserver.observe(section));
 }
 const messages=['Я не торможу. Я загружаю следующий уровень реальности.','Пиксель к пикселю — и готов новый проект.','Сначала работает. Потом красиво. Потом идеально.','Мой план? Ещё один коммит.','Ошибки — это просто незапланированные функции.','Система стабильна. Почти.'];let messageIndex=0;
 $('#botSpeak')?.addEventListener('click',()=>{messageIndex=(messageIndex+1)%messages.length;const p=$('#robotMessage');p.animate?.([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:260,easing:'ease-out'});p.textContent=messages[messageIndex]});

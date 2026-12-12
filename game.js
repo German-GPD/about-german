@@ -40,7 +40,7 @@
     obstacles.forEach(drawCactus);
     drawDino(player.x,player.y,player.duck);
     particles.forEach(p=>pixel(p.x,p.y,3,3,p.color));
-    if(!started){ctx.fillStyle="#edf1e9";ctx.font="12px monospace";ctx.textAlign="center";ctx.fillText("НАЖМИ «НАЧАТЬ» ИЛИ ПРОБЕЛ",W/2,90);}
+    if(!started){ctx.fillStyle="#edf1e9";ctx.font="12px monospace";ctx.textAlign="center";ctx.fillText("НАЖМИ «НАЧАТЬ» ИЛИ КОСНИСЬ ПОЛЯ",W/2,90);}
     if(dead){ctx.fillStyle="#e48d80";ctx.font="bold 24px monospace";ctx.textAlign="center";ctx.fillText("ЗАБЕГ ОКОНЧЕН",W/2,90);ctx.fillStyle="#edf1e9";ctx.font="12px monospace";ctx.fillText("НАЖМИ ПОВТОРИТЬ И ПОПРОБУЙ ЕЩЁ",W/2,116);}
   }
   function reset() {
@@ -51,7 +51,7 @@
   }
   function jump() {
     if(!started||dead){reset();return;}
-    if(!running)return;
+    if(!running||player.duck)return;
     if(player.y>=ground-player.h-1){player.vy=-12.2;burst(player.x+12,ground-5);}
   }
   function burst(x,y){for(let i=0;i<7;i++)particles.push({x,y,vx:(Math.random()-.5)*4,vy:-Math.random()*3,color:i%2?"#b3a8ff":"#e9c17d",life:18});}
@@ -87,5 +87,20 @@
     if(e.code==="ArrowDown")player.duck=false;
   });
   muteButton.addEventListener("click",()=>{muted=!muted;muteButton.textContent=muted?"ЗВУК: ВЫКЛ":"ЗВУК: ВКЛ";muteButton.setAttribute("aria-pressed",String(!muted));if(!muted)sound();});
+  gameDetails?.addEventListener("toggle",()=>{
+    if(!gameDetails.open&&running){
+      running=false;cancelAnimationFrame(raf);raf=0;
+      statusEl.textContent="ПАУЗА — ЗАБЕГ СОХРАНЁН";
+      startButton.textContent="▶ ПРОДОЛЖИТЬ ЗАНОВО";
+      player.duck=false;
+    }
+  });
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden&&running){
+      running=false;cancelAnimationFrame(raf);raf=0;
+      statusEl.textContent="ПАУЗА — ВКЛАДКА СКРЫТА";
+      player.duck=false;
+    }
+  });
   drawScene();
 })();

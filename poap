@@ -1,0 +1,785 @@
+<html lang="en" class="dp-sm"><head>
+<meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://hokas.net/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"><style>:root{--hk-c-0b0b0c:#0b0b0c;--hk-c-0f0f10:#0f0f10;--hk-c-121213:#121213;--hk-c-161617:#161617;--hk-c-18181b:#18181b;--hk-c-1a1a1b:#1a1a1b;--hk-c-1b1b1d:#1b1b1d;--hk-c-1c1c1e:#1c1c1e;--hk-c-1e1e1f:#1e1e1f;--hk-c-1e1e20:#1e1e20;--hk-c-222225:#222225;--hk-c-262628:#262628;--hk-c-2a2a2c:#2a2a2c;--hk-c-2c2c2f:#2c2c2f;--hk-c-2e2e31:#2e2e31;--hk-c-333336:#333336;--hk-c-3d3d40:#3d3d40;--hk-c-44444a:#44444a;--hk-c-5c5c60:#5c5c60;--hk-c-66666a:#66666a;--hk-c-6b6b6f:#6b6b6f;--hk-c-77777b:#77777b;--hk-c-8a8a8d:#8a8a8d;--hk-c-9a9a9e:#9a9a9e;--hk-c-a2a2a6:#a2a2a6;--hk-c-c4c4c7:#c4c4c7;--hk-c-d4d4d6:#d4d4d6;--hk-c-d9d9db:#d9d9db;--hk-c-e4e4e4:#e4e4e4;--hk-c-f2f2f3:#f2f2f3;--hk-c-ffffff:#ffffff;--hk-scheme:dark;--hk-sh-a:1}html[data-theme="dark"]{--hk-scheme:dark}html[data-theme="light"]{--hk-c-0b0b0c:#f5f5f5;--hk-c-0f0f10:#ffffff;--hk-c-121213:#f3f3f3;--hk-c-161617:#efefef;--hk-c-18181b:#ececec;--hk-c-1a1a1b:#ebebeb;--hk-c-1b1b1d:#e8e8e8;--hk-c-1c1c1e:#e7e7e7;--hk-c-1e1e1f:#e6e6e6;--hk-c-1e1e20:#e6e6e6;--hk-c-222225:#e4e4e4;--hk-c-262628:#dddddd;--hk-c-2a2a2c:#d7d7d7;--hk-c-2c2c2f:#d4d4d4;--hk-c-2e2e31:#d1d1d1;--hk-c-333336:#cacaca;--hk-c-3d3d40:#bababa;--hk-c-44444a:#aeaeae;--hk-c-5c5c60:#858585;--hk-c-66666a:#757575;--hk-c-6b6b6f:#727272;--hk-c-77777b:#6b6b6b;--hk-c-8a8a8d:#5e5e5e;--hk-c-9a9a9e:#525252;--hk-c-a2a2a6:#4c4c4c;--hk-c-c4c4c7:#313131;--hk-c-d4d4d6:#242424;--hk-c-d9d9db:#202020;--hk-c-e4e4e4:#181818;--hk-c-f2f2f3:#0f0f0f;--hk-c-ffffff:#090909;--hk-scheme:light;--hk-sh-a:.3}@media (prefers-color-scheme:light){html[data-theme="system"]{--hk-c-0b0b0c:#f5f5f5;--hk-c-0f0f10:#ffffff;--hk-c-121213:#f3f3f3;--hk-c-161617:#efefef;--hk-c-18181b:#ececec;--hk-c-1a1a1b:#ebebeb;--hk-c-1b1b1d:#e8e8e8;--hk-c-1c1c1e:#e7e7e7;--hk-c-1e1e1f:#e6e6e6;--hk-c-1e1e20:#e6e6e6;--hk-c-222225:#e4e4e4;--hk-c-262628:#dddddd;--hk-c-2a2a2c:#d7d7d7;--hk-c-2c2c2f:#d4d4d4;--hk-c-2e2e31:#d1d1d1;--hk-c-333336:#cacaca;--hk-c-3d3d40:#bababa;--hk-c-44444a:#aeaeae;--hk-c-5c5c60:#858585;--hk-c-66666a:#757575;--hk-c-6b6b6f:#727272;--hk-c-77777b:#6b6b6b;--hk-c-8a8a8d:#5e5e5e;--hk-c-9a9a9e:#525252;--hk-c-a2a2a6:#4c4c4c;--hk-c-c4c4c7:#313131;--hk-c-d4d4d6:#242424;--hk-c-d9d9db:#202020;--hk-c-e4e4e4:#181818;--hk-c-f2f2f3:#0f0f0f;--hk-c-ffffff:#090909;--hk-scheme:light;--hk-sh-a:.3}}html{color-scheme:var(--hk-scheme)}:is(.term,.term-shell-wrap,.cs-card #console-output,.idterm-wrap){--hk-c-0b0b0c:#0b0b0c;--hk-c-0f0f10:#0f0f10;--hk-c-121213:#121213;--hk-c-161617:#161617;--hk-c-18181b:#18181b;--hk-c-1a1a1b:#1a1a1b;--hk-c-1b1b1d:#1b1b1d;--hk-c-1c1c1e:#1c1c1e;--hk-c-1e1e1f:#1e1e1f;--hk-c-1e1e20:#1e1e20;--hk-c-222225:#222225;--hk-c-262628:#262628;--hk-c-2a2a2c:#2a2a2c;--hk-c-2c2c2f:#2c2c2f;--hk-c-2e2e31:#2e2e31;--hk-c-333336:#333336;--hk-c-3d3d40:#3d3d40;--hk-c-44444a:#44444a;--hk-c-5c5c60:#5c5c60;--hk-c-66666a:#66666a;--hk-c-6b6b6f:#6b6b6f;--hk-c-77777b:#77777b;--hk-c-8a8a8d:#8a8a8d;--hk-c-9a9a9e:#9a9a9e;--hk-c-a2a2a6:#a2a2a6;--hk-c-c4c4c7:#c4c4c7;--hk-c-d4d4d6:#d4d4d6;--hk-c-d9d9db:#d9d9db;--hk-c-e4e4e4:#e4e4e4;--hk-c-f2f2f3:#f2f2f3;--hk-c-ffffff:#ffffff;--hk-scheme:dark;--hk-sh-a:1;--hk-panel:var(--hk-c-0f0f10);--hk-panel-head:var(--hk-c-0d0d0e);--hk-input:var(--hk-c-0d0d0e);--hk-line:var(--hk-c-232324);--hk-line-soft:var(--hk-c-1e1e1f);--hk-line-strong:var(--hk-c-2a2a2c);--hk-line-hover:var(--hk-c-3a3a3c);--hk-text:var(--hk-c-e4e4e4);--hk-muted:var(--hk-c-777777);--hk-ok:var(--hk-c-4caf6c);--hk-warn:var(--hk-c-d9a441);--hk-err:var(--hk-c-e05252);--hk-gold:var(--hk-c-e4c67a);color-scheme:dark}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){var d=document.documentElement,n=navigator,c=n.connection||{},m=window.matchMedia;
+var lite=(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||c.saveData||/(^|-)2g$/.test(c.effectiveType||'');
+if(lite)d.classList.add('dp-lite');})();
+</script>
+<title>Free Discord Bot, Telegram Bot &amp; Cloud App Hosting | HOKAS</title>
+<meta name="description" content="Free container hosting for Discord, Telegram &amp; WhatsApp bots, Python, Node.js and PHP+MySQL apps — no ads, no card, 3 free servers, 24/7 plans from $1/mo.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://hokas.net/">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="application-name" content="HOKAS">
+<link rel="icon" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/hokas.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HOKAS">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://hokas.net/">
+<meta property="og:title" content="Free Discord Bot, Telegram Bot &amp; Cloud App Hosting | HOKAS">
+<meta property="og:description" content="Free container hosting for Discord, Telegram &amp; WhatsApp bots, Python, Node.js and PHP+MySQL apps — no ads, no card, 3 free servers, 24/7 plans from $1/mo.">
+<meta property="og:image" content="https://hokas.net/assets/img/og-hokas.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HOKAS - free Discord bot and Telegram bot hosting, Node.js, Python and PHP apps">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Discord Bot, Telegram Bot &amp; Cloud App Hosting | HOKAS">
+<meta name="twitter:description" content="Free container hosting for Discord, Telegram &amp; WhatsApp bots, Python, Node.js and PHP+MySQL apps — no ads, no card, 3 free servers, 24/7 plans from $1/mo.">
+<meta name="twitter:image" content="https://hokas.net/assets/img/og-hokas.png">
+<meta name="twitter:image:alt" content="HOKAS - free Discord bot and Telegram bot hosting, Node.js, Python and PHP apps">
+<meta property="og:updated_time" content="2026-12-10T12:38:23+03:00">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="https://hokas.net/llms.txt">
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/assets/fonts/inter-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/assets/fonts/inter-latin-ext-600-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hokas.net/#org","name":"HOKAS","alternateName":["HOKAS Hosting","HOKAS Cloud","HOKAS Bot Hosting","hokas.net"],"legalName":"OVVA İLERİ TEKNOLOJİ YAZILIM SANAYİ VE TİCARET LİMİTED ŞİRKETİ","disambiguatingDescription":"Cloud container, bot and web hosting platform for developers at hokas.net (independent technology company, not affiliated with HOKA athletic footwear).","url":"https://hokas.net/","logo":{"@type":"ImageObject","@id":"https://hokas.net/#logo","url":"https://hokas.net/assets/img/hokas.png","width":84,"height":84,"caption":"HOKAS"},"image":{"@id":"https://hokas.net/#logo"},"description":"HOKAS is a cloud container hosting platform for simple, mid-scale, and professional production Discord bots, Telegram bots, WhatsApp bots, static and PHP websites, Uptime Kuma, and Node.js, Python, PHP, Bun, Java, C# and Rust apps — offering a free plan (no ads, no credit card) and 24/7 production plans up to 4 vCPU and 6 GB RAM with DDoS protection and automated backups.","areaServed":"Worldwide","knowsAbout":["Discord Bot Hosting","Telegram Bot Hosting","WhatsApp Bot Hosting","Professional \u0026 Production Bot Hosting","Free Cloud Hosting","Node.js Hosting","Python Hosting","FastAPI and Flask Hosting","PHP and MySQL Hosting","Static Website Hosting","Uptime Kuma Hosting","Model Context Protocol (MCP)"],"email":"info@hokas.net","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"info@hokas.net","url":"https://hokas.net/contact","availableLanguage":["English","Turkish"]}],"sameAs":["https://discord.gg/qu9DNHckFu","https://t.me/hokasnet","https://www.trustpilot.com/review/hokas.net"]},{"@type":"WebSite","@id":"https://hokas.net/#website","url":"https://hokas.net/","name":"HOKAS","inLanguage":["en","tr"],"publisher":{"@id":"https://hokas.net/#org"}},{"@type":"WebPage","@id":"https://hokas.net/#webpage","url":"https://hokas.net/","name":"Free Discord Bot, Telegram Bot \u0026 Cloud App Hosting | HOKAS","inLanguage":"en","isPartOf":{"@id":"https://hokas.net/#website"},"publisher":{"@id":"https://hokas.net/#org"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://hokas.net/assets/img/og-hokas.png"},"description":"Free container hosting for Discord, Telegram \u0026 WhatsApp bots, Python, Node.js and PHP+MySQL apps — no ads, no card, 3 free servers, 24/7 plans from $1/mo.","dateModified":"2026-12-10T12:38:23+03:00","about":{"@id":"https://hokas.net/#org"}},{"@type":"WebApplication","@id":"https://hokas.net/#app","name":"HOKAS","url":"https://hokas.net/","description":"Cloud container hosting for simple, mid-scale, and professional production Discord, Telegram, and WhatsApp bots plus Node.js, Python, PHP, Bun, Java, C# and Rust apps with a live console, file manager, automated backups, and free subdomain.","applicationCategory":"DeveloperApplication","applicationSubCategory":"Web hosting","operatingSystem":"Web","isAccessibleForFree":true,"featureList":["Live console","File manager","Browser terminal","GitHub deploy","Environment variables","MySQL databases","Automated backups","Team collaboration","Free subdomain","Unmetered bandwidth","Model Context Protocol (MCP) API","DDoS protection on paid plans"],"image":"https://hokas.net/assets/img/og-hokas.png","publisher":{"@id":"https://hokas.net/#org"},"provider":{"@id":"https://hokas.net/#org"},"offers":[{"@type":"Offer","name":"Free (Monthly)","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","description":"0.3 CPU, 256 MB RAM, 512 MB disk, unmetered bandwidth, no credit card, no expiry","url":"https://hokas.net/sign-up"},{"@type":"Offer","name":"Starter (Monthly)","price":"1","priceCurrency":"USD","availability":"https://schema.org/InStock","description":"1.0 CPU, 1 GB RAM, 5 GB disk, unmetered bandwidth, premium features, DDoS protection, billed monthly","url":"https://hokas.net/sign-up"},{"@type":"Offer","name":"Standard (Monthly)","price":"2","priceCurrency":"USD","availability":"https://schema.org/InStock","description":"2.0 CPU, 2 GB RAM, 8 GB disk, unmetered bandwidth, premium features, DDoS protection, billed monthly","url":"https://hokas.net/sign-up"},{"@type":"Offer","name":"Plus (Monthly)","price":"3","priceCurrency":"USD","availability":"https://schema.org/InStock","description":"3.0 CPU, 3 GB RAM, 12 GB disk, unmetered bandwidth, premium features, DDoS protection, billed monthly","url":"https://hokas.net/sign-up"},{"@type":"Offer","name":"Pro (Monthly)","price":"4","priceCurrency":"USD","availability":"https://schema.org/InStock","description":"4.0 CPU, 4 GB RAM, 16 GB disk, unmetered bandwidth, premium features, DDoS protection, billed monthly","url":"https://hokas.net/sign-up"},{"@type":"Offer","name":"Max (Monthly)","price":"6","priceCurrency":"USD","availability":"https://schema.org/InStock","description":"4.0 CPU, 6 GB RAM, 20 GB disk, unmetered bandwidth, premium features, DDoS protection, billed monthly","url":"https://hokas.net/sign-up"},{"@type":"Offer","name":"Starter (Yearly)","price":"10","priceCurrency":"USD","availability":"https://schema.org/InStock","description":"1.0 CPU, 1 GB RAM, 5 GB disk, unmetered bandwidth, premium features, DDoS protection, billed yearly","url":"https://hokas.net/sign-up"},{"@type":"Offer","name":"Standard (Yearly)","price":"20","priceCurrency":"USD","availability":"https://schema.org/InStock","description":"2.0 CPU, 2 GB RAM, 8 GB disk, unmetered bandwidth, premium features, DDoS protection, billed yearly","url":"https://hokas.net/sign-up"},{"@type":"Offer","name":"Plus (Yearly)","price":"30","priceCurrency":"USD","availability":"https://schema.org/InStock","description":"3.0 CPU, 3 GB RAM, 12 GB disk, unmetered bandwidth, premium features, DDoS protection, billed yearly","url":"https://hokas.net/sign-up"},{"@type":"Offer","name":"Pro (Yearly)","price":"40","priceCurrency":"USD","availability":"https://schema.org/InStock","description":"4.0 CPU, 4 GB RAM, 16 GB disk, unmetered bandwidth, premium features, DDoS protection, billed yearly","url":"https://hokas.net/sign-up"},{"@type":"Offer","name":"Max (Yearly)","price":"60","priceCurrency":"USD","availability":"https://schema.org/InStock","description":"4.0 CPU, 6 GB RAM, 20 GB disk, unmetered bandwidth, premium features, DDoS protection, billed yearly","url":"https://hokas.net/sign-up"},{"@type":"Offer","name":"Promo (Promo)","price":"5","priceCurrency":"USD","availability":"https://schema.org/InStock","description":"0.5 CPU, 512 MB RAM, 1 GB disk, unmetered bandwidth, premium features, DDoS protection, billed yearly","url":"https://hokas.net/sign-up"},{"@type":"Offer","name":"Promo (Promo)","price":"3","priceCurrency":"USD","availability":"https://schema.org/InStock","description":"1.0 CPU, 512 MB RAM, 1 GB disk, unmetered bandwidth, premium features, DDoS protection, billed quarterly","url":"https://hokas.net/sign-up"}]},{"@type":"FAQPage","@id":"https://hokas.net/#faq","mainEntity":[{"@type":"Question","name":"Is HOKAS free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The free plan has no ads, requires no credit card, and offers unlimited total uptime — you simply extend the renewal timer with a quick human verification. Paid plans with more resources and unattended 24/7 uptime are optional."}},{"@type":"Question","name":"Which runtimes can I deploy?","acceptedAnswer":{"@type":"Answer","text":"Node.js, Python, PHP, Bun, Java, C# and Rust. Pick a runtime when you create a server and switch whenever you need."}},{"@type":"Question","name":"What does the free plan include?","acceptedAnswer":{"@type":"Answer","text":"The free plan includes 0.3 vCPU, 256 MB RAM, 512 MB disk, 3 free server slots and a free subdomain. It runs the same console, file manager and subdomain as paid plans."}},{"@type":"Question","name":"Can I host a Discord or Telegram bot?","acceptedAnswer":{"@type":"Answer","text":"Yes, including on the free plan. Bots and background workers run in their own container with a live console and file manager. They do not need a public URL. Libraries such as discord.js, discord.py, Telegraf and python-telegram-bot all work. See Discord bot hosting and Telegram bot hosting."}},{"@type":"Question","name":"Is there free Discord bot hosting and free Telegram bot hosting?","acceptedAnswer":{"@type":"Answer","text":"Yes. The free plan has 0.3 vCPU, 256 MB RAM and 512 MB disk per server, with no credit card and no ads. Free servers have unlimited total uptime when you extend the renewal timer with a quick human verification. For unattended 24/7 uptime without manual renewals, the cheapest paid plan is $1 per month. More on free bot hosting and cheap bot hosting."}},{"@type":"Question","name":"Can I host a static website or a PHP website?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick the Static Site or PHP Server type when you create a server. Both get a free subdomain on subhub.tr, a file manager and a live console, and PHP sites can use the built-in MySQL. See static website hosting and PHP hosting."}},{"@type":"Question","name":"Can I run Uptime Kuma?","acceptedAnswer":{"@type":"Answer","text":"Yes. Uptime Kuma, the self-hosted uptime monitoring tool, is available as a ready-made server type, so you can monitor your sites and bots and publish a status page. See Uptime Kuma hosting."}},{"@type":"Question","name":"Can Uptime Kuma send alerts to Telegram?","acceptedAnswer":{"@type":"Answer","text":"Yes. Uptime Kuma has a built-in Telegram notification: create a bot with @BotFather, then enter the bot token and your chat ID in Uptime Kuma's notification settings and attach it to your monitors. On HOKAS you can run Uptime Kuma as a ready-made server, see Uptime Kuma hosting, and host your own bot next to it with Telegram bot hosting."}},{"@type":"Question","name":"Where can I get Discord bots for free?","acceptedAnswer":{"@type":"Answer","text":"HOKAS is a hosting service, not a directory of ready-made bots: you bring a bot (your own code or an open-source one) and run it here for free, with no credit card. Create a server, upload the files or deploy from GitHub, set the token as an environment variable and start it from the live console. Start with free bot hosting or Discord bot hosting."}},{"@type":"Question","name":"What is the cheapest paid hosting plan?","acceptedAnswer":{"@type":"Answer","text":"Starter is $1 per month or $10 per year, with 1 vCPU, 1 GB RAM and 5 GB disk. Promo plans start at $3 per quarter. Bandwidth is unmetered on every plan."}},{"@type":"Question","name":"Do I get a URL for my app?","acceptedAnswer":{"@type":"Answer","text":"Every server gets a free subdomain on subhub.tr, so web apps and APIs are reachable on a public URL right after deploy."}},{"@type":"Question","name":"Do I need SSH to manage my server?","acceptedAnswer":{"@type":"Answer","text":"No. Start, stop and watch output in the live console, edit files in the browser file manager, and run commands in the WebSocket terminal."}},{"@type":"Question","name":"Is there a bandwidth limit?","acceptedAnswer":{"@type":"Answer","text":"No. Bandwidth is unmetered on every plan, including the free plan."}},{"@type":"Question","name":"How does HOKAS compare to Render, Replit, Wispbyte and Pella.app for bot hosting?","acceptedAnswer":{"@type":"Answer","text":"Unlike Render and Replit (whose free web tiers spin down on HTTP inactivity), HOKAS runs persistent background containers that stay connected to Discord, Telegram and WhatsApp WebSockets. You get up to 3 free servers (0.3 vCPU, 256 MB RAM each), no ads, built-in MySQL, a free HTTPS subdomain, and a $1/month 24/7 upgrade. Compare specs in Discord bot hosting alternatives, discord.js hosting, discord.py hosting, WhatsApp bot hosting and Python FastAPI \u0026 Flask hosting."}},{"@type":"Question","name":"How much do paid plans cost?","acceptedAnswer":{"@type":"Answer","text":"Paid plans run from $1 to $6 per month, or $10 to $60 per year, depending on the CPU, RAM and disk you pick. Promo plans start at $3 per quarter or $5 per year. Every paid plan includes premium features and DDoS protection."}}]}]}</script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+var _hkConsent=false;try{_hkConsent=localStorage.getItem('hokas_cookie_consent')==='accepted';}catch(e){}
+gtag('consent','default',{analytics_storage:_hkConsent?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
+gtag('js',new Date());gtag('config','G-MHLHMJS8JV');
+</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-MHLHMJS8JV"></script>
+<link rel="stylesheet" href="/assets/css/home.css?v=1796664513">
+</head>
+<body class="dp dp-js">
+<div class="dp-prog" id="dpProg" style="transform: scaleX(0.0256759);"></div>
+
+<div class="dp-promo" role="region" aria-label="New customer offer">
+  <div class="dp-wrap dp-promo-in">
+    <span class="dp-promo-badge">20% OFF</span>
+    <span>New to HOKAS? Get 20% off your first order with code</span>
+    <button type="button" class="dp-promo-code" id="dpPromoCode" data-code="WELCOME20" title="Copy coupon code">WELCOME20</button>
+    <a href="/store" class="dp-promo-link">Claim offer →</a>
+  </div>
+</div>
+
+<header class="dp-nav sc" id="dpNav">
+  <div class="dp-wrap">
+    <a href="/" class="dp-logo"><img src="/assets/img/hokas-52.webp" alt="" width="28" height="28">HOKAS</a>
+    <nav class="dp-links" aria-label="Main">
+      <a href="https://docs.hokas.net">Docs</a>
+      <a href="/store">Store</a>
+      <a href="#faq">FAQ</a>
+      <a href="#pricing">Pricing</a>
+      <a href="/free-hosting">Free Hosting</a>
+      <a href="https://discord.gg/qu9DNHckFu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"></path></svg>Discord</a>
+    </nav>
+    <div class="dp-act">
+      <a href="/sign-in" class="dp-in">Sign in</a>
+      <a href="/sign-up" class="dp-btn dp-btn-primary">Start for free</a>
+      <button type="button" class="dp-burger" id="dpBurger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="dp-mnav" id="dpMnav" aria-label="Mobile">
+    <a href="https://docs.hokas.net">Docs</a>
+      <a href="/store">Store</a>
+    <a href="#faq">FAQ</a>
+    <a href="#pricing">Pricing</a>
+    <a href="/free-hosting">Free Hosting</a>
+    <a href="https://discord.gg/qu9DNHckFu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px;margin-right:8px" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"></path></svg>Discord</a>
+    <a href="/sign-in">Sign in</a>
+  </nav>
+</header>
+
+<main>
+  <section class="dp-hero" id="dpHero">
+    <div class="dp-hero-bg" aria-hidden="true"><i style="--gx: 475px; --gy: 665px;" class=""></i><b style="--hx: 475px; --hy: 665px;"></b></div>
+    <div class="dp-wrap">
+      <div class="dp-hero-grid">
+      <div class="dp-hero-txt">
+      <h1><span class="dp-h1-kw">Free bot hosting for Discord &amp; Telegram</span><span class="g">Deploy</span> <span class="dp-rot" id="dpRot" aria-label="Node.js" style="transition: width 0.5s cubic-bezier(0.22, 0.61, 0.36, 1); width: 67px;"><span class="g">Node.js</span><span class="g">Python</span><span class="g">PHP</span><span class="g">Bun</span><span class="g">Java</span><span class="g on">C#</span><span class="g">Rust</span><span class="g" aria-hidden="true" style="position: absolute; left: 0px; top: 0px; visibility: hidden; opacity: 1; transform: none; filter: none; white-space: nowrap; pointer-events: none;">Node.js</span><span class="g" aria-hidden="true" style="position: absolute; left: 0px; top: 0px; visibility: hidden; opacity: 1; transform: none; filter: none; white-space: nowrap; pointer-events: none;">Python</span><span class="g" aria-hidden="true" style="position: absolute; left: 0px; top: 0px; visibility: hidden; opacity: 1; transform: none; filter: none; white-space: nowrap; pointer-events: none;">PHP</span><span class="g" aria-hidden="true" style="position: absolute; left: 0px; top: 0px; visibility: hidden; opacity: 1; transform: none; filter: none; white-space: nowrap; pointer-events: none;">Bun</span><span class="g" aria-hidden="true" style="position: absolute; left: 0px; top: 0px; visibility: hidden; opacity: 1; transform: none; filter: none; white-space: nowrap; pointer-events: none;">Java</span><span class="g" aria-hidden="true" style="position: absolute; left: 0px; top: 0px; visibility: hidden; opacity: 1; transform: none; filter: none; white-space: nowrap; pointer-events: none;">C#</span><span class="g" aria-hidden="true" style="position: absolute; left: 0px; top: 0px; visibility: hidden; opacity: 1; transform: none; filter: none; white-space: nowrap; pointer-events: none;">Rust</span></span><br><span class="g">Go live in seconds.</span></h1>
+      <p class="dp-sub">Free <a href="/discord-bot-hosting" style="text-decoration:underline;text-underline-offset:3px">Discord bot hosting</a> and <a href="/telegram-bot-hosting" style="text-decoration:underline;text-underline-offset:3px">Telegram bot hosting</a>, plus cheap Node.js, Python, PHP, Bun, Java, C# and Rust apps, APIs and workers. Pick a runtime, deploy, and get a URL with a live console and file manager built in.</p>
+      <div class="dp-actions">
+        <a href="/sign-up" class="dp-btn dp-btn-primary dp-btn-lg">Start deploying <span class="ar">→</span></a>
+        <a href="https://docs.hokas.net" class="dp-btn dp-btn-lg">Read the docs</a>
+      </div>
+      <p class="dp-note">Paid plans are optional. The free plan never expires.</p>
+      <a href="https://www.trustpilot.com/review/hokas.net" target="_blank" rel="noopener" class="dp-trust">Read our reviews on <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6L12 2z"></path></svg><strong>Trustpilot</strong></a>
+
+      </div>
+      <div class="dp-shot" aria-label="Example deployment">
+        <div class="dp-shot-bar"><i></i><i></i><i></i><span class="dp-shot-url dp-mono">hokas.net/dashboard/main</span></div>
+        <div class="dp-shot-body">
+          <div class="dp-log dp-mono done" id="dpLog" aria-live="polite">
+            <span class="l cmd show">hokas deploy --image node</span>
+            <span class="l show">Container created<span class="t">0.4s</span></span>
+            <span class="l show">Dependencies installed<span class="t">1.8s</span></span>
+            <span class="l show">Build finished<span class="t">3.1s</span></span>
+            <span class="l show">Subdomain assigned</span>
+            <span class="l live show">Live at <a href="/sign-up">myapp.subhub.tr</a></span>
+            <span class="l cmdline show"><span style="color:var(--dp-dim)">$</span><span class="dp-caret"></span></span>
+            <svg class="dp-iso live" id="dpIso" viewBox="36 20 188 196" role="img" aria-label="Deploy stack: runtime, container and URL"><g class="s base on"><path class="f t" d="M130,108 L214,150 L130,192 L46,150 Z"></path><path class="f" d="M46,150 L130,192 L130,206 L46,164 Z"></path><path class="f" d="M130,192 L214,150 L214,164 L130,206 Z"></path></g><path class="k lb lb-k base on" d="M218,150 H230"></path><text class="lb base on" x="236" y="154">node 20</text><g class="s mid on"><path class="f t" d="M130,68 L214,110 L130,152 L46,110 Z"></path><path class="f" d="M46,110 L130,152 L130,166 L46,124 Z"></path><path class="f" d="M130,152 L214,110 L214,124 L130,166 Z"></path></g><path class="k lb lb-k mid on" d="M218,110 H230"></path><text class="lb mid on" x="236" y="114">container</text><g class="s top on live"><path class="f t" d="M130,28 L214,70 L130,112 L46,70 Z"></path><path class="f" d="M46,70 L130,112 L130,126 L46,84 Z"></path><path class="f" d="M130,112 L214,70 L214,84 L130,126 Z"></path></g><path class="k lb lb-k top on" d="M218,70 H230"></path><text class="lb top on live" x="236" y="74">myapp.subhub.tr</text><circle class="pk" cx="130" cy="146" r="2"></circle><circle class="pk" cx="130" cy="146" r="2"></circle><circle class="pk" cx="130" cy="146" r="2"></circle></svg>
+          </div>
+          <div class="dp-svc">
+            <div class="dp-svc-row"><span class="dp-svc-name"><img src="/assets/img/nodejs.webp" alt="" width="18" height="18" loading="lazy" decoding="async">myapp</span><span class="dp-status" id="dpStatus"><span class="dp-dot"></span><span id="dpStatusTxt">Running</span></span></div>
+            <div class="dp-pipe" id="dpPipe"><div class="on"><i></i>Build</div><div class="on"><i></i>Deploy</div><div class="on"><i></i>Live</div></div>
+            <div><div class="dp-svc-row"><span>CPU</span><span class="dp-mono" id="dpCpuT">0.18 vCPU</span></div><div class="dp-meter"><span id="dpCpuB" style="width: 18%;"></span></div></div>
+            <div><div class="dp-svc-row"><span>Memory</span><span class="dp-mono" id="dpMemT">83 / 256 MB</span></div><div class="dp-meter"><span id="dpMemB" style="width: 32%;"></span></div></div>
+            <div><div class="dp-svc-row"><span>Disk</span><span class="dp-mono">120 / 512 MB</span></div><div class="dp-meter"><span style="width:23%"></span></div></div>
+            <div><div class="dp-svc-row"><span>Requests</span><span class="dp-mono" id="dpReq">282 / min</span></div>
+              <svg class="dp-spark" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path class="a" id="dpSparkA" d="M0.0,9.9 L10.5,18.0 L21.1,24.5 L31.6,20.4 L42.1,15.9 L52.6,10.3 L63.2,9.4 L73.7,19.0 L84.2,26.2 L94.7,9.0 L105.3,21.1 L115.8,14.8 L126.3,7.4 L136.8,9.9 L147.4,21.9 L157.9,18.9 L168.4,12.8 L178.9,18.3 L189.5,23.3 L200.0,29.3 L200,36 L0,36 Z"></path><path id="dpSpark" d="M0.0,9.9 L10.5,18.0 L21.1,24.5 L31.6,20.4 L42.1,15.9 L52.6,10.3 L63.2,9.4 L73.7,19.0 L84.2,26.2 L94.7,9.0 L105.3,21.1 L115.8,14.8 L126.3,7.4 L136.8,9.9 L147.4,21.9 L157.9,18.9 L168.4,12.8 L178.9,18.3 L189.5,23.3 L200.0,29.3"></path></svg></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="dp-mq" aria-label="Supported runtimes and tools">
+    <div class="dp-mq-track" id="dpMq">
+            <div class="dp-mq-group">
+                  <span class="dp-mq-item"><img src="/assets/img/nodejs.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Node.js</span><span class="dp-mq-item"><img src="/assets/img/sm/python.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Python</span><span class="dp-mq-item"><img src="/assets/img/sm/php.webp" alt="" width="22" height="12" loading="lazy" decoding="async">PHP</span><span class="dp-mq-item"><img src="/assets/img/sm/bun.webp" alt="" width="22" height="19" loading="lazy" decoding="async">Bun</span><span class="dp-mq-item"><img src="/assets/img/sm/java.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Java</span><span class="dp-mq-item"><img src="/assets/img/sm/csharp.webp" alt="" width="19" height="22" loading="lazy" decoding="async">C#</span><span class="dp-mq-item"><img src="/assets/img/sm/rust.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Rust</span>          <span class="dp-mq-item"><img src="/assets/img/sm/mysql.webp" alt="" width="22" height="15" loading="lazy" decoding="async">MySQL</span><span class="dp-mq-item"><img src="/assets/img/sm/visual-studio-code.webp" alt="" width="22" height="22" loading="lazy" decoding="async">VS Code</span><span class="dp-mq-item"><img src="/assets/img/sm/filebrowser.webp" alt="" width="22" height="22" loading="lazy" decoding="async">File Browser</span><span class="dp-mq-item"><img src="/assets/img/discord.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Discord</span><span class="dp-mq-item"><img src="/assets/img/sm/telegram.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Telegram</span>                  <span class="dp-mq-item"><img src="/assets/img/nodejs.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Node.js</span><span class="dp-mq-item"><img src="/assets/img/sm/python.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Python</span><span class="dp-mq-item"><img src="/assets/img/sm/php.webp" alt="" width="22" height="12" loading="lazy" decoding="async">PHP</span><span class="dp-mq-item"><img src="/assets/img/sm/bun.webp" alt="" width="22" height="19" loading="lazy" decoding="async">Bun</span><span class="dp-mq-item"><img src="/assets/img/sm/java.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Java</span><span class="dp-mq-item"><img src="/assets/img/sm/csharp.webp" alt="" width="19" height="22" loading="lazy" decoding="async">C#</span><span class="dp-mq-item"><img src="/assets/img/sm/rust.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Rust</span>          <span class="dp-mq-item"><img src="/assets/img/sm/mysql.webp" alt="" width="22" height="15" loading="lazy" decoding="async">MySQL</span><span class="dp-mq-item"><img src="/assets/img/sm/visual-studio-code.webp" alt="" width="22" height="22" loading="lazy" decoding="async">VS Code</span><span class="dp-mq-item"><img src="/assets/img/sm/filebrowser.webp" alt="" width="22" height="22" loading="lazy" decoding="async">File Browser</span><span class="dp-mq-item"><img src="/assets/img/discord.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Discord</span><span class="dp-mq-item"><img src="/assets/img/sm/telegram.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Telegram</span>                  <span class="dp-mq-item"><img src="/assets/img/nodejs.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Node.js</span><span class="dp-mq-item"><img src="/assets/img/sm/python.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Python</span><span class="dp-mq-item"><img src="/assets/img/sm/php.webp" alt="" width="22" height="12" loading="lazy" decoding="async">PHP</span><span class="dp-mq-item"><img src="/assets/img/sm/bun.webp" alt="" width="22" height="19" loading="lazy" decoding="async">Bun</span><span class="dp-mq-item"><img src="/assets/img/sm/java.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Java</span><span class="dp-mq-item"><img src="/assets/img/sm/csharp.webp" alt="" width="19" height="22" loading="lazy" decoding="async">C#</span><span class="dp-mq-item"><img src="/assets/img/sm/rust.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Rust</span>          <span class="dp-mq-item"><img src="/assets/img/sm/mysql.webp" alt="" width="22" height="15" loading="lazy" decoding="async">MySQL</span><span class="dp-mq-item"><img src="/assets/img/sm/visual-studio-code.webp" alt="" width="22" height="22" loading="lazy" decoding="async">VS Code</span><span class="dp-mq-item"><img src="/assets/img/sm/filebrowser.webp" alt="" width="22" height="22" loading="lazy" decoding="async">File Browser</span><span class="dp-mq-item"><img src="/assets/img/discord.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Discord</span><span class="dp-mq-item"><img src="/assets/img/sm/telegram.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Telegram</span>              </div>
+            <div class="dp-mq-group" aria-hidden="true">
+                  <span class="dp-mq-item"><img src="/assets/img/nodejs.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Node.js</span><span class="dp-mq-item"><img src="/assets/img/sm/python.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Python</span><span class="dp-mq-item"><img src="/assets/img/sm/php.webp" alt="" width="22" height="12" loading="lazy" decoding="async">PHP</span><span class="dp-mq-item"><img src="/assets/img/sm/bun.webp" alt="" width="22" height="19" loading="lazy" decoding="async">Bun</span><span class="dp-mq-item"><img src="/assets/img/sm/java.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Java</span><span class="dp-mq-item"><img src="/assets/img/sm/csharp.webp" alt="" width="19" height="22" loading="lazy" decoding="async">C#</span><span class="dp-mq-item"><img src="/assets/img/sm/rust.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Rust</span>          <span class="dp-mq-item"><img src="/assets/img/sm/mysql.webp" alt="" width="22" height="15" loading="lazy" decoding="async">MySQL</span><span class="dp-mq-item"><img src="/assets/img/sm/visual-studio-code.webp" alt="" width="22" height="22" loading="lazy" decoding="async">VS Code</span><span class="dp-mq-item"><img src="/assets/img/sm/filebrowser.webp" alt="" width="22" height="22" loading="lazy" decoding="async">File Browser</span><span class="dp-mq-item"><img src="/assets/img/discord.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Discord</span><span class="dp-mq-item"><img src="/assets/img/sm/telegram.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Telegram</span>                  <span class="dp-mq-item"><img src="/assets/img/nodejs.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Node.js</span><span class="dp-mq-item"><img src="/assets/img/sm/python.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Python</span><span class="dp-mq-item"><img src="/assets/img/sm/php.webp" alt="" width="22" height="12" loading="lazy" decoding="async">PHP</span><span class="dp-mq-item"><img src="/assets/img/sm/bun.webp" alt="" width="22" height="19" loading="lazy" decoding="async">Bun</span><span class="dp-mq-item"><img src="/assets/img/sm/java.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Java</span><span class="dp-mq-item"><img src="/assets/img/sm/csharp.webp" alt="" width="19" height="22" loading="lazy" decoding="async">C#</span><span class="dp-mq-item"><img src="/assets/img/sm/rust.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Rust</span>          <span class="dp-mq-item"><img src="/assets/img/sm/mysql.webp" alt="" width="22" height="15" loading="lazy" decoding="async">MySQL</span><span class="dp-mq-item"><img src="/assets/img/sm/visual-studio-code.webp" alt="" width="22" height="22" loading="lazy" decoding="async">VS Code</span><span class="dp-mq-item"><img src="/assets/img/sm/filebrowser.webp" alt="" width="22" height="22" loading="lazy" decoding="async">File Browser</span><span class="dp-mq-item"><img src="/assets/img/discord.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Discord</span><span class="dp-mq-item"><img src="/assets/img/sm/telegram.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Telegram</span>                  <span class="dp-mq-item"><img src="/assets/img/nodejs.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Node.js</span><span class="dp-mq-item"><img src="/assets/img/sm/python.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Python</span><span class="dp-mq-item"><img src="/assets/img/sm/php.webp" alt="" width="22" height="12" loading="lazy" decoding="async">PHP</span><span class="dp-mq-item"><img src="/assets/img/sm/bun.webp" alt="" width="22" height="19" loading="lazy" decoding="async">Bun</span><span class="dp-mq-item"><img src="/assets/img/sm/java.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Java</span><span class="dp-mq-item"><img src="/assets/img/sm/csharp.webp" alt="" width="19" height="22" loading="lazy" decoding="async">C#</span><span class="dp-mq-item"><img src="/assets/img/sm/rust.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Rust</span>          <span class="dp-mq-item"><img src="/assets/img/sm/mysql.webp" alt="" width="22" height="15" loading="lazy" decoding="async">MySQL</span><span class="dp-mq-item"><img src="/assets/img/sm/visual-studio-code.webp" alt="" width="22" height="22" loading="lazy" decoding="async">VS Code</span><span class="dp-mq-item"><img src="/assets/img/sm/filebrowser.webp" alt="" width="22" height="22" loading="lazy" decoding="async">File Browser</span><span class="dp-mq-item"><img src="/assets/img/discord.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Discord</span><span class="dp-mq-item"><img src="/assets/img/sm/telegram.webp" alt="" width="22" height="22" loading="lazy" decoding="async">Telegram</span>              </div>
+          </div>
+  </div>
+
+  <section class="dp-sec dp-gridbg has-g" id="runtimes"><div class="dp-gbg hot" aria-hidden="true" style="--gx: 504px; --gy: 126.9000244140625px;"><i class="dp-gcur" style="left: 505px; top: 127px;"></i><i class="dp-gcell g" style="left: 1093px; top: 127px; animation-delay: -5.38s; animation-duration: 7.9s;"></i><i class="dp-gcell" style="left: 1219px; top: 127px; animation-delay: -6.04s; animation-duration: 6s;"></i><i class="dp-gcell g" style="left: 715px; top: 295px; animation-delay: -6.95s; animation-duration: 9.5s;"></i><i class="dp-gcell" style="left: 1849px; top: 127px; animation-delay: -1.43s; animation-duration: 6.5s;"></i><i class="dp-gcell g" style="left: 673px; top: 1px; animation-delay: -2.4s; animation-duration: 8.3s;"></i><i class="dp-gcell" style="left: 883px; top: 211px; animation-delay: -6.73s; animation-duration: 9.9s;"></i><i class="dp-gcell g" style="left: 589px; top: 253px; animation-delay: -1.34s; animation-duration: 5.9s;"></i><i class="dp-gcell" style="left: 1765px; top: 169px; animation-delay: -5.59s; animation-duration: 5.9s;"></i><i class="dp-gcell" style="left: 1555px; top: 169px; animation-delay: -0.94s; animation-duration: 5.9s;"></i><i class="dp-gcell" style="left: 883px; top: 85px; animation-delay: -6.95s; animation-duration: 5.6s;"></i><i class="dp-gcell g" style="left: 1051px; top: 127px; animation-delay: -4.99s; animation-duration: 6.8s;"></i></div>
+    <div class="dp-wrap">
+      <div class="dp-split">
+        <div class="dp-orbit-box">
+            <div class="dp-orbit lg" aria-hidden="true" style="--d: 0ms;">
+              <i class="ring"></i><i class="ring r2"></i>
+              <span class="core"><img src="/assets/img/hokas-52.webp" alt="" width="36" height="36"></span>
+              <div class="spin">
+                <b style="--a:0.0deg"><em><img src="/assets/img/nodejs.webp" alt="" width="28" height="28" loading="lazy" decoding="async"></em></b>
+                <b style="--a:51.43deg"><em><img src="/assets/img/sm/python.webp" alt="" width="28" height="28" loading="lazy" decoding="async"></em></b>
+                <b style="--a:102.86deg"><em><img src="/assets/img/sm/php.webp" alt="" width="28" height="15" loading="lazy" decoding="async"></em></b>
+                <b style="--a:154.29deg"><em><img src="/assets/img/sm/bun.webp" alt="" width="28" height="25" loading="lazy" decoding="async"></em></b>
+                <b style="--a:205.71deg"><em><img src="/assets/img/sm/java.webp" alt="" width="28" height="28" loading="lazy" decoding="async"></em></b>
+                <b style="--a:257.14deg"><em><img src="/assets/img/sm/csharp.webp" alt="" width="25" height="28" loading="lazy" decoding="async"></em></b>
+                <b style="--a:308.57deg"><em><img src="/assets/img/sm/rust.webp" alt="" width="28" height="28" loading="lazy" decoding="async"></em></b>
+              </div>
+            </div>
+        </div>
+        <div class="dp-rt-main">
+          <div class="dp-head" style="--d: 0ms;"><div class="dp-eyebrow">Runtimes</div><h2>Host Node.js, Python, PHP and more</h2><p>Seven runtimes ready to go: Node.js, Python, PHP, Bun, Java, C# and Rust. Pick one, deploy, switch whenever you need.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-sec dp-off">
+    <div class="dp-wrap">
+      <div class="dp-split">
+        <div class="dp-side">
+          <div class="dp-head" style="--d: 0ms;"><div class="dp-eyebrow">Workloads</div><h2>Host web apps, APIs, workers and bots</h2><p>Every workload gets its own container, URL, console and files.</p></div>
+          <div class="dp-wl-tags"><span class="dp-cx"><i class="dp-dot"></i>Own container</span><span class="dp-cx"><i class="dp-dot"></i>Own URL</span><span class="dp-cx"><i class="dp-dot"></i>Own console</span><span class="dp-cx"><i class="dp-dot"></i>Own files</span><span class="dp-cx"><i class="dp-dot"></i>Own terminal</span></div>
+          <div class="dp-actions" style="justify-content:flex-start;margin-top:28px"><a href="https://docs.hokas.net" class="dp-btn">Read the docs <span class="ar">→</span></a></div>
+        </div>
+        <div class="dp-card dp-wlt" style="--d: 70ms; --mx: 745.36669921875px; --my: 10.566665649414062px;">
+          <div class="dp-wlt-top">
+            <span class="dp-wlt-proj dp-mono">hokas / <b>my-project</b></span>
+            <span class="dp-status"><i class="dp-dot"></i>3 running</span>
+          </div>
+          <div class="dp-wlt-net dp-mono"><span>Internet</span></div>
+          <div class="dp-wlt-trunk" aria-hidden="true"><i class="a"></i><i class="m"></i><i class="hl"></i><i class="hr"></i><i class="vl"></i><i class="vr"></i></div>
+          <div class="dp-wlt-cols">
+            <div class="dp-wlt-col">
+              <div class="dp-wlt-hd"><span class="dp-wlt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 9h18"></path><path class="g" d="M7 14h8"></path></svg></span><h3>Web services</h3></div>
+              <p>Node.js and Python apps with a public URL.</p>
+              <span class="dp-wlt-addr dp-mono" title="myapp.subhub.tr">myapp.subhub.tr</span>
+              <div class="dp-wlt-rows dp-mono">
+                <div class="dp-svc-row"><span>status</span><span class="ok">200 OK</span></div>
+                <div class="dp-svc-row"><span>latency</span><span>12ms</span></div>
+              </div>
+            </div>
+            <div class="dp-wlt-col">
+              <div class="dp-wlt-hd"><span class="dp-wlt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M5 8h13m-4-4l4 4-4 4"></path><path d="M19 17H6m4-4l-4 4 4 4"></path></svg></span><h3>APIs</h3></div>
+              <p>REST and WebSocket backends that stay up.</p>
+              <span class="dp-wlt-addr dp-mono" title="api.myapp.subhub.tr">api.myapp.subhub.tr</span>
+              <div class="dp-wlt-rows dp-mono">
+                <div class="dp-svc-row"><span><b>GET</b> /users</span><span class="ok">200</span></div>
+                <div class="dp-svc-row"><span><b>WS</b> /live</span><span class="ok">open</span></div>
+              </div>
+            </div>
+            <div class="dp-wlt-col">
+              <div class="dp-wlt-hd"><span class="dp-wlt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><circle class="g" cx="12" cy="12" r="8" stroke-dasharray="3 3.2"></circle></svg></span><h3>Workers and bots</h3></div>
+              <p>Background jobs, Discord and Telegram bots.</p>
+              <span class="dp-wlt-addr off dp-mono">background · no URL</span>
+              <div class="dp-wlt-rows dp-mono">
+                <div class="dp-svc-row"><span>bot.js</span><span class="ok">online</span></div>
+                <div class="dp-svc-row"><span>queue</span><span>3 jobs</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-sec dp-off" id="bot-hosting">
+    <div class="dp-wrap">
+      <div class="dp-head" style="--d: 0ms;"><div class="dp-eyebrow">Bot hosting</div><h2>Free bot, website and monitoring hosting</h2><p>Start on the free plan with no credit card, then move to a paid plan from $1 per month when your project needs more CPU, RAM or uptime.</p></div>
+      <div class="dp-bots">
+        <a class="dp-card" href="/discord-bot-hosting"><b>Discord bot hosting</b><span>discord.js, discord.py, JDA and more with a live console.</span></a>
+        <a class="dp-card" href="/telegram-bot-hosting"><b>Telegram bot hosting</b><span>Long polling or webhooks. Telegraf, grammY, aiogram.</span></a>
+        <a class="dp-card" href="/free-bot-hosting"><b>Free hosting</b><span>0.3 vCPU, 256 MB RAM, 512 MB disk, free subdomain.</span></a>
+        <a class="dp-card" href="/cheap-bot-hosting"><b>Cheap hosting</b><span>Plans from $1 per month with unmetered bandwidth.</span></a>
+        <a class="dp-card" href="/free-static-website-hosting"><b>Static website hosting</b><span>HTML, CSS and JavaScript sites on a free subdomain.</span></a>
+        <a class="dp-card" href="/free-php-hosting"><b>PHP hosting</b><span>PHP websites and apps with MySQL and a file manager.</span></a>
+        <a class="dp-card" href="/uptime-kuma-hosting"><b>Uptime Kuma hosting</b><span>Run your own uptime monitoring and status page.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-sec dp-off" id="bot-guides">
+    <div class="dp-wrap">
+      <div class="dp-head" style="--d: 0ms;"><div class="dp-eyebrow">Guides</div><h2>Bot hosting for simple, mid-scale &amp; professional bots</h2><p>HOKAS runs isolated containers built for every stage — from <a href="/free-bot-hosting" style="text-decoration:underline;text-underline-offset:3px">free bot hosting</a> (0.3 vCPU, 256 MB RAM, no credit card) to mid-scale and professional 24/7 production bots up to 4 vCPU and 6 GB RAM with DDoS protection, automated backups, and <a href="/cheap-bot-hosting" style="text-decoration:underline;text-underline-offset:3px">plans from $1/month</a>.</p></div>
+      <div class="dp-bots">
+        <a class="dp-card" href="/host-discord-bot-24-7" style="--mx: 43px; --my: 12.800048828125px;"><b>Host a Discord bot 24/7</b><span>Run discord.js, discord.py or JDA bots around the clock. See <u>how to host a Discord bot 24/7</u>.</span></a>
+        <a class="dp-card" href="/python-bot-hosting" style="--mx: 191px; --my: 125.83331298828125px;"><b>Python bot hosting</b><span>Deploy a Python bot with a live console and file manager.</span></a>
+        <a class="dp-card" href="/free-nodejs-hosting"><b>Free Node.js hosting</b><span>Node.js apps, APIs and workers on a free subdomain.</span></a>
+        <a class="dp-card" href="/free-subdomain-hosting"><b>Free subdomain hosting</b><span>Every server gets a free subdomain. Compare all options on the <u>free hosting</u> page.</span></a>
+      </div>
+      <div class="dp-bots" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+        <a class="dp-card" href="/uptime-kuma-hosting" style="grid-column: auto; --mx: 526px; --my: 117.79998779296875px;"><b>Uptime Kuma with Telegram alerts</b><span>Want to know the moment your bot goes down? Run your own monitoring with Uptime Kuma hosting and connect it to Telegram notifications. Host Kuma and your bot on the same HOKAS account.</span></a>
+        <a class="dp-card" href="/python-bot-hosting" style="grid-column:auto"><b>DDoS protection for Python bots</b><span>Running a Python bot or API that is exposed to the internet? DDoS protection is included on every paid plan. Pair it with Python bot hosting to stay online during traffic spikes.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-sec dp-gridbg has-g dp-off"><div class="dp-gbg" aria-hidden="true" style="--gx: 1979px; --gy: 6.3499755859375px;"><i class="dp-gcur" style="left: 1975px; top: 1px;"></i><i class="dp-gcell" style="left: 1471px; top: 43px; animation-delay: -0.14s; animation-duration: 6.8s;"></i><i class="dp-gcell" style="left: 1975px; top: 85px; animation-delay: -2.83s; animation-duration: 5.4s;"></i><i class="dp-gcell g" style="left: 1639px; top: 295px; animation-delay: -1.66s; animation-duration: 6.7s;"></i><i class="dp-gcell" style="left: 1009px; top: 337px; animation-delay: -2.73s; animation-duration: 9.4s;"></i><i class="dp-gcell g" style="left: 1135px; top: 337px; animation-delay: -1.68s; animation-duration: 6.3s;"></i><i class="dp-gcell g" style="left: 505px; top: 337px; animation-delay: -0.21s; animation-duration: 9.6s;"></i><i class="dp-gcell" style="left: 1177px; top: 337px; animation-delay: -4.82s; animation-duration: 8.3s;"></i><i class="dp-gcell g" style="left: 1261px; top: 169px; animation-delay: -3.75s; animation-duration: 6s;"></i><i class="dp-gcell" style="left: 1219px; top: 295px; animation-delay: -4.37s; animation-duration: 7.7s;"></i><i class="dp-gcell g" style="left: 1177px; top: 85px; animation-delay: -4.04s; animation-duration: 8.1s;"></i><i class="dp-gcell" style="left: 1891px; top: 211px; animation-delay: -3.17s; animation-duration: 7.2s;"></i></div>
+    <div class="dp-wrap">
+      <div class="dp-split rev">
+        <div class="dp-side">
+          <div class="dp-head" style="--d: 0ms;"><div class="dp-eyebrow">Included</div><h2>Live console, file manager and free subdomain</h2><p>Every server ships with the tools you reach for after deploy.</p></div>
+          <ul class="dp-ticks" id="dpTicks" style="--d: 70ms;">
+            <li class="ok">Free subdomain on every server</li>
+            <li class="ok">Live console, no SSH</li>
+            <li class="ok">File manager in the browser</li>
+            <li class="ok">WebSocket terminal in the browser</li>
+          </ul>
+        </div>
+        <div class="dp-wsp" id="dpWsp" style="--d: 70ms;">
+        <div class="dp-wsp-tabs" role="tablist">
+          <button type="button" class="dp-wsp-tab on" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c3 3 3 15 0 18c-3-3-3-15 0-18"></path></svg><span>Live URL</span><i class="dp-wsp-bar" style=""></i></button>
+          <button type="button" class="dp-wsp-tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h10"></path></svg><span>Console</span><i class="dp-wsp-bar"></i></button>
+          <button type="button" class="dp-wsp-tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Files</span><i class="dp-wsp-bar"></i></button>
+          <button type="button" class="dp-wsp-tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 10l3 2-3 2"></path><path d="M12 15h5"></path></svg><span>Terminal</span><i class="dp-wsp-bar"></i></button>
+        </div>
+        <div class="dp-wsp-body">
+          <div class="dp-wsp-pane on">
+            <h3>Instant live URL</h3><p>Free subdomain on every server.</p>
+            <div class="dp-wsp-view dp-mono"><div class="dp-wsp-url"><b id="dpSub">myapp</b>.subhub.tr</div><div class="ok" id="dpSubOk" style="visibility: visible;"><span class="dp-dot" style="display:inline-block;margin-right:8px"></span>Active</div></div>
+          </div>
+          <div class="dp-wsp-pane">
+            <h3>Live console</h3><p>Start, stop and watch output live.</p>
+            <div class="dp-wsp-view dp-mono dp-con" id="dpCon"><div>Listening on :3000</div><div class="ok">GET /health 200 2ms</div></div>
+          </div>
+          <div class="dp-wsp-pane">
+            <h3>File manager</h3><p>Browse and edit files in the browser.</p>
+            <div class="dp-wsp-view dp-mono" id="dpFiles"><span class="dp-fr">src/</span><span class="dp-fr">&nbsp;&nbsp;index.js</span><span class="dp-fr">&nbsp;&nbsp;routes.js</span><span class="dp-fr">package.json</span><span class="dp-fr">.env</span></div>
+          </div>
+          <div class="dp-wsp-pane">
+            <h3>WebSocket terminal <span class="dp-ws dp-mono"><span class="dp-dot"></span>connected</span></h3><p>A real shell in your browser, streamed over WebSocket.</p>
+            <div class="dp-wsp-view dp-mono dp-term-body" id="dpTermB"><div class="tm-c" id="dpTermP"><span class="dp-pick-p">$</span> <span id="dpTermC"></span><span class="dp-caret"></span></div></div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-sec dp-off">
+    <div class="dp-wrap">
+      <div class="dp-split">
+        <div class="dp-side">
+          <div class="dp-head" style="--d: 0ms;"><div class="dp-eyebrow">Tooling</div><h2>Built-in MySQL, VS Code and bot tools</h2><p>Manage MySQL, edit code, browse files and run Discord and Telegram bots without leaving the dashboard.</p></div>
+        </div>
+        <div class="dp-card dp-twin run" id="dpTwin" style="--d: 70ms; --mx: 147.36669921875px; --my: 41.70001220703125px;">
+          <div class="dp-twin-nav" role="tablist">
+            <button type="button" class="dp-twin-i on" data-i="0" role="tab" id="dpTwT0" aria-controls="dpTwP0" aria-selected="true" tabindex="0"><img src="/assets/img/sm/mysql.webp" alt="" width="22" height="15" loading="lazy" decoding="async"><span>MySQL</span><i class="dp-twin-p"></i></button>
+            <button type="button" class="dp-twin-i" data-i="1" role="tab" id="dpTwT1" aria-controls="dpTwP1" aria-selected="false" tabindex="-1"><img src="/assets/img/sm/visual-studio-code.webp" alt="" width="22" height="22" loading="lazy" decoding="async"><span>VS Code</span><i class="dp-twin-p"></i></button>
+            <button type="button" class="dp-twin-i" data-i="2" role="tab" id="dpTwT2" aria-controls="dpTwP2" aria-selected="false" tabindex="-1"><img src="/assets/img/sm/filebrowser.webp" alt="" width="22" height="22" loading="lazy" decoding="async"><span>File Browser</span><i class="dp-twin-p"></i></button>
+            <button type="button" class="dp-twin-i" data-i="3" role="tab" id="dpTwT3" aria-controls="dpTwP3" aria-selected="false" tabindex="-1"><img src="/assets/img/discord.webp" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Discord</span><i class="dp-twin-p"></i></button>
+            <button type="button" class="dp-twin-i" data-i="4" role="tab" id="dpTwT4" aria-controls="dpTwP4" aria-selected="false" tabindex="-1"><img src="/assets/img/sm/telegram.webp" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Telegram</span><i class="dp-twin-p"></i></button>
+
+          </div>
+          <div class="dp-twin-body">
+            <div class="dp-twin-pane dp-mono on" role="tabpanel" id="dpTwP0" aria-labelledby="dpTwT0"><div class="dp-twin-bar"><b>mysql</b><span>app_db</span></div><div class="l"><span class="c">&gt;</span> SELECT id, name FROM users LIMIT 3;</div><div class="l d">id &nbsp;name</div><div class="l">1 &nbsp;&nbsp;ayse</div><div class="l">2 &nbsp;&nbsp;mehmet</div><div class="l">3 &nbsp;&nbsp;elif</div><div class="l ok">3 rows in set (0.00 sec)</div></div>
+            <div class="dp-twin-pane dp-mono" role="tabpanel" id="dpTwP1" aria-labelledby="dpTwT1"><div class="dp-twin-bar"><b>index.js</b><span>/app</span></div><div class="l"><span class="k">const</span> http = <span class="k">require</span>(<span class="s">'http'</span>);</div><div class="l"><span class="k">const</span> port = <span class="k">process</span>.env.PORT;</div><div class="l">&nbsp;</div><div class="l">http.createServer((req, res) =&gt; {</div><div class="l">&nbsp;&nbsp;res.end(<span class="s">'live'</span>);</div><div class="l">}).listen(port);</div></div>
+            <div class="dp-twin-pane dp-mono" role="tabpanel" id="dpTwP2" aria-labelledby="dpTwT2"><div class="dp-twin-bar"><b>/app</b><span>4 items</span></div><div class="l f"><span>node_modules/</span><span>folder</span></div><div class="l f"><span>index.js</span><span>2.1 KB</span></div><div class="l f"><span>package.json</span><span>0.6 KB</span></div><div class="l f"><span>.env</span><span>0.1 KB</span></div><div class="l ok">upload complete</div></div>
+            <div class="dp-twin-pane dp-mono" role="tabpanel" id="dpTwP3" aria-labelledby="dpTwT3"><div class="dp-twin-bar"><b>#commands</b><span>bot online</span></div><div class="l"><span class="c">you</span> /status</div><div class="l"><span class="g">bot</span> online · uptime 14d</div><div class="l"><span class="c">you</span> /deploy</div><div class="l"><span class="g">bot</span> done in 3.2s</div></div>
+            <div class="dp-twin-pane dp-mono" role="tabpanel" id="dpTwP4" aria-labelledby="dpTwT4"><div class="dp-twin-bar"><b>@mybot</b><span>bot online</span></div><div class="l"><span class="c">you</span> /start</div><div class="l"><span class="g">bot</span> hello, ready</div><div class="l"><span class="c">you</span> /ping</div><div class="l"><span class="g">bot</span> pong · 12ms</div></div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-sec dp-gridbg has-g dp-off"><div class="dp-gbg" aria-hidden="true" style="--gx: 2018px; --gy: -15.8499755859375px;"><i class="dp-gcur" style="left: 2017px; top: -41px;"></i><i class="dp-gcell" style="left: 1261px; top: 253px; animation-delay: -0.98s; animation-duration: 6.3s;"></i><i class="dp-gcell" style="left: 1261px; top: 85px; animation-delay: -3.08s; animation-duration: 7.4s;"></i><i class="dp-gcell g" style="left: 1933px; top: 169px; animation-delay: -1.71s; animation-duration: 5.2s;"></i><i class="dp-gcell" style="left: 1933px; top: 43px; animation-delay: -2.96s; animation-duration: 6.8s;"></i><i class="dp-gcell" style="left: 505px; top: 169px; animation-delay: -0.77s; animation-duration: 7.9s;"></i><i class="dp-gcell" style="left: 1009px; top: 295px; animation-delay: -3.73s; animation-duration: 9.4s;"></i><i class="dp-gcell" style="left: 1891px; top: 169px; animation-delay: -4.09s; animation-duration: 9.8s;"></i><i class="dp-gcell" style="left: 673px; top: 211px; animation-delay: -6.26s; animation-duration: 5.4s;"></i><i class="dp-gcell" style="left: 841px; top: 211px; animation-delay: -6.58s; animation-duration: 7.6s;"></i><i class="dp-gcell g" style="left: 1429px; top: 43px; animation-delay: -0.02s; animation-duration: 5.7s;"></i><i class="dp-gcell" style="left: 1849px; top: 127px; animation-delay: -4.4s; animation-duration: 7.9s;"></i><i class="dp-gcell" style="left: 1261px; top: 211px; animation-delay: -4.31s; animation-duration: 5.1s;"></i></div>
+    <div class="dp-wrap">
+      <div class="dp-split rev">
+        <div class="dp-side">
+          <div class="dp-head" style="--d: 0ms;"><div class="dp-eyebrow">Free plan</div><h2 class="dp-big">Free hosting, not a trial.</h2><p>No credit card, no expiry. The free plan runs the same console, files and subdomain as paid plans.</p></div>
+          <div class="dp-actions" style="justify-content:flex-start;margin-top:0"><a href="/sign-up" class="dp-btn dp-btn-primary">Start for free <span class="ar">→</span></a></div>
+        </div>
+        <div class="dp-stats go">
+          <div class="dp-stat" style="--d: 0ms;"><span class="dp-stat-l dp-mono">CPU</span><b class="dp-mono">0.3 vCPU</b><span class="dp-stat-s">on the free plan</span><div class="dp-meter"><span style="--w:20%"></span></div></div>
+          <div class="dp-stat" style="--d: 70ms;"><span class="dp-stat-l dp-mono">Memory</span><b class="dp-mono">256 MB</b><span class="dp-stat-s">RAM, always on</span><div class="dp-meter"><span style="--w:42%"></span></div></div>
+          <div class="dp-stat" style="--d: 140ms;"><span class="dp-stat-l dp-mono">Servers</span><b class="dp-mono">3</b><span class="dp-stat-s">free server slots</span><div class="dp-slots"><i></i><i></i><i></i></div></div>
+          <div class="dp-stat" style="--d: 210ms;"><span class="dp-stat-l dp-mono">Price</span><b class="dp-mono">$0</b><span class="dp-stat-s">forever, no card</span><span class="dp-stat-s dp-mono dp-never">renews: <span class="ok">never</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-sec dp-off">
+    <div class="dp-wrap">
+      <div class="dp-split">
+        <div class="dp-side">
+          <div class="dp-head" style="--d: 0ms;"><div class="dp-eyebrow">How it works</div><h2>Deploy an app in three steps</h2><p>From sign-up to a live URL in under a minute.</p></div>
+          <div class="dp-demo dp-card" id="dpDemo" aria-label="Sign up, choose a runtime, deploy" style="--d: 70ms;">
+            <div class="dp-shot-bar"><i></i><i></i><i></i><span class="dp-shot-url dp-mono" id="dpDemoUrl">hokas.net/dashboard/main</span></div>
+            <div class="dp-demo-body">
+              <div class="dp-stage" data-s="1">
+                <div class="dp-fld dp-mono"><span>email</span><b id="dpEm">you@email.com</b><i class="dp-caret"></i></div>
+                <div class="dp-fld dp-mono"><span>password</span><b>••••••••</b></div>
+                <div class="dp-fake done" id="dpFake">✓ Account created</div>
+              </div>
+              <div class="dp-stage" data-s="2">
+                <div class="dp-chips"><span class="dp-cx sel"><img src="/assets/img/nodejs.webp" alt="" width="16" height="16" loading="lazy" decoding="async">Node.js</span><span class="dp-cx"><img src="/assets/img/sm/python.webp" alt="" width="16" height="16" loading="lazy" decoding="async">Python</span><span class="dp-cx"><img src="/assets/img/sm/php.webp" alt="" width="16" height="9" loading="lazy" decoding="async">PHP</span><span class="dp-cx"><img src="/assets/img/sm/bun.webp" alt="" width="16" height="14" loading="lazy" decoding="async">Bun</span></div>
+                <div class="dp-mini dp-mono">
+                  <div class="dp-svc-row"><span>CPU</span><span>0.3 vCPU</span></div><div class="dp-meter"><span style="--w:20%"></span></div>
+                  <div class="dp-svc-row" style="margin-top:8px"><span>RAM</span><span>256 MB</span></div><div class="dp-meter"><span style="--w:42%"></span></div>
+                  <div class="dp-svc-row" style="margin-top:8px"><span>Disk</span><span>512 MB</span></div><div class="dp-meter"><span style="--w:60%"></span></div>
+                </div>
+              </div>
+              <div class="dp-stage on" data-s="3">
+                <div class="dp-mini dp-mono"><div class="l3">✓ Container created</div><div class="l3">✓ Build finished 3.1s</div><div class="l3 ok">● Live at myapp.subhub.tr</div></div>
+                <div class="dp-meter"><span style="--w:100%"></span></div>
+              </div>
+            </div>
+            <div class="dp-demo-dots"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          </div>
+        </div>
+        <div class="dp-steps go" id="dpSteps">
+          <div class="dp-step dp-card ok" style="--d: 0ms;"><span class="dp-step-dot dp-mono">1</span><div><span class="dp-step-n dp-mono ok">Step 1</span><h3>Create an account</h3><p>Sign up in seconds. No card needed.</p></div><div class="dp-mini dp-mono"><div>you@email.com</div><div class="ok">✓ account created</div></div><i class="dp-step-bar"></i></div>
+          <div class="dp-step dp-card ok" style="--d: 70ms;"><span class="dp-step-dot dp-mono">2</span><div><span class="dp-step-n dp-mono ok">Step 2</span><h3>Choose a runtime and plan</h3><p>Pick Node.js, Python or another image, then the CPU, RAM and disk you need.</p></div><div class="dp-mini dp-mono"><div>node · 0.3 vCPU</div><div>256 MB · 512 MB</div></div><i class="dp-step-bar"></i></div>
+          <div class="dp-step dp-card ok" style="--d: 140ms;"><span class="dp-step-dot dp-mono">3</span><div><span class="dp-step-n dp-mono ok">Step 3</span><h3>Deploy</h3><p>Name it and it is live, with console, files and a subdomain.</p></div><div class="dp-mini dp-mono"><div>hokas deploy</div><div class="ok">live: myapp.subhub.tr</div></div><i class="dp-step-bar"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-sec dp-gridbg has-g dp-off" id="pricing"><div class="dp-gbg" aria-hidden="true"><i class="dp-gcur"></i><i class="dp-gcell" style="left: 673px; top: 43px; animation-delay: -2.7s; animation-duration: 7.8s;"></i><i class="dp-gcell" style="left: 1261px; top: 253px; animation-delay: -6.63s; animation-duration: 8.6s;"></i><i class="dp-gcell" style="left: 1681px; top: 85px; animation-delay: -0.81s; animation-duration: 6.3s;"></i><i class="dp-gcell" style="left: 757px; top: 43px; animation-delay: -4.23s; animation-duration: 5.7s;"></i><i class="dp-gcell" style="left: 1135px; top: 295px; animation-delay: -3.99s; animation-duration: 7.8s;"></i><i class="dp-gcell g" style="left: 589px; top: 253px; animation-delay: -4.57s; animation-duration: 6.7s;"></i><i class="dp-gcell" style="left: 925px; top: 169px; animation-delay: -6.85s; animation-duration: 5.7s;"></i><i class="dp-gcell" style="left: 967px; top: 1px; animation-delay: -0.54s; animation-duration: 9.9s;"></i><i class="dp-gcell g" style="left: 799px; top: 127px; animation-delay: -1.31s; animation-duration: 8.3s;"></i><i class="dp-gcell" style="left: 1849px; top: 253px; animation-delay: -6.45s; animation-duration: 9.8s;"></i><i class="dp-gcell g" style="left: 673px; top: 1px; animation-delay: -6.25s; animation-duration: 6.3s;"></i><i class="dp-gcell" style="left: 1723px; top: 295px; animation-delay: -6.54s; animation-duration: 9s;"></i></div>
+    <div class="dp-wrap">
+      <div class="dp-head rv" style="--d: 0ms;"><div class="dp-eyebrow">Pricing</div><h2>App hosting pricing. Start free.</h2><p>Pay when you outgrow it. Unmetered bandwidth on every plan. Premium features and DDoS protection on every paid plan.</p></div>
+      <div class="dp-toggle rv" role="tablist" aria-label="Billing period" style="--d: 70ms;">
+        <i class="dp-toggle-pill" id="dpPill" aria-hidden="true" style="width: 82.6167px; transform: translateX(0px);"></i>
+        <button type="button" class="on" data-p="monthly" role="tab" aria-selected="true">Monthly</button>
+        <button type="button" data-p="yearly" role="tab" aria-selected="false">Yearly <span class="dp-toggle-note">2 months free</span></button>
+        <button type="button" data-p="promo" role="tab" aria-selected="false">Promo</button>
+      </div>
+      <div class="dp-plans dp-plans-monthly on" id="dp-monthly"><div class="dp-plan dp-card rv" style="--d: 0ms;"><div class="dp-plan-name">Free</div><div class="dp-plan-price"><span>$0</span><small>forever</small></div><ul class="dp-plan-specs"><li><b>0.3</b> vCPU</li><li><b>256 MB</b> RAM</li><li><b>512 MB</b> disk</li><li>Unmetered bandwidth</li></ul><a href="/sign-up" class="dp-btn">Start free</a></div><div class="dp-plan dp-card rv" style="--d: 70ms;"><div class="dp-plan-name">Starter</div><div class="dp-plan-price"><span>$1</span><small>/month</small></div><ul class="dp-plan-specs"><li><b>1.0</b> vCPU</li><li><b>1 GB</b> RAM</li><li><b>5 GB</b> disk</li><li>Unmetered bandwidth</li></ul><a href="/sign-up" class="dp-btn">Choose Starter</a></div><div class="dp-plan dp-card is-pop rv" style="--d: 140ms;"><div class="dp-plan-name">Standard<span class="dp-pill-gold">Popular</span></div><div class="dp-plan-price"><span>$2</span><small>/month</small></div><ul class="dp-plan-specs"><li><b>2.0</b> vCPU</li><li><b>2 GB</b> RAM</li><li><b>8 GB</b> disk</li><li>Unmetered bandwidth</li></ul><a href="/sign-up" class="dp-btn dp-btn-primary">Choose Standard</a></div><div class="dp-plan dp-card rv" style="--d: 210ms;"><div class="dp-plan-name">Plus</div><div class="dp-plan-price"><span>$3</span><small>/month</small></div><ul class="dp-plan-specs"><li><b>3.0</b> vCPU</li><li><b>3 GB</b> RAM</li><li><b>12 GB</b> disk</li><li>Unmetered bandwidth</li></ul><a href="/sign-up" class="dp-btn">Choose Plus</a></div><div class="dp-plan dp-card rv" style="--d: 280ms;"><div class="dp-plan-name">Pro</div><div class="dp-plan-price"><span>$4</span><small>/month</small></div><ul class="dp-plan-specs"><li><b>4.0</b> vCPU</li><li><b>4 GB</b> RAM</li><li><b>16 GB</b> disk</li><li>Unmetered bandwidth</li></ul><a href="/sign-up" class="dp-btn">Choose Pro</a></div><div class="dp-plan dp-card rv" style="--d: 350ms;"><div class="dp-plan-name">Max</div><div class="dp-plan-price"><span>$6</span><small>/month</small></div><ul class="dp-plan-specs"><li><b>4.0</b> vCPU</li><li><b>6 GB</b> RAM</li><li><b>20 GB</b> disk</li><li>Unmetered bandwidth</li></ul><a href="/sign-up" class="dp-btn">Choose Max</a></div></div>
+      <div class="dp-plans dp-plans-yearly" id="dp-yearly"><div class="dp-plan dp-card rv" style="--d: 0ms;"><div class="dp-plan-name">Free</div><div class="dp-plan-price"><span>$0</span><small>forever</small></div><ul class="dp-plan-specs"><li><b>0.3</b> vCPU</li><li><b>256 MB</b> RAM</li><li><b>512 MB</b> disk</li><li>Unmetered bandwidth</li></ul><a href="/sign-up" class="dp-btn">Start free</a></div><div class="dp-plan dp-card rv" style="--d: 70ms;"><div class="dp-plan-name">Starter</div><div class="dp-plan-price"><span>$10</span><small>/year</small></div><ul class="dp-plan-specs"><li><b>1.0</b> vCPU</li><li><b>1 GB</b> RAM</li><li><b>5 GB</b> disk</li><li>Unmetered bandwidth</li></ul><a href="/sign-up" class="dp-btn">Choose Starter</a></div><div class="dp-plan dp-card is-pop rv" style="--d: 140ms;"><div class="dp-plan-name">Standard<span class="dp-pill-gold">Popular</span></div><div class="dp-plan-price"><span>$20</span><small>/year</small></div><ul class="dp-plan-specs"><li><b>2.0</b> vCPU</li><li><b>2 GB</b> RAM</li><li><b>8 GB</b> disk</li><li>Unmetered bandwidth</li></ul><a href="/sign-up" class="dp-btn dp-btn-primary">Choose Standard</a></div><div class="dp-plan dp-card rv" style="--d: 210ms;"><div class="dp-plan-name">Plus</div><div class="dp-plan-price"><span>$30</span><small>/year</small></div><ul class="dp-plan-specs"><li><b>3.0</b> vCPU</li><li><b>3 GB</b> RAM</li><li><b>12 GB</b> disk</li><li>Unmetered bandwidth</li></ul><a href="/sign-up" class="dp-btn">Choose Plus</a></div><div class="dp-plan dp-card rv" style="--d: 280ms;"><div class="dp-plan-name">Pro</div><div class="dp-plan-price"><span>$40</span><small>/year</small></div><ul class="dp-plan-specs"><li><b>4.0</b> vCPU</li><li><b>4 GB</b> RAM</li><li><b>16 GB</b> disk</li><li>Unmetered bandwidth</li></ul><a href="/sign-up" class="dp-btn">Choose Pro</a></div><div class="dp-plan dp-card rv" style="--d: 350ms;"><div class="dp-plan-name">Max</div><div class="dp-plan-price"><span>$60</span><small>/year</small></div><ul class="dp-plan-specs"><li><b>4.0</b> vCPU</li><li><b>6 GB</b> RAM</li><li><b>20 GB</b> disk</li><li>Unmetered bandwidth</li></ul><a href="/sign-up" class="dp-btn">Choose Max</a></div></div>
+      <div class="dp-plans dp-plans-promo" id="dp-promo"><div class="dp-plan dp-card rv" style="--d: 0ms;"><div class="dp-plan-name">Promo</div><div class="dp-plan-price"><span>$5</span><small>/year</small></div><ul class="dp-plan-specs"><li><b>0.5</b> vCPU</li><li><b>512 MB</b> RAM</li><li><b>1 GB</b> disk</li><li>Unmetered bandwidth</li></ul><a href="/sign-up" class="dp-btn">Choose Promo</a></div><div class="dp-plan dp-card rv" style="--d: 70ms;"><div class="dp-plan-name">Promo</div><div class="dp-plan-price"><span>$3</span><small>/quarter</small></div><ul class="dp-plan-specs"><li><b>1.0</b> vCPU</li><li><b>512 MB</b> RAM</li><li><b>1 GB</b> disk</li><li>Unmetered bandwidth</li></ul><a href="/sign-up" class="dp-btn">Choose Promo</a></div></div>
+    </div>
+  </section>
+
+  <section class="dp-sec dp-off" id="faq">
+    <div class="dp-wrap">
+      <div class="dp-split">
+        <div class="dp-side">
+          <div class="dp-head rv" style="--d: 0ms;"><div class="dp-eyebrow">FAQ</div><h2>Frequently asked questions</h2><p>Quick answers about HOKAS app hosting, runtimes, the free plan and pricing.</p></div>
+        </div>
+        <div class="dp-faq">
+                    <details class="dp-faq-i is-open" open="">
+            <summary><h3>Is HOKAS free?</h3><span class="dp-faq-ic" aria-hidden="true"></span></summary>
+            <p>Yes. The free plan has no ads, requires no credit card, and offers unlimited total uptime — you simply extend the renewal timer with a quick human verification. Paid plans with more resources and unattended 24/7 uptime are optional.</p>
+          </details>
+                    <details class="dp-faq-i">
+            <summary><h3>Which runtimes can I deploy?</h3><span class="dp-faq-ic" aria-hidden="true"></span></summary>
+            <p>Node.js, Python, PHP, Bun, Java, C# and Rust. Pick a runtime when you create a server and switch whenever you need.</p>
+          </details>
+                    <details class="dp-faq-i">
+            <summary><h3>What does the free plan include?</h3><span class="dp-faq-ic" aria-hidden="true"></span></summary>
+            <p>The free plan includes 0.3 vCPU, 256 MB RAM, 512 MB disk, 3 free server slots and a free subdomain. It runs the same console, file manager and subdomain as paid plans.</p>
+          </details>
+                    <details class="dp-faq-i">
+            <summary><h3>Can I host a Discord or Telegram bot?</h3><span class="dp-faq-ic" aria-hidden="true"></span></summary>
+            <p>Yes, including on the free plan. Bots and background workers run in their own container with a live console and file manager. They do not need a public URL. Libraries such as discord.js, discord.py, Telegraf and python-telegram-bot all work. See <a href="/discord-bot-hosting">Discord bot hosting</a> and <a href="/telegram-bot-hosting">Telegram bot hosting</a>.</p>
+          </details>
+                    <details class="dp-faq-i">
+            <summary><h3>Is there free Discord bot hosting and free Telegram bot hosting?</h3><span class="dp-faq-ic" aria-hidden="true"></span></summary>
+            <p>Yes. The free plan has 0.3 vCPU, 256 MB RAM and 512 MB disk per server, with no credit card and no ads. Free servers have unlimited total uptime when you extend the renewal timer with a quick human verification. For unattended 24/7 uptime without manual renewals, the cheapest paid plan is $1 per month. More on <a href="/free-bot-hosting">free bot hosting</a> and <a href="/cheap-bot-hosting">cheap bot hosting</a>.</p>
+          </details>
+                    <details class="dp-faq-i">
+            <summary><h3>Can I host a static website or a PHP website?</h3><span class="dp-faq-ic" aria-hidden="true"></span></summary>
+            <p>Yes. Pick the Static Site or PHP Server type when you create a server. Both get a free subdomain on subhub.tr, a file manager and a live console, and PHP sites can use the built-in MySQL. See <a href="/free-static-website-hosting">static website hosting</a> and <a href="/free-php-hosting">PHP hosting</a>.</p>
+          </details>
+                    <details class="dp-faq-i">
+            <summary><h3>Can I run Uptime Kuma?</h3><span class="dp-faq-ic" aria-hidden="true"></span></summary>
+            <p>Yes. Uptime Kuma, the self-hosted uptime monitoring tool, is available as a ready-made server type, so you can monitor your sites and bots and publish a status page. See <a href="/uptime-kuma-hosting">Uptime Kuma hosting</a>.</p>
+          </details>
+                    <details class="dp-faq-i">
+            <summary><h3>Can Uptime Kuma send alerts to Telegram?</h3><span class="dp-faq-ic" aria-hidden="true"></span></summary>
+            <p>Yes. Uptime Kuma has a built-in Telegram notification: create a bot with @BotFather, then enter the bot token and your chat ID in Uptime Kuma's notification settings and attach it to your monitors. On HOKAS you can run Uptime Kuma as a ready-made server, see <a href="/uptime-kuma-hosting">Uptime Kuma hosting</a>, and host your own bot next to it with <a href="/telegram-bot-hosting">Telegram bot hosting</a>.</p>
+          </details>
+                    <details class="dp-faq-i">
+            <summary><h3>Where can I get Discord bots for free?</h3><span class="dp-faq-ic" aria-hidden="true"></span></summary>
+            <p>HOKAS is a hosting service, not a directory of ready-made bots: you bring a bot (your own code or an open-source one) and run it here for free, with no credit card. Create a server, upload the files or deploy from GitHub, set the token as an environment variable and start it from the live console. Start with <a href="/free-bot-hosting">free bot hosting</a> or <a href="/discord-bot-hosting">Discord bot hosting</a>.</p>
+          </details>
+                    <details class="dp-faq-i">
+            <summary><h3>What is the cheapest paid hosting plan?</h3><span class="dp-faq-ic" aria-hidden="true"></span></summary>
+            <p>Starter is $1 per month or $10 per year, with 1 vCPU, 1 GB RAM and 5 GB disk. Promo plans start at $3 per quarter. Bandwidth is unmetered on every plan.</p>
+          </details>
+                    <details class="dp-faq-i">
+            <summary><h3>Do I get a URL for my app?</h3><span class="dp-faq-ic" aria-hidden="true"></span></summary>
+            <p>Every server gets a free subdomain on subhub.tr, so web apps and APIs are reachable on a public URL right after deploy.</p>
+          </details>
+                    <details class="dp-faq-i">
+            <summary><h3>Do I need SSH to manage my server?</h3><span class="dp-faq-ic" aria-hidden="true"></span></summary>
+            <p>No. Start, stop and watch output in the live console, edit files in the browser file manager, and run commands in the WebSocket terminal.</p>
+          </details>
+                    <details class="dp-faq-i">
+            <summary><h3>Is there a bandwidth limit?</h3><span class="dp-faq-ic" aria-hidden="true"></span></summary>
+            <p>No. Bandwidth is unmetered on every plan, including the free plan.</p>
+          </details>
+                    <details class="dp-faq-i">
+            <summary><h3>How does HOKAS compare to Render, Replit, Wispbyte and Pella.app for bot hosting?</h3><span class="dp-faq-ic" aria-hidden="true"></span></summary>
+            <p>Unlike Render and Replit (whose free web tiers spin down on HTTP inactivity), HOKAS runs persistent background containers that stay connected to Discord, Telegram and WhatsApp WebSockets. You get up to 3 free servers (0.3 vCPU, 256 MB RAM each), no ads, built-in MySQL, a free HTTPS subdomain, and a $1/month 24/7 upgrade. Compare specs in <a href="/free-discord-bot-hosting-alternatives">Discord bot hosting alternatives</a>, <a href="/discord-js-hosting">discord.js hosting</a>, <a href="/discord-py-hosting">discord.py hosting</a>, <a href="/whatsapp-bot-hosting">WhatsApp bot hosting</a> and <a href="/python-web-hosting">Python FastAPI &amp; Flask hosting</a>.</p>
+          </details>
+                    <details class="dp-faq-i">
+            <summary><h3>How much do paid plans cost?</h3><span class="dp-faq-ic" aria-hidden="true"></span></summary>
+            <p>Paid plans run from $1 to $6 per month, or $10 to $60 per year, depending on the CPU, RAM and disk you pick. Promo plans start at $3 per quarter or $5 per year. Every paid plan includes premium features and DDoS protection.</p>
+          </details>
+                  </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-sec dp-off">
+    <div class="dp-wrap">
+      <div class="dp-spons dp-card rv" style="--d: 0ms;">
+        <a class="dp-spons-logo" href="https://teenbilisim.net/" target="_blank" rel="noopener noreferrer" aria-label="Teen Bilişim">
+          <img src="/assets/img/sponsor-logo-400.webp" srcset="/assets/img/sponsor-logo-400.webp 400w, /assets/img/sponsor-logo.webp 800w" sizes="(max-width: 640px) 220px, 260px" alt="Teen Bilişim" width="400" height="166" loading="lazy" decoding="async">
+        </a>
+        <div class="dp-spons-body">
+          <div class="dp-eyebrow"><i></i>Sponsor</div>
+          <h2>Sponsored by Teen Bilişim</h2>
+          <p>HOKAS is proudly sponsored by Teen Bilişim.</p>
+          <a href="https://teenbilisim.net/" target="_blank" rel="noopener noreferrer" class="dp-btn dp-btn-primary">Visit Teen Bilişim <span class="ar">→</span></a>
+          <div class="dp-spons-note">Teen Bilişim is a separate company and is not the operator of HOKAS.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-sec dp-off">
+    <div class="dp-wrap">
+      <div class="dp-discord dp-card rv" style="--d: 0ms;">
+        <div class="dp-discord-l"><img src="/assets/img/discord.webp" alt="Discord" width="44" height="44" loading="lazy" decoding="async"><div><h2>Join the HOKAS Discord</h2><p>Get support, see what is new first, and hang out with other users.</p></div></div>
+        <a href="https://discord.gg/qu9DNHckFu" target="_blank" rel="noopener" class="dp-btn dp-btn-primary">Join Discord <span class="ar">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<style>
+#cookieBanner { position: fixed; left: 20px; bottom: 20px; z-index: 9999; width: calc(100% - 40px); max-width: 544px; box-sizing: border-box; background: var(--hk-c-161617); border: 1px solid var(--hk-c-2a2a2c); border-radius: 14px; padding: 18px 20px 20px; color: var(--hk-c-a2a2a6); font: 400 14px/1.5 Inter, system-ui, sans-serif; box-shadow: 0 16px 48px rgba(0,0,0,calc(.6*var(--hk-sh-a))); display: none; margin-bottom: env(safe-area-inset-bottom, 0px); }
+#cookieBanner.show { display: block; }
+#cookieBanner .cb-main { display: flex; gap: 14px; align-items: flex-start; }
+#cookieBanner .cb-ic { flex: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--hk-c-1e1e20); border: 1px solid var(--hk-c-2c2c2f); color: var(--hk-c-e4e4e4); }
+#cookieBanner .cb-ic svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#cookieBanner .cb-tx { min-width: 0; }
+#cookieBanner .cb-tx b { display: block; margin-top: 1px; color: var(--hk-c-ffffff); font-size: 15px; font-weight: 600; line-height: 1.3; }
+#cookieBanner .cb-tx p { margin: 3px 0 0; }
+#cookieBanner .cb-tx a { color: var(--hk-c-d4d4d6); text-decoration: underline; text-underline-offset: 3px; }
+#cookieBanner .cb-tx a:hover { color: var(--hk-c-ffffff); }
+#cookieBanner .cb-actions { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+#cookieBanner .cb-btn { flex: 1 1 0; min-width: 0; min-height: 34px; padding: 7px 12px; border-radius: 6px; font: 600 13px Inter, system-ui, sans-serif; color: var(--hk-c-f2f2f3); background: var(--hk-c-1b1b1d); border: 1px solid var(--hk-c-333336); cursor: pointer; transition: background .15s ease, border-color .15s ease; white-space: nowrap; }
+#cookieBanner .cb-btn:hover { background: var(--hk-c-222225); border-color: var(--hk-c-44444a); }
+#cookieBanner .cb-cfg { flex: none; display: inline-flex; align-items: center; gap: 8px; margin-left: 10px; padding: 7px 4px; background: none; border: none; color: var(--hk-c-f2f2f3); font: 600 13px Inter, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+#cookieBanner .cb-cfg svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+#cookieBanner .cb-cfg:hover { color: var(--hk-c-ffffff); }
+#cookieBanner .cb-config { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hk-c-262628); }
+#cookieBanner.cfg .cb-config { display: block; }
+#cookieBanner .cb-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 7px 0; }
+#cookieBanner .cb-row b { display: block; color: var(--hk-c-e4e4e4); font-size: 13px; font-weight: 600; }
+#cookieBanner .cb-row span { display: block; margin-top: 1px; font-size: 12px; color: var(--hk-c-77777b); }
+#cookieBanner .cb-sw { position: relative; flex: none; width: 36px; height: 20px; }
+#cookieBanner .cb-sw input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+#cookieBanner .cb-sw i { position: absolute; inset: 0; border-radius: 999px; background: var(--hk-c-2e2e31); transition: background .15s ease; }
+#cookieBanner .cb-sw i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--hk-c-9a9a9e); transition: transform .15s ease, background .15s ease; }
+#cookieBanner .cb-sw input:checked + i { background: var(--hk-c-e4e4e4); }
+#cookieBanner .cb-sw input:checked + i::after { transform: translateX(16px); background: var(--hk-c-0b0b0c); }
+#cookieBanner .cb-sw input:disabled { cursor: not-allowed; }
+#cookieBanner .cb-sw input:disabled + i { opacity: .55; }
+#cookieBanner .cb-save { width: 100%; margin-top: 10px; background: var(--hk-c-d9d9db); border-color: var(--hk-c-d9d9db); color: var(--hk-c-18181b); }
+#cookieBanner .cb-save:hover { background: var(--hk-c-c4c4c7); border-color: var(--hk-c-c4c4c7); }
+@media (max-width: 520px) {
+  #cookieBanner { left: 12px; bottom: 12px; width: calc(100% - 24px); padding: 16px; }
+  #cookieBanner .cb-actions { flex-wrap: wrap; }
+  #cookieBanner .cb-btn { flex: 1 1 calc(50% - 4px); }
+  #cookieBanner .cb-cfg { flex: 1 1 100%; justify-content: center; margin-left: 0; }
+}
+.sitefooter .cookie-pref { background: none; border: none; padding: 0; margin: 0; color: inherit; font: inherit; cursor: pointer; }
+.sitefooter .cookie-pref:hover { color: var(--hk-c-e4e4e4); }
+</style>
+
+<div id="cookieBanner" role="dialog" aria-live="polite" aria-labelledby="cbTitle" class="">
+  <div class="cb-main">
+    <span class="cb-ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-4-4 1 1 0 0 0-1-1z"></path><circle cx="8.5" cy="11" r=".6" fill="currentColor"></circle><circle cx="12" cy="15.5" r=".6" fill="currentColor"></circle><circle cx="15.5" cy="12.5" r=".6" fill="currentColor"></circle><circle cx="8" cy="15" r=".6" fill="currentColor"></circle></svg></span>
+    <div class="cb-tx">
+      <b id="cbTitle">Cookies and privacy</b>
+      <p><span id="cbText">Necessary cookies keep the site working. Optional browser diagnostics run only with your permission.</span> <a href="/privacy-policy" id="cbLink">Privacy policy</a></p>
+    </div>
+  </div>
+  <div class="cb-actions">
+    <button type="button" class="cb-btn" id="cbReject">Only necessary</button>
+    <button type="button" class="cb-btn" id="cbAccept">Accept optional</button>
+    <button type="button" class="cb-cfg" id="cbConfigure"><svg viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"></line><line x1="4" y1="16" x2="20" y2="16"></line><circle cx="9" cy="8" r="2" style="fill:var(--hk-c-161617)"></circle><circle cx="15" cy="16" r="2" style="fill:var(--hk-c-161617)"></circle></svg><span id="cbConfigureLbl">Configure</span></button>
+  </div>
+  <div class="cb-config" id="cbConfig">
+    <div class="cb-row">
+      <div><b id="cbNecT">Necessary</b><span id="cbNecD">Login and security. Always on.</span></div>
+      <label class="cb-sw"><input type="checkbox" checked="" disabled=""><i></i></label>
+    </div>
+    <div class="cb-row">
+      <div><b id="cbOptT">Optional diagnostics</b><span id="cbOptD">Anonymous usage statistics via Google Analytics.</span></div>
+      <label class="cb-sw"><input type="checkbox" id="cbOptToggle"><i></i></label>
+    </div>
+    <button type="button" class="cb-btn cb-save" id="cbSave">Save my choice</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var KEY = 'hokas_cookie_consent';
+    var GA_ID = 'G-MHLHMJS8JV';
+    var tr = (document.documentElement.lang || '').toLowerCase().indexOf('tr') === 0;
+    var T = tr ? {
+      title: 'Çerezler ve gizlilik',
+      text: 'Gerekli çerezler siteyi çalışır tutar. İsteğe bağlı tarayıcı tanılamaları yalnızca izninizle çalışır.',
+      link: 'Gizlilik politikası',
+      reject: 'Sadece gerekli', accept: 'İsteğe bağlıları kabul et', configure: 'Yapılandır',
+      necT: 'Gerekli', necD: 'Oturum ve güvenlik. Her zaman açık.',
+      optT: 'İsteğe bağlı tanılama', optD: 'Google Analytics ile anonim kullanım istatistikleri.',
+      save: 'Tercihimi kaydet'
+    } : {
+      title: 'Cookies and privacy',
+      text: 'Necessary cookies keep the site working. Optional browser diagnostics run only with your permission.',
+      link: 'Privacy policy',
+      reject: 'Only necessary', accept: 'Accept optional', configure: 'Configure',
+      necT: 'Necessary', necD: 'Login and security. Always on.',
+      optT: 'Optional diagnostics', optD: 'Anonymous usage statistics via Google Analytics.',
+      save: 'Save my choice'
+    };
+    var banner = document.getElementById('cookieBanner');
+    var ids = { cbTitle: 'title', cbText: 'text', cbLink: 'link', cbReject: 'reject', cbAccept: 'accept', cbConfigureLbl: 'configure', cbNecT: 'necT', cbNecD: 'necD', cbOptT: 'optT', cbOptD: 'optD', cbSave: 'save' };
+    Object.keys(ids).forEach(function (id) { document.getElementById(id).textContent = T[ids[id]]; });
+    var optToggle = document.getElementById('cbOptToggle');
+
+    function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+    var gaLoaded = false;
+    function loadGA() {
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', { analytics_storage: 'granted' });
+        gaLoaded = true;
+        return;
+      }
+      if (gaLoaded) return;
+      gaLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('js', new Date());
+      gtag('config', GA_ID);
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+    }
+    function clearGA() {
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      }
+      try {
+        document.cookie.split(';').forEach(function (c) {
+          var n = c.split('=')[0].trim();
+          if (n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid') {
+            ['', '.' + location.hostname, '.hokas.net'].forEach(function (d) {
+              document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+            });
+          }
+        });
+      } catch (e) {}
+    }
+    function show() { optToggle.checked = get() === 'accepted'; banner.classList.add('show'); }
+    function hide() { banner.classList.remove('show', 'cfg'); }
+    function choose(accepted) {
+      set(accepted ? 'accepted' : 'rejected');
+      hide();
+      if (accepted) loadGA(); else clearGA();
+    }
+
+    document.getElementById('cbAccept').addEventListener('click', function () { choose(true); });
+    document.getElementById('cbReject').addEventListener('click', function () { choose(false); });
+    document.getElementById('cbConfigure').addEventListener('click', function () { banner.classList.toggle('cfg'); });
+    document.getElementById('cbSave').addEventListener('click', function () { choose(optToggle.checked); });
+    window.hokasOpenCookiePrefs = show;
+
+    var c = get();
+    if (c === 'accepted') {
+      loadGA();
+    } else if (c !== 'rejected') {
+      show();
+    }
+
+    document.querySelectorAll('.hk-em[data-u][data-d]').forEach(function (el) {
+      var addr = el.getAttribute('data-u') + '@' + el.getAttribute('data-d');
+      if (el.getAttribute('data-link') === '1') {
+        el.setAttribute('href', 'mailto:' + addr);
+        if (!el.textContent.trim()) el.textContent = addr;
+      } else {
+        el.textContent = addr;
+      }
+    });
+  })();
+</script>
+
+<style>
+footer.sitefooter.hk-footer { display: block; width: 100%; box-sizing: border-box; border-top: 1px solid var(--hk-c-1e1e1f); margin-top: 64px; padding: 56px 0 28px; color: var(--hk-c-8a8a8d); font: 400 14px/1.6 Inter, system-ui, sans-serif; text-align: left; }
+footer.sitefooter.hk-footer a { color: var(--hk-c-8a8a8d); text-decoration: none; transition: color .15s ease; }
+footer.sitefooter.hk-footer a:hover { color: var(--hk-c-f2f2f3); }
+footer.sitefooter.hk-footer .hk-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr; gap: 36px; }
+footer.sitefooter.hk-footer .hk-brand-name { display: inline-flex; align-items: center; gap: 10px; color: var(--hk-c-f2f2f3); font-weight: 700; font-size: 17px; letter-spacing: .08em; margin-bottom: 14px; }
+footer.sitefooter.hk-footer .hk-brand-name img { width: 30px; height: 30px; display: block; object-fit: contain; }
+footer.sitefooter.hk-footer .hk-brand { display: flex; flex-direction: column; align-items: flex-start; }
+footer.sitefooter.hk-footer .hk-brand p { margin: 0 0 18px; max-width: 300px; color: var(--hk-c-8a8a8d); }
+footer.sitefooter.hk-footer .hk-sponsor { display: inline-flex; align-items: center; gap: 12px; padding: 9px 14px 9px 9px; border: 1px solid var(--hk-c-262628); border-radius: 8px; background: linear-gradient(180deg, var(--hk-c-161617), var(--hk-c-0f0f10)); transition: border-color .18s ease, transform .18s ease, background .18s ease; }
+footer.sitefooter.hk-footer .hk-sponsor:hover { border-color: var(--hk-c-3d3d40); background: linear-gradient(180deg, var(--hk-c-1a1a1b), var(--hk-c-121213)); transform: translateY(-1px); }
+footer.sitefooter.hk-footer .hk-sp-icon { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; flex: none; border-radius: 8px; background: var(--hk-c-1c1c1e); border: 1px solid var(--hk-c-2a2a2c); }
+footer.sitefooter.hk-footer .hk-sp-icon img { width: 18px; height: 18px; display: block; }
+footer.sitefooter.hk-footer .hk-sp-text { display: flex; flex-direction: column; line-height: 1.25; }
+footer.sitefooter.hk-footer .hk-sp-text small { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--hk-c-8a8a8d); }
+footer.sitefooter.hk-footer .hk-sp-text b { font-size: 14px; font-weight: 600; color: var(--hk-c-f2f2f3); }
+footer.sitefooter.hk-footer .hk-sp-arrow { width: 14px; height: 14px; margin-left: 4px; color: var(--hk-c-5c5c60); transition: transform .18s ease, color .18s ease; }
+footer.sitefooter.hk-footer .hk-sponsor:hover .hk-sp-arrow { color: var(--hk-c-f2f2f3); transform: translate(2px, -2px); }
+footer.sitefooter.hk-footer .hk-col h2 { margin: 0 0 14px; color: var(--hk-c-d4d4d6); font: 600 12px Inter, system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+footer.sitefooter.hk-footer .hk-col ul { list-style: none; margin: 0; padding: 0; }
+footer.sitefooter.hk-footer .hk-col li { margin: 0 0 9px; }
+footer.sitefooter.hk-footer .cookie-pref { color: var(--hk-c-8a8a8d); }
+footer.sitefooter.hk-footer .hk-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--hk-c-1a1a1b); font-size: 13px; color: var(--hk-c-8a8a8d); }
+footer.sitefooter.hk-footer .hk-status { display: inline-flex; align-items: center; gap: 8px; }
+footer.sitefooter.hk-footer .hk-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--hk-c-6b6b6f); }
+@media (max-width: 860px) {
+  footer.sitefooter.hk-footer .hk-top { grid-template-columns: 1fr 1fr 1fr; gap: 32px 24px; }
+  footer.sitefooter.hk-footer .hk-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  footer.sitefooter.hk-footer { margin-top: 40px; padding: 36px 0 calc(24px + env(safe-area-inset-bottom, 0px)); font-size: 14px; padding-left: 10px; padding-right: 10px; }
+  footer.sitefooter.hk-footer .hk-top { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  footer.sitefooter.hk-footer .hk-brand p { max-width: none; margin-bottom: 16px; }
+  footer.sitefooter.hk-footer .hk-sponsor { align-self: stretch; }
+  footer.sitefooter.hk-footer .hk-sp-arrow { margin-left: auto; }
+  footer.sitefooter.hk-footer .hk-legal { grid-column: 1 / -1; }
+  footer.sitefooter.hk-footer .hk-legal ul { columns: 2; column-gap: 20px; }
+  footer.sitefooter.hk-footer .hk-legal li { break-inside: avoid; }
+  footer.sitefooter.hk-footer .hk-col h2 { margin-bottom: 10px; }
+  footer.sitefooter.hk-footer .hk-col li { margin: 0; }
+  footer.sitefooter.hk-footer .hk-col a, footer.sitefooter.hk-footer .hk-col .cookie-pref { display: inline-block; padding: 7px 0; }
+  footer.sitefooter.hk-footer .hk-bottom { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 28px; padding-top: 18px; }
+}
+@media (max-width: 380px) {
+  footer.sitefooter.hk-footer .hk-legal ul { columns: 1; }
+}
+</style>
+
+<footer class="sitefooter hk-footer">
+  <div class="hk-top">
+    <div class="hk-brand">
+      <a href="/" class="hk-brand-name" aria-label="HOKAS">
+        <picture>
+          <source type="image/webp" srcset="/assets/img/hokas-52.webp 52w, /assets/img/hokas.webp 84w" sizes="30px">
+          <img src="/assets/img/hokas.png" alt="" width="30" height="30" loading="lazy" decoding="async">
+        </picture>
+        <span>HOKAS</span>
+      </a>
+      <p>Fast, reliable hosting for your containers, bots and apps.</p>
+      <a href="https://teenbilisim.net/" target="_blank" rel="noopener noreferrer" class="hk-sponsor">
+        <span class="hk-sp-icon"><img src="/assets/img/sm/sponsor-icon.webp" alt="" loading="lazy" decoding="async" width="18" height="18" onerror="this.parentNode.style.display='none'"></span>
+        <span class="hk-sp-text"><small>Sponsored by</small> <b>TeenBilişim</b></span>
+        <svg class="hk-sp-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"></path></svg>
+      </a>
+    </div>
+    <nav class="hk-col" aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="/store">Store</a></li>
+        <li><a href="https://docs.hokas.net">Docs</a></li>
+        <li><a href="/api-docs">REST API</a></li>
+        <li><a href="/tools">Developer Tools</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="https://status.hokas.net/">Status</a></li>
+        <li><a href="/sla">SLA</a></li>
+      </ul>
+    </nav>
+    <nav class="hk-col" aria-label="Hosting">
+      <h2>Hosting</h2>
+      <ul>
+        <li><a href="/free-hosting">Free hosting</a></li>
+        <li><a href="/bot-hosting">Bot hosting</a></li>
+        <li><a href="/free-bot-hosting">Free bot hosting</a></li>
+        <li><a href="/cheap-bot-hosting">Cheap bot hosting</a></li>
+        <li><a href="/discord-bot-hosting">Free Discord bot hosting</a></li>
+        <li><a href="/free-discord-bot-hosting-alternatives">Discord bot hosting alternatives</a></li>
+        <li><a href="/discord-js-hosting">Discord.js hosting</a></li>
+        <li><a href="/discord-py-hosting">discord.py hosting</a></li>
+        <li><a href="/telegram-bot-hosting">Telegram bot hosting</a></li>
+        <li><a href="/whatsapp-bot-hosting">WhatsApp bot hosting</a></li>
+        <li><a href="/python-bot-hosting">Python bot hosting</a></li>
+        <li><a href="/python-web-hosting">Python FastAPI &amp; Flask hosting</a></li>
+        <li><a href="/free-nodejs-hosting">Free Node.js hosting</a></li>
+        <li><a href="/free-php-hosting">PHP &amp; MySQL hosting</a></li>
+        <li><a href="/free-static-website-hosting">Static website hosting</a></li>
+        <li><a href="/uptime-kuma-hosting">Uptime Kuma hosting</a></li>
+        <li><a href="/host-discord-bot-24-7">Host a Discord bot 24/7</a></li>
+        <li><a href="/free-subdomain-hosting">Free subdomain hosting</a></li>
+      </ul>
+    </nav>
+    <nav class="hk-col" aria-label="Company">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/about-us">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/legal">Legal Documents</a></li>
+      </ul>
+    </nav>
+    <nav class="hk-col hk-legal" aria-label="Legal">
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/terms-of-services">Terms</a></li>
+        <li><a href="/privacy-policy">Privacy</a></li>
+        <li><a href="/kvkk">KVKK Aydınlatma Metni</a></li>
+        <li><a href="/gdpr">GDPR Privacy Notice</a></li>
+        <li><a href="/refund-policy">Refund Policy</a></li>
+        <li><a href="/mesafeli-satis-sozlesmesi">Distance Sales Agreement</a></li>
+        <li><a href="/fair-use">Fair Use</a></li>
+        <li><button type="button" class="cookie-pref" onclick="window.hokasOpenCookiePrefs &amp;&amp; window.hokasOpenCookiePrefs()">Cookie Preferences</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="hk-bottom">
+    <span>© 2026 HOKAS. All rights reserved.</span>
+    <a class="hk-status" href="https://status.hokas.net/"><i></i>Service status</a>
+  </div>
+</footer>
+
+<script src="/assets/js/home.js?v=1796059757" defer=""></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;da803197c8434e2bb277ff4d3904577b&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+</body></html>

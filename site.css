@@ -221,3 +221,26 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 .button-brand-icon{transition:transform .25s}
 .button:hover .button-brand-icon{transform:rotate(-7deg) scale(1.12)}
 @media(prefers-reduced-motion:reduce){.stack-showcase article:after,.stack-logos span:after{transition:none!important}}
+
+/* QUIET GRID + SOLID GRAPHITE SURFACES */
+.grid-field{z-index:0;opacity:1;pointer-events:none}
+.topbar{background:#171717}
+.pixel-spectrum{z-index:1}
+.hero,.section,footer{position:relative;z-index:2}
+.bot-panel,.stack-showcase .stack-feature,.stack-showcase .stack-card,
+.tool-list>div,.resource-grid article,.contact-feature>a,.all-links{
+ background-color:#1d1d1d;
+}
+.stack-showcase{background:#343434}
+.stack-showcase .stack-feature,.stack-showcase .stack-card{background:#1d1d1d}
+.stack-showcase .stack-feature:hover,.stack-showcase .stack-card:hover{background:#252525}
+.resource-grid article{background:#1d1d1d}
+.contact-feature>a{background:#1d1d1d}
+.all-links{background:#1d1d1d}
+.tool-list>div{background:#1d1d1d}
+.hero-eagle{opacity:.30;color:#f0efeb;filter:none}
+.eagle-cut{fill:#171717;stroke:none}
+.eagle-eye{fill:#171717}
+.eagle-feather{fill:#171717;stroke:none;opacity:1}
+@media(max-width:900px){.hero-eagle{opacity:.25}}
+@media(max-width:650px){.hero-eagle{opacity:.20}}

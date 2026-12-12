@@ -61,3 +61,18 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 .hero-orbit{transform:translate3d(var(--orbit-x,0px),var(--orbit-y,0px),0);transition:transform .35s cubic-bezier(.2,.75,.25,1)}
 .mark-kotlin{color:#d69c85}.mark-node{color:#87c69a}.mark-wpf{color:#9eacd8}.mark-winui{color:#83b6d7}
 @media(prefers-reduced-motion:reduce){.hero-orbit{transform:none!important;transition:none!important}}
+
+
+/* MONOCHROME EAGLE + INTERACTIVE GRID */
+.hero{isolation:isolate}
+.hero-eagle{position:absolute;z-index:1;right:-2.5%;top:11%;width:clamp(360px,53vw,790px);height:auto;color:#e9e8e3;opacity:.19;pointer-events:none;overflow:visible;transform:translate3d(var(--eagle-x,0px),var(--eagle-y,0px),0) rotate(var(--eagle-tilt,0deg));transform-origin:55% 48%;animation:eagle-hover 8s ease-in-out infinite;will-change:transform,opacity}
+.eagle-cut{fill:none;stroke:#171717;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.eagle-eye{fill:#171717}
+.eagle-feather{fill:none;stroke:#171717;stroke-width:9;stroke-linecap:square;opacity:.82}
+.hero-eagle:after{content:""}
+.hero-content{z-index:2}
+@keyframes eagle-hover{0%,100%{translate:0 0;opacity:.17}50%{translate:0 -11px;opacity:.23}}
+.grid-field{z-index:0}
+@media(max-width:900px){.hero-eagle{width:67vw;right:-5%;top:18%;opacity:.15}}
+@media(max-width:650px){.hero-eagle{width:88vw;right:-19%;top:17%;opacity:.13}.hero-content{z-index:2}}
+@media(prefers-reduced-motion:reduce){.hero-eagle{animation:none!important;transform:none!important}}

@@ -202,3 +202,22 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 @media(max-width:900px){.stack-overview{grid-template-columns:150px 1fr}.stack-showcase .stack-feature,.stack-showcase .stack-card{min-height:390px}.stack-feature-body{grid-template-columns:1fr}.stack-feature .stack-art{height:190px;order:-1}}
 @media(max-width:650px){.stack-overview{grid-template-columns:1fr;padding:24px 0;margin-top:28px}.stack-overview strong{font-size:50px}.stack-showcase{grid-template-columns:1fr}.stack-showcase .stack-feature,.stack-showcase .stack-card{min-height:0;padding:26px 22px}.stack-feature-body{gap:24px;margin-top:26px}.stack-feature .stack-art{height:150px}.stack-feature .stack-art img{width:58px;height:58px}.stack-card-art{height:72px;margin:26px 0 22px}.stack-card-art img{width:58px;height:58px}.stack-showcase .stack-feature h3,.stack-showcase .stack-card h3{font-size:34px}.stack-logos span{min-height:43px;padding:6px 10px}.stack-logos img{width:25px;height:25px}.stack-card-index{font-size:54px}.contact-icon{width:46px;height:46px}.contact-icon img{width:25px;height:25px}}
 @media(prefers-reduced-motion:reduce){.stack-feature .stack-art img{animation:none!important}}
+
+/* Final polish: crisp surfaces, no artificial glow gradients, stronger micro-motion. */
+.stack-showcase article:before{background:none!important;opacity:0!important}
+.stack-showcase article{outline:1px solid transparent;outline-offset:-1px}
+.stack-showcase article:hover{outline-color:#686868}
+.stack-showcase article:after{content:"";position:absolute;left:0;top:0;width:2px;height:0;background:#e9e8e3;transition:height .45s var(--ease)}
+.stack-showcase article:hover:after{height:100%}
+.stack-feature .stack-art:before{background-image:repeating-linear-gradient(0deg,transparent 0 21px,#343434 22px),repeating-linear-gradient(90deg,transparent 0 21px,#343434 22px);background-size:22px 22px}
+.stack-logos span{position:relative;overflow:hidden}
+.stack-logos span:after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:#e8e7e2;transition:width .3s var(--ease)}
+.stack-logos span:hover:after{width:100%}
+.stack-logos img{transition:filter .25s,transform .3s var(--ease)}
+.stack-logos span:hover img{transform:scale(1.12) rotate(-5deg)}
+.tool-logos img{width:34px;height:34px}
+.tool-showcase>div{transition:background .3s,padding .3s var(--ease)}
+.tool-showcase>div:hover{background:#1d1d1d}
+.button-brand-icon{transition:transform .25s}
+.button:hover .button-brand-icon{transform:rotate(-7deg) scale(1.12)}
+@media(prefers-reduced-motion:reduce){.stack-showcase article:after,.stack-logos span:after{transition:none!important}}

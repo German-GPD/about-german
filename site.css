@@ -270,3 +270,26 @@ body{font-family:var(--sans);letter-spacing:.012em;word-spacing:.055em}
 .stack-logos span{letter-spacing:.045em}
 @media(max-width:900px){.tech-item{font-size:11px}.tech-logo{width:26px;height:26px}.marquee-track{animation-duration:64s}}
 @media(max-width:650px){.hero-title{letter-spacing:-.045em;word-spacing:.04em}.display-heading{letter-spacing:-.025em;word-spacing:.07em}.tech-item{font-size:10px}.tech-logo{width:24px;height:24px}.marquee-track{animation-duration:52s}.stack-showcase{grid-template-columns:1fr}.stack-showcase .stack-feature{grid-column:auto}.stack-showcase .stack-card{min-height:0}}
+
+/* JetBrains product suite */
+.jetbrains-section{position:relative;z-index:2}
+.jetbrains-section .section-head{display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:40px;margin-bottom:42px}
+.jetbrains-section .section-head>p{max-width:470px;color:var(--muted);line-height:1.8}
+.jetbrains-section .section-kicker{display:block;margin-bottom:18px;color:var(--muted);font:500 10px var(--mono);letter-spacing:.18em}
+.jetbrains-section .display-heading span{color:#aaa}
+.jb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.jb-card{position:relative;display:flex;flex-direction:column;min-height:270px;padding:24px;background:#1d1d1d;border:1px solid #343434;color:inherit;text-decoration:none;overflow:hidden;transition:transform .28s ease,border-color .28s ease,background .28s ease}
+.jb-card:hover{transform:translateY(-5px);border-color:#777;background:#222}
+.jb-card-head{display:flex;justify-content:space-between;align-items:center;color:#8c8c8c;font:500 10px var(--mono);letter-spacing:.14em}
+.jb-type{padding:6px 9px;border:1px solid #3d3d3d;background:#242424;color:#c5c5c5}
+.jb-product-mark{display:grid;place-items:center;width:58px;height:58px;margin:26px 0 18px;border:1px solid #484848;background:#252525;color:#eee;font:700 19px var(--mono);letter-spacing:-.08em}
+.jb-card-copy{max-width:340px}
+.jb-card-copy h3{margin:0 0 8px;font-size:23px;letter-spacing:-.035em}
+.jb-card-copy p{margin:0;color:#a6a6a6;font-size:13px;line-height:1.65}
+.jb-arrow{position:absolute;right:24px;bottom:24px;color:#777;font-size:18px;transition:transform .2s ease,color .2s ease}
+.jb-card:hover .jb-arrow{transform:translate(3px,-3px);color:#fff}
+.jb-clion .jb-product-mark{border-color:#4c796b}.jb-pycharm .jb-product-mark{border-color:#8a7950}.jb-webstorm .jb-product-mark{border-color:#567b67}.jb-phpstorm .jb-product-mark{border-color:#6475a1}.jb-goland .jb-product-mark{border-color:#4f8391}.jb-idea .jb-product-mark{border-color:#866c9b}
+.jb-footer{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:18px;padding:18px 0;border-top:1px solid #343434;color:#858585;font:500 10px var(--mono);letter-spacing:.12em}
+.jb-footer a{color:#ddd;text-decoration:none;letter-spacing:.04em}.jb-footer a:hover{color:#fff}
+@media(max-width:900px){.jb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jetbrains-section .section-head{grid-template-columns:1fr;gap:16px}}
+@media(max-width:600px){.jb-grid{grid-template-columns:1fr}.jb-card{min-height:235px;padding:20px}.jb-product-mark{margin:20px 0 14px}.jb-footer{align-items:flex-start;flex-direction:column}.jetbrains-section .section-head{margin-bottom:26px}}

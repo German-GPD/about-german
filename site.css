@@ -78,3 +78,32 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 /* Official Devicon SVG logos, stored locally in assets/icons. */
 .tech-logo{width:31px;height:31px;object-fit:contain;flex:none}
 @media(max-width:650px){.tech-logo{width:27px;height:27px}}
+
+/* STACK SHOWCASE — larger brand-led cards */
+.stack-showcase{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);background:#191919}
+.stack-showcase .stack-feature,.stack-showcase .stack-card{position:relative;overflow:hidden;min-height:370px;padding:clamp(25px,3.2vw,46px);border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;transform-style:preserve-3d;transition:background .35s,border-color .35s,transform .2s}
+.stack-showcase .stack-feature{grid-row:span 1;grid-column:span 2;min-height:410px;background:#202020}
+.stack-showcase .stack-card:hover,.stack-showcase .stack-feature:hover{background:#252525}
+.stack-card-top{display:flex;justify-content:space-between;gap:16px;font:9px var(--mono);letter-spacing:.12em;color:var(--quiet)}
+.stack-status{color:#dedbd3}
+.stack-showcase .stack-icon{display:flex;align-items:center;gap:13px;width:auto;height:64px;margin:35px 0 23px}
+.stack-showcase .stack-icon img{width:48px;height:48px;object-fit:contain;filter:grayscale(1) brightness(1.8);transition:filter .3s,transform .35s}
+.stack-showcase article:hover .stack-icon img{filter:none;transform:translateY(-5px) rotate(-4deg)}
+.stack-showcase .stack-card-large .stack-icon img{width:58px;height:58px}
+.stack-showcase .stack-feature h3,.stack-showcase .stack-card h3{font-size:clamp(25px,3vw,38px);letter-spacing:-.06em;margin:0 0 12px}
+.stack-showcase .stack-feature p,.stack-showcase .stack-card p{max-width:560px;font-size:13px;line-height:1.8;margin:0 0 24px}
+.stack-logos{display:flex;flex-wrap:wrap;gap:9px}
+.stack-logos span{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:7px 12px;border:1px solid #414141;background:#1b1b1b;color:#d6d4cf;font:10px var(--mono);transition:background .25s,border-color .25s,transform .25s}
+.stack-logos span:hover{background:#292929;border-color:#777;transform:translateY(-3px)}
+.stack-logos img{width:25px;height:25px;object-fit:contain;filter:grayscale(1) brightness(1.65);transition:filter .25s}
+.stack-logos span:hover img{filter:none}
+.stack-logos .type-mark{font-size:10px;color:#aaa;min-width:44px;justify-content:center}
+.stack-card-index{position:absolute;right:24px;bottom:22px;font:800 50px/1 var(--sans);letter-spacing:-.1em;color:#333;pointer-events:none}
+.stack-showcase article:hover .stack-card-index{color:#555}
+.tool-showcase>div{grid-template-columns:45px minmax(0,1fr) auto;min-height:108px;padding:23px 10px}
+.tool-logos{display:flex;align-items:center;gap:13px}
+.tool-logos img{width:29px;height:29px;object-fit:contain;filter:grayscale(1) brightness(1.7);opacity:.8;transition:filter .25s,opacity .25s,transform .25s}
+.tool-showcase>div:hover .tool-logos img{filter:none;opacity:1;transform:translateY(-3px)}
+@media(max-width:900px){.stack-showcase .stack-card,.stack-showcase .stack-feature{min-height:340px}.tool-showcase>div{grid-template-columns:32px minmax(0,1fr);}.tool-logos{grid-column:2;grid-row:2;margin-top:12px}}
+@media(max-width:650px){.stack-showcase{grid-template-columns:1fr}.stack-showcase .stack-feature{grid-column:auto;min-height:0}.stack-showcase .stack-card{min-height:0}.stack-showcase .stack-icon{margin:28px 0 20px;height:48px}.stack-showcase .stack-icon img{width:38px;height:38px}.stack-showcase .stack-card-large .stack-icon img{width:44px;height:44px}.stack-showcase .stack-feature h3,.stack-showcase .stack-card h3{font-size:27px}.stack-logos span{min-height:40px;padding:6px 9px}.stack-logos img{width:22px;height:22px}.stack-card-index{font-size:38px}.tool-showcase>div{padding:19px 0}.tool-logos img{width:25px;height:25px}}
+/* Larger, more responsive grid; cursor creates a moving field of bright cells. */

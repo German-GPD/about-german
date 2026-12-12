@@ -19,4 +19,11 @@ for(let y=0;y<=h+cell;y+=cell){ctx.beginPath();for(let x=0;x<=w+cell;x+=8){let d
 if(fine&&!reduced&&Math.hypot(mouse.x-current.x,mouse.y-current.y)>0.7)raf=requestAnimationFrame(draw);else raf=0}
 if(fine&&!reduced){addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;if(!raf)raf=requestAnimationFrame(draw)});addEventListener('pointerleave',()=>{mouse.x=-1000;mouse.y=-1000;if(!raf)raf=requestAnimationFrame(draw)})}
 document.addEventListener('visibilitychange',()=>{active=document.visibilityState==='visible';if(active)draw(true);else if(raf)cancelAnimationFrame(raf)});addEventListener('resize',resize,{passive:true});resize()}
+}
+const hero=$('.hero'),orbit=$('.hero-orbit');
+if(hero&&orbit&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let move=0;
+ hero.addEventListener('pointermove',e=>{if(move)return;move=requestAnimationFrame(()=>{move=0;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;orbit.style.setProperty('--orbit-x',(x*12).toFixed(1)+'px');orbit.style.setProperty('--orbit-y',(y*9).toFixed(1)+'px')})},{passive:true});
+ hero.addEventListener('pointerleave',()=>{orbit.style.setProperty('--orbit-x','0px');orbit.style.setProperty('--orbit-y','0px')},{passive:true});
+}
 })();

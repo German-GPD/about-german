@@ -32,7 +32,7 @@
     closeMobileNav();
   }));
 
-  const navLinks = [...document.querySelectorAll(".side-nav .side-link, .mobile-nav .side-link")];
+  const navLinks = [...document.querySelectorAll(".topbar-nav .topbar-nav-link, .mobile-nav .side-link")];
   const navTargets = [...new Set(navLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean))];
   if ("IntersectionObserver" in window && navTargets.length) {
     const observer = new IntersectionObserver(entries => {

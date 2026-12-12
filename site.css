@@ -627,3 +627,38 @@ body :is(p,li,dd,dt,label,input,textarea,button){
 .marquee-track{animation-duration:100s}
 @media(max-width:900px){.stack-showcase{grid-template-columns:1fr 1fr}.stack-showcase .stack-feature{grid-column:1/-1}.tool-showcase>div{grid-template-columns:32px minmax(0,1fr)}.tool-showcase .tool-logos{grid-column:2;grid-row:auto}}
 @media(max-width:650px){.stack-showcase{grid-template-columns:1fr}.stack-showcase .stack-feature{grid-column:auto}.stack-showcase .stack-card{min-height:0}.tool-showcase>div{grid-template-columns:28px minmax(0,1fr);gap:12px}.tool-showcase .tool-logos{grid-column:2;grid-row:2}.tech-wordmark small{font-size:7px}}
+
+
+/* TYPE SYSTEM — Bitcount display, Source Code Pro body, pixel micro-accents */
+:root{
+ --display:'Bitcount Grid Double','Source Code Pro',monospace;
+ --mono:'Source Code Pro',monospace;
+ --pixel:'Press Start 2P',monospace;
+}
+body,button,input,textarea,select{font-family:var(--mono)}
+.hero-title,.display-heading{
+ font-family:var(--display)!important;
+ font-weight:650;
+ letter-spacing:-.055em;
+ line-height:1.04;
+}
+h3,h4,.tool-list h3,.resource-grid h3,.stack-card h3{
+ font-family:var(--mono);
+ font-weight:700;
+}
+.eyebrow,.hero-index,.section-label,.tool-number,.stack-card-index,
+.stack-card-top,.resource-grid small,.contact-feature small,
+.marquee-heading,.tool-note{
+ font-family:var(--pixel)!important;
+ letter-spacing:-.04em;
+}
+.eyebrow,.hero-index,.section-label{font-size:8px}
+.tool-number,.stack-card-index,.resource-grid small,.contact-feature small{font-size:7px}
+.stack-card-top,.marquee-heading,.tool-note{font-size:6px}
+footer{font-family:var(--pixel);font-size:7px}
+footer .wordmark{font-family:var(--display)}
+@media(max-width:650px){
+ .hero-title,.display-heading{letter-spacing:-.065em;line-height:1.1}
+ .eyebrow,.hero-index,.section-label{font-size:6px}
+ .stack-card-top,.marquee-heading,.tool-note{font-size:5px}
+}

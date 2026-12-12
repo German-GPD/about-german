@@ -1,6 +1,6 @@
 # German / GPD
 
-Личное цифровое пространство Германа — разработка, технологии, инструменты и небольшие эксперименты.
+Личное цифровое пространство German / GPD — разработка, технологии, интерфейсы, инструменты и цифровые эксперименты.
 
 **Сайт:** https://german-gpd.github.io/about-german/  
 **GitHub:** https://github.com/German-GPD  
@@ -8,29 +8,21 @@
 
 ## Что внутри
 
-- **Profile** — коротко обо мне и GPD Bot с мини-игрой Pixel Run.
+- **Profile** — кратко обо мне, GPD Bot и мини-игра Pixel Run.
 - **Stack & Skills** — технологии и направления, с которыми работаю и которые изучаю.
-- **Toolkit** — основные инструменты разработки, дизайна и публикации.
-- **Community Picks** — подборка полезных сторонних программ из German'$ Code Team.
-- **Contact** — основные и дополнительные социальные площадки.
+- **Toolkit** — IDE, инструменты разработки, дизайн, публикация, ИИ и командная работа.
+- **Community Picks** — подборка полезных программ от German'$ Code Team.
+- **Contact** — основные и дополнительные площадки.
 
 ## Визуальная система
 
-Минималистичный графитовый интерфейс, крупная типографика, полноэкранная клетчатая сетка с деликатной реакцией на курсор и пиксельные радужные акценты. Motion уважает `prefers-reduced-motion`; сайт не требует фреймворков или сборки.
+Графитовые поверхности, выразительная типографика, монохромный векторный маскот, клетчатая сетка с подсветкой одной ячейки под курсором и точечные пиксельные акценты. Анимации учитывают `prefers-reduced-motion`.
 
 ## Технологии
 
 HTML · CSS · Vanilla JavaScript · Canvas API · GitHub Pages
 
-## Локальный запуск
-
-```bash
-git clone https://github.com/German-GPD/about-german.git
-cd about-german
-python -m http.server 8000
-```
-
-Открой http://localhost:8000.
+Сайт не требует сборщика или JavaScript-фреймворка. Локальные логотипы лежат в `assets/icons/`.
 
 ## Структура
 
@@ -41,9 +33,28 @@ about-german/
 ├── script.js
 ├── game.js
 ├── 404.html
-├── poap
+├── assets/
+│   ├── eagle-silhouette.svg
+│   └── icons/
+├── tools/
+│   └── optimize_images.py
+├── robots.txt
+├── sitemap.xml
+├── README.md
 └── LICENSE
 ```
+
+Файлы подтверждения Google и Яндекса оставлены в корне для поисковой верификации.
+
+## Локальный запуск
+
+```bash
+git clone https://github.com/German-GPD/about-german.git
+cd about-german
+python -m http.server 8000
+```
+
+Открой http://localhost:8000.
 
 ## Лицензия
 

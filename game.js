@@ -3,6 +3,8 @@
   const canvas = document.getElementById("runnerCanvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const gameDetails = canvas.closest("details");
   const startButton = document.getElementById("gameStart");
   const statusEl = document.getElementById("gameStatus");
   const scoreEl = document.getElementById("gameScore");
@@ -38,7 +40,7 @@
     obstacles.forEach(drawCactus);
     drawDino(player.x,player.y,player.duck);
     particles.forEach(p=>pixel(p.x,p.y,3,3,p.color));
-    if(!started){ctx.fillStyle="#edf1e9";ctx.font="12px monospace";ctx.textAlign="center";ctx.fillText("НАЖМИ «НАЧАТЬ» ИЛИ ПРОБЕЛ",W/2,90);}
+    if(!started){ctx.fillStyle="#edf1e9";ctx.font="12px monospace";ctx.textAlign="center";ctx.fillText("НАЖМИ «НАЧАТЬ» ИЛИ КОСНИСЬ ПОЛЯ",W/2,90);}
     if(dead){ctx.fillStyle="#e48d80";ctx.font="bold 24px monospace";ctx.textAlign="center";ctx.fillText("ЗАБЕГ ОКОНЧЕН",W/2,90);ctx.fillStyle="#edf1e9";ctx.font="12px monospace";ctx.fillText("НАЖМИ ПОВТОРИТЬ И ПОПРОБУЙ ЕЩЁ",W/2,116);}
   }
   function reset() {
@@ -49,7 +51,7 @@
   }
   function jump() {
     if(!started||dead){reset();return;}
-    if(!running)return;
+    if(!running||player.duck)return;
     if(player.y>=ground-player.h-1){player.vy=-12.2;burst(player.x+12,ground-5);}
   }
   function burst(x,y){for(let i=0;i<7;i++)particles.push({x,y,vx:(Math.random()-.5)*4,vy:-Math.random()*3,color:i%2?"#b3a8ff":"#e9c17d",life:18});}
@@ -62,23 +64,45 @@
     if(player.y>ground-player.h){player.y=ground-player.h;player.vy=0;}
     obstacles.forEach(o=>o.x-=speed*dt);obstacles=obstacles.filter(o=>o.x+o.w>-5);
     particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.16*dt;p.life-=dt;});particles=particles.filter(p=>p.life>0);
-    const px=player.x+4,py=player.y+5,pw=player.w-8,ph=player.h-7;
+    const px=player.x+(player.duck?2:4),py=player.duck?ground-20:player.y+5,pw=player.duck?38:player.w-8,ph=player.duck?17:player.h-7;
     if(obstacles.some(o=>px<o.x+o.w-3&&px+pw>o.x+3&&py<o.y+o.h&&py+ph>o.y+3)){finish();return;}
     scoreEl.textContent=fmt(score);drawScene();raf=requestAnimationFrame(loop);
   }
   function finish(){
     running=false;dead=true;started=true;
-    const final=Math.floor(score);
-    if(final>best){best=final;bestEl.textContent=fmt(best);try{localStorage.setItem("gpd-pixel-run-best",String(best));}catch(_){}}
-    statusEl.textContent="РЕКОРД? ЕСТЬ К ЧЕМУ СТРЕМИТЬСЯ";startButton.textContent="↻ ПОВТОРИТЬ";drawScene();
+    const final=Math.floor(score),isRecord=final>best;
+    if(isRecord){best=final;bestEl.textContent=fmt(best);try{localStorage.setItem("gpd-pixel-run-best",String(best));}catch(_){}}
+    statusEl.textContent=isRecord?"НОВЫЙ РЕКОРД!":"ЗАБЕГ ЗАВЕРШЁН";
+    startButton.textContent="↻ ПОВТОРИТЬ";drawScene();
   }
   function sound(){if(muted)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();const osc=audio.createOscillator(),gain=audio.createGain();osc.type="square";osc.frequency.value=560;gain.gain.value=.035;osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.055);}catch(_){}}
   function doJump(){sound();jump();}
-  startButton.addEventListener("click",()=>{if(!started||dead)reset();else reset();});
-  canvas.addEventListener("pointerdown",e=>{e.preventDefault();doJump();});
+  startButton.addEventListener("click",()=>{reset();canvas.focus({preventScroll:true});});
+  canvas.addEventListener("pointerdown",e=>{e.preventDefault();canvas.focus({preventScroll:true});doJump();});
   window.addEventListener("keydown",e=>{
-    if(["Space","ArrowUp","KeyW"].includes(e.code)&&!e.repeat&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")){e.preventDefault();doJump();}
+    if(!gameDetails?.open||document.activeElement!==canvas)return;
+    if(e.code==="ArrowDown"&&running&&player.y>=ground-player.h-1){e.preventDefault();player.duck=true;return;}
+    if(["Space","ArrowUp","KeyW"].includes(e.code)&&!e.repeat){e.preventDefault();doJump();}
   });
+  window.addEventListener("keyup",e=>{
+    if(e.code==="ArrowDown")player.duck=false;
+  });
+  window.addEventListener("blur",()=>{player.duck=false;});
   muteButton.addEventListener("click",()=>{muted=!muted;muteButton.textContent=muted?"ЗВУК: ВЫКЛ":"ЗВУК: ВКЛ";muteButton.setAttribute("aria-pressed",String(!muted));if(!muted)sound();});
+  gameDetails?.addEventListener("toggle",()=>{
+    if(!gameDetails.open&&running){
+      running=false;cancelAnimationFrame(raf);raf=0;
+      statusEl.textContent="ПАУЗА — ЗАБЕГ СОХРАНЁН";
+      startButton.textContent="↻ НАЧАТЬ ЗАНОВО";
+      player.duck=false;
+    }
+  });
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden&&running){
+      running=false;cancelAnimationFrame(raf);raf=0;
+      statusEl.textContent="ПАУЗА — ВКЛАДКА СКРЫТА";
+      player.duck=false;
+    }
+  });
   drawScene();
 })();

@@ -37,8 +37,11 @@ if(canvas&&ctx){
   if(gridCache.width)ctx.drawImage(gridCache,0,0,w,h);
   if(opacity>.006&&current.x>=0){
    const gx=Math.floor(current.x/cell)*cell,gy=Math.floor(current.y/cell)*cell,inset=4;
-   ctx.fillStyle='rgba(250,250,247,'+Math.min(.96,opacity).toFixed(3)+')';
-   ctx.fillRect(gx+inset,gy+inset,cell-inset*2,cell-inset*2);
+   const blocked=$('.hero-title,.display-heading').some(el=>{const r=el.getBoundingClientRect();return gx+cell>r.left&&gx<r.right&&gy+cell>r.top&&gy<r.bottom});
+   if(!blocked){
+    ctx.fillStyle='rgba(250,250,247,'+Math.min(.72,opacity*.72).toFixed(3)+')';
+    ctx.fillRect(gx+inset,gy+inset,cell-inset*2,cell-inset*2);
+   }
   }
  }
  function frame(){

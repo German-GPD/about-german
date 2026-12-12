@@ -82,15 +82,16 @@ if(canvas&&ctx){
  });
  addEventListener('resize',resize,{passive:true});resize();
 }
-const hero=$('.hero'),eagle=$('.hero-eagle');
-const tiltCards=$$('[data-tilt]');
+const hero=$('.hero'),eagles=$('.hero-eagle');
+const tiltCards=$('[data-tilt]');
 if(!reduced&&fine){tiltCards.forEach(card=>{let frame=0;card.addEventListener('pointermove',e=>{if(frame)return;frame=requestAnimationFrame(()=>{frame=0;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.setProperty('--spot-x',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');card.style.setProperty('--spot-y',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');card.style.transform='perspective(1100px) rotateX('+(-y*5.2).toFixed(2)+'deg) rotateY('+(x*5.2).toFixed(2)+'deg) translateY(-5px)'})},{passive:true});card.addEventListener('pointerleave',()=>{card.style.transform='';card.style.removeProperty('--spot-x');card.style.removeProperty('--spot-y')},{passive:true})})}
-if(hero&&eagle&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+if(hero&&eagles.length&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  let move=0;
+ const resetEagles=()=>eagles.forEach(eagle=>{eagle.style.setProperty('--eagle-x','0px');eagle.style.setProperty('--eagle-y','0px');eagle.style.setProperty('--eagle-tilt','0deg')});
  hero.addEventListener('pointermove',e=>{
   if(move)return;
-  move=requestAnimationFrame(()=>{move=0;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;eagle.style.setProperty('--eagle-x',(x*-19).toFixed(1)+'px');eagle.style.setProperty('--eagle-y',(y*-13).toFixed(1)+'px');eagle.style.setProperty('--eagle-tilt',(x*1.2).toFixed(2)+'deg')});
+  move=requestAnimationFrame(()=>{move=0;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;eagles.forEach((eagle,index)=>{const direction=index===0?1:-1;eagle.style.setProperty('--eagle-x',(x*-19*direction).toFixed(1)+'px');eagle.style.setProperty('--eagle-y',(y*-13).toFixed(1)+'px');eagle.style.setProperty('--eagle-tilt',(x*1.2*direction).toFixed(2)+'deg')})});
  },{passive:true});
- hero.addEventListener('pointerleave',()=>{eagle.style.setProperty('--eagle-x','0px');eagle.style.setProperty('--eagle-y','0px');eagle.style.setProperty('--eagle-tilt','0deg')},{passive:true});
+ hero.addEventListener('pointerleave',resetEagles,{passive:true});
 }
 })();

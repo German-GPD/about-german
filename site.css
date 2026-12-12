@@ -41,9 +41,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 .marquee-group{display:flex;align-items:center;flex:none;gap:clamp(22px,3.3vw,52px);padding:0 clamp(22px,3.3vw,52px)}
 .tech-item{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:11px var(--mono);color:#d0cec8;letter-spacing:.015em;transition:color .2s,transform .2s}
 .tech-item:hover{color:#fff;transform:translateY(-3px)}
-.tech-mark{width:31px;height:31px;display:grid;place-items:center;border:1px solid #555;background:#222;font:10px var(--mono);font-style:normal;color:#eee;transition:transform .25s,border-color .25s}
-.tech-item:hover .tech-mark{transform:rotate(-8deg) scale(1.12);border-color:#aaa}
-.mark-html{color:#f07854}.mark-css{color:#68a9e8}.mark-js{color:#e6d05b}.mark-ts{color:#6ea8dc}.mark-py{color:#e5c45d}.mark-c{color:#9db6d5}.mark-cs{color:#b995d8}.mark-rs{color:#d3b69b}.mark-php{color:#a6a3d7;font-size:8px}.mark-vue{color:#80bd91}.mark-qt{color:#8ecb9a}.mark-sql{color:#85b6ce}.mark-git{color:#e58d73}.mark-gh{color:#ddd}
+.tech-logo{width:31px;height:31px;display:block;object-fit:contain;flex:none;filter:grayscale(1) brightness(1.8);transition:transform .25s,filter .25s}
+.tech-item:hover .tech-logo{transform:translateY(-3px) scale(1.1);filter:none}
 .marquee-window:hover .marquee-track,.marquee-window:focus-within .marquee-track{animation-play-state:paused}
 .marquee-rainbow{height:5px;display:flex;gap:3px;overflow:hidden}
 .marquee-rainbow i{height:5px;min-width:9px;flex:1;background:#f06457;animation:rainbow-pulse 3.4s steps(2,end) infinite}
@@ -59,7 +58,6 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 @media(prefers-reduced-motion:reduce){.orbit-track,.orbit-track:after,.orbit-cross,.pixel-rainbow,.pixel-rainbow i,.marquee-track,.marquee-rainbow i{animation:none!important}.marquee-window{overflow-x:auto}.marquee-track{transform:none}.marquee-group[aria-hidden=true]{display:none}}
 
 .hero-orbit{transform:translate3d(var(--orbit-x,0px),var(--orbit-y,0px),0);transition:transform .35s cubic-bezier(.2,.75,.25,1)}
-.mark-kotlin{color:#d69c85}.mark-node{color:#87c69a}.mark-wpf{color:#9eacd8}.mark-winui{color:#83b6d7}
 @media(prefers-reduced-motion:reduce){.hero-orbit{transform:none!important;transition:none!important}}
 
 
@@ -76,3 +74,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 @media(max-width:900px){.hero-eagle{width:67vw;right:-5%;top:18%;opacity:.15}}
 @media(max-width:650px){.hero-eagle{width:88vw;right:-19%;top:17%;opacity:.13}.hero-content{z-index:2}}
 @media(prefers-reduced-motion:reduce){.hero-eagle{animation:none!important;transform:none!important}}
+
+/* Official Devicon SVG logos, stored locally in assets/icons. */
+.tech-logo{width:31px;height:31px;object-fit:contain;flex:none}
+@media(max-width:650px){.tech-logo{width:27px;height:27px}}

@@ -3,6 +3,8 @@
   const canvas = document.getElementById("runnerCanvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const gameDetails = canvas.closest("details");
   const startButton = document.getElementById("gameStart");
   const statusEl = document.getElementById("gameStatus");
   const scoreEl = document.getElementById("gameScore");
@@ -62,7 +64,7 @@
     if(player.y>ground-player.h){player.y=ground-player.h;player.vy=0;}
     obstacles.forEach(o=>o.x-=speed*dt);obstacles=obstacles.filter(o=>o.x+o.w>-5);
     particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.16*dt;p.life-=dt;});particles=particles.filter(p=>p.life>0);
-    const px=player.x+4,py=player.y+5,pw=player.w-8,ph=player.h-7;
+    const px=player.x+(player.duck?2:4),py=player.duck?ground-20:player.y+5,pw=player.duck?38:player.w-8,ph=player.duck?17:player.h-7;
     if(obstacles.some(o=>px<o.x+o.w-3&&px+pw>o.x+3&&py<o.y+o.h&&py+ph>o.y+3)){finish();return;}
     scoreEl.textContent=fmt(score);drawScene();raf=requestAnimationFrame(loop);
   }
@@ -74,10 +76,15 @@
   }
   function sound(){if(muted)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();const osc=audio.createOscillator(),gain=audio.createGain();osc.type="square";osc.frequency.value=560;gain.gain.value=.035;osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.055);}catch(_){}}
   function doJump(){sound();jump();}
-  startButton.addEventListener("click",()=>{if(!started||dead)reset();else reset();});
-  canvas.addEventListener("pointerdown",e=>{e.preventDefault();doJump();});
+  startButton.addEventListener("click",()=>{reset();canvas.focus({preventScroll:true});});
+  canvas.addEventListener("pointerdown",e=>{e.preventDefault();canvas.focus({preventScroll:true});doJump();});
   window.addEventListener("keydown",e=>{
-    if(["Space","ArrowUp","KeyW"].includes(e.code)&&!e.repeat&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")){e.preventDefault();doJump();}
+    if(!gameDetails?.open||document.activeElement!==canvas)return;
+    if(e.code==="ArrowDown"&&running){e.preventDefault();player.duck=true;return;}
+    if(["Space","ArrowUp","KeyW"].includes(e.code)&&!e.repeat){e.preventDefault();doJump();}
+  });
+  window.addEventListener("keyup",e=>{
+    if(e.code==="ArrowDown")player.duck=false;
   });
   muteButton.addEventListener("click",()=>{muted=!muted;muteButton.textContent=muted?"ЗВУК: ВЫКЛ":"ЗВУК: ВКЛ";muteButton.setAttribute("aria-pressed",String(!muted));if(!muted)sound();});
   drawScene();

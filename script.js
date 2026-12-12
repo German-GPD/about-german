@@ -8,36 +8,77 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=$(a.ge
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 const reveal=$$('.reveal');
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.12});reveal.forEach(el=>io.observe(el))}else reveal.forEach(el=>el.classList.add('is-visible'));
+const topNav=$('.topbar nav'),topNavLinks=topNav?$$('a[href^="#"]',topNav):[];
+if(topNavLinks.length&&'IntersectionObserver'in window){
+ const sectionObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(!entry.isIntersecting)return;
+   topNavLinks.forEach(link=>{
+    const active=link.getAttribute('href')==='#'+entry.target.id;
+    link.classList.toggle('is-current',active);
+    if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+   });
+  });
+ },{rootMargin:'-25% 0px -65% 0px',threshold:0});
+ topNavLinks.forEach(link=>{const target=$(link.getAttribute('href'));if(target)sectionObserver.observe(target)});
+}
 const messages=['Я не торможу. Я загружаю следующий уровень реальности.','Пиксель к пикселю — и готов новый проект.','Сначала работает. Потом красиво. Потом идеально.','Мой план? Ещё один коммит.','Ошибки — это просто незапланированные функции.','Система стабильна. Почти.'];let messageIndex=0;
 $('#botSpeak')?.addEventListener('click',()=>{messageIndex=(messageIndex+1)%messages.length;const p=$('#robotMessage');p.animate?.([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:260,easing:'ease-out'});p.textContent=messages[messageIndex]});
-const canvas=$('#gridField'),ctx=canvas?.getContext('2d',{alpha:true}),fine=matchMedia('(hover:hover) and (pointer:fine)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas=$('#gridField'),ctx=canvas?.getContext('2d',{alpha:true});
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(canvas&&ctx){
- let w=0,h=0,dpr=1,raf=0,active=true,opacity=0,cell=116;
+ let w=0,h=0,dpr=1,cell=44,raf=0,active=true,opacity=0;
+ const gridCache=document.createElement('canvas'),gridCtx=gridCache.getContext('2d');
  const pointer={x:-1,y:-1},current={x:-1,y:-1};
- function resize(){cell=innerWidth<650?34:innerWidth<1000?42:50;dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);draw(true)}
- function draw(force=false){
+ function paint(){
   if(!active)return;
   ctx.clearRect(0,0,w,h);
-  // Quiet, fixed notebook grid. Only the single cell under the pointer is animated.
-  ctx.strokeStyle='rgba(220,219,214,.075)';ctx.lineWidth=1;
-  for(let x=0;x<=w;x+=cell){ctx.beginPath();ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,h);ctx.stroke()}
-  for(let y=0;y<=h;y+=cell){ctx.beginPath();ctx.moveTo(0,y+.5);ctx.lineTo(w,y+.5);ctx.stroke()}
-  const target=fine&&!reduced&&pointer.x>=0?1:0;
-  current.x+=(pointer.x-current.x)*.34;current.y+=(pointer.y-current.y)*.34;
-  opacity+=(target-opacity)*(target?.3:.12);
-  if(opacity>.008&&current.x>=0){
-   const gx=Math.floor(current.x/cell)*cell,gy=Math.floor(current.y/cell)*cell;
-   const inset=5;
-   ctx.fillStyle='rgba(250,250,247,'+Math.min(.98,opacity).toFixed(3)+')';
+  if(gridCache.width)ctx.drawImage(gridCache,0,0,w,h);
+  if(opacity>.006&&current.x>=0){
+   const gx=Math.floor(current.x/cell)*cell,gy=Math.floor(current.y/cell)*cell,inset=4;
+   ctx.fillStyle='rgba(250,250,247,'+Math.min(.96,opacity).toFixed(3)+')';
    ctx.fillRect(gx+inset,gy+inset,cell-inset*2,cell-inset*2);
   }
-  if(opacity>.008||target)raf=requestAnimationFrame(draw);else raf=0;
+ }
+ function frame(){
+  raf=0;if(!active)return;
+  const target=fine&&!reduced&&pointer.x>=0?1:0;
+  if(target){
+   if(current.x<0){current.x=pointer.x;current.y=pointer.y}
+   else{current.x+=(pointer.x-current.x)*.32;current.y+=(pointer.y-current.y)*.32}
+  }
+  opacity+=(target-opacity)*.24;
+  if(Math.abs(target-opacity)<.008)opacity=target;
+  paint();
+  const moving=target&&Math.hypot(pointer.x-current.x,pointer.y-current.y)>.65;
+  if(moving||Math.abs(target-opacity)>.01)raf=requestAnimationFrame(frame);
+  else if(!target){current.x=-1;current.y=-1}
+ }
+ function requestFrame(){if(active&&!raf)raf=requestAnimationFrame(frame)}
+ function resize(){
+  cell=innerWidth<420?28:innerWidth<650?32:innerWidth<1000?38:44;
+  dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  gridCache.width=Math.round(w*dpr);gridCache.height=Math.round(h*dpr);
+  if(gridCtx){
+   gridCtx.setTransform(dpr,0,0,dpr,0,0);
+   gridCtx.clearRect(0,0,w,h);gridCtx.strokeStyle='rgba(220,219,214,.075)';gridCtx.lineWidth=1;
+   for(let x=0;x<=w;x+=cell){gridCtx.beginPath();gridCtx.moveTo(x+.5,0);gridCtx.lineTo(x+.5,h);gridCtx.stroke()}
+   for(let y=0;y<=h;y+=cell){gridCtx.beginPath();gridCtx.moveTo(0,y+.5);gridCtx.lineTo(w+.5,y+.5);gridCtx.stroke()}
+  }
+  paint();if(pointer.x>=0)requestFrame();
  }
  if(fine&&!reduced){
-  addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;if(!raf)raf=requestAnimationFrame(draw)},{passive:true});
-  addEventListener('pointerleave',()=>{pointer.x=-1;pointer.y=-1;if(!raf)raf=requestAnimationFrame(draw)},{passive:true});
+  addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;requestFrame()},{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{pointer.x=-1;pointer.y=-1;requestFrame()},{passive:true});
+  addEventListener('blur',()=>{pointer.x=-1;pointer.y=-1;requestFrame()},{passive:true});
  }
- document.addEventListener('visibilitychange',()=>{active=document.visibilityState==='visible';if(active)draw(true);else if(raf){cancelAnimationFrame(raf);raf=0}});
+ document.addEventListener('visibilitychange',()=>{
+  active=document.visibilityState==='visible';
+  if(!active&&raf){cancelAnimationFrame(raf);raf=0}
+  if(active){paint();if(pointer.x>=0||opacity>0)requestFrame()}
+ });
  addEventListener('resize',resize,{passive:true});resize();
 }
 const hero=$('.hero'),eagle=$('.hero-eagle');

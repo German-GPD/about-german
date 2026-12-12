@@ -531,3 +531,32 @@ body :is(p,li,dd,dt,label,input,textarea,button){
 @media(prefers-reduced-motion:reduce){
  .hero-eagle,.hero-eagle--left{animation:none!important}
 }
+
+
+/* HERO EAGLE — single oversized right-side silhouette */
+.hero-eagle{
+ z-index:1;
+ top:50%;
+ right:-8%;
+ width:clamp(650px,62vw,1040px);
+ max-width:none;
+ opacity:.30;
+ filter:grayscale(1) contrast(1.12);
+ mix-blend-mode:screen;
+ transform:translate3d(var(--eagle-x,0px),calc(-50% + var(--eagle-y,0px)),0) rotate(var(--eagle-tilt,0deg));
+ transform-origin:58% 50%;
+}
+.hero-content{position:relative;z-index:2}
+.hero-title{position:relative;z-index:3}
+@media(min-width:1500px){
+ .hero-eagle{right:-5%;width:clamp(850px,59vw,1120px)}
+}
+@media(max-width:1050px){
+ .hero-eagle{width:78vw;right:-16%;top:50%;opacity:.23}
+}
+@media(max-width:650px){
+ .hero-eagle{width:112vw;right:-35%;top:48%;opacity:.17}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-eagle{animation:none!important}
+}

@@ -15,19 +15,9 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 @media(max-width:650px){.topbar{height:64px}.topbar nav,.header-github{display:none}.menu-toggle{display:block}.mobile-menu{top:64px}.hero{min-height:calc(88svh - 64px);padding:24px 20px 18px}.hero-meta,.hero-index{font-size:7px;letter-spacing:.06em}.hero-content{padding:54px 0}.hero-title{font-size:clamp(48px,15.5vw,105px);letter-spacing:-.09em}.pixel-rainbow{grid-template-columns:repeat(10,6px);grid-auto-rows:6px;gap:2px}.hero-bottom{display:block;margin-top:32px}.hero-bottom>p{max-width:430px;font-size:14px}.hero-links{margin-top:22px}.section{display:block;padding:76px 20px}.section-label{position:static;margin-bottom:30px}.display-heading{font-size:clamp(46px,12.5vw,78px);line-height:.94}.section-intro{margin:20px 0 30px}.about-section .section-main{display:block}.about-section .display-heading{margin-bottom:25px}.bot-panel{margin-top:30px}.bot-middle{grid-template-columns:64px 1fr;gap:15px;padding:18px}.robot{width:58px;height:55px}.bot-rainbow{display:none}.stack-layout{grid-template-columns:1fr}.stack-feature{grid-row:auto;min-height:0}.stack-card{min-height:0}.stack-icon{margin-bottom:18px}.tool-list>div{grid-template-columns:30px 1fr 22px;gap:12px;padding:20px 0}.tool-list h3{font-size:15px}.tool-list p{font-size:11px}.resource-grid{grid-template-columns:1fr}.resource-grid article{min-height:0}.contact-feature{grid-template-columns:1fr}.contact-feature>a{padding:17px}.social-grid{grid-template-columns:repeat(2,1fr)}footer{flex-wrap:wrap;padding:24px 20px;font-size:8px}.hero-index span:nth-child(2){display:none}.game-controls{flex-wrap:wrap}.game-controls span{order:3;width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 
-/* HERO MOTION EXTENSION — pixel spectrum, orbit and technology belt */
+/* HERO MOTION — pixel accents and technology belt */
 .hero{position:relative;isolation:isolate;overflow:hidden}
 .hero-content{position:relative;z-index:2}
-
-
-
-
-
-
-
-
-
-
 
 .pixel-rainbow{animation:pixel-bob 4s ease-in-out infinite}
 .pixel-rainbow i{animation:pixel-twinkle 2.8s steps(2,end) infinite}
@@ -55,16 +45,9 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 @media(max-width:650px){.hero-content{padding-bottom:34px}.tech-marquee{margin-inline:-20px}.marquee-heading{font-size:7px;padding:10px 20px}.marquee-window{padding:13px 0}.marquee-group{gap:23px;padding-inline:23px}.tech-item{font-size:10px;gap:7px}.tech-logo{width:27px;height:27px}.marquee-track{animation-duration:36s}.hero-index{padding-top:14px}}
 @media(prefers-reduced-motion:reduce){.pixel-rainbow,.pixel-rainbow i,.marquee-track,.marquee-rainbow i{animation:none!important}.marquee-window{overflow-x:auto}.marquee-track{transform:none}.marquee-group[aria-hidden=true]{display:none}}
 
-
-
-
-
 /* MONOCHROME EAGLE + INTERACTIVE GRID */
 .hero{isolation:isolate}
 .hero-eagle{position:absolute;z-index:1;right:-2.5%;top:11%;width:clamp(360px,53vw,790px);height:auto;color:#e9e8e3;opacity:.19;pointer-events:none;overflow:visible;transform:translate3d(var(--eagle-x,0px),var(--eagle-y,0px),0) rotate(var(--eagle-tilt,0deg));transform-origin:55% 48%;animation:eagle-hover 8s ease-in-out infinite;will-change:transform,opacity}
-
-
-
 
 .hero-content{z-index:2}
 @keyframes eagle-hover{0%,100%{translate:0 0;opacity:.17}50%{translate:0 -11px;opacity:.23}}
@@ -161,7 +144,6 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 @media(max-width:900px){.grid-field{opacity:.72}}
 @media(max-width:650px){.grid-field{opacity:.55}}
 
-
 /* STACK V3 — bold, spacious, monochrome editorial showcase */
 .stack-overview{padding:34px 0 38px;margin-top:42px;grid-template-columns:210px minmax(0,1fr) auto}
 .stack-overview strong{font-size:64px}
@@ -237,8 +219,6 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 .all-links{background:#1d1d1d}
 .tool-list>div{background:#1d1d1d}
 .hero-eagle{opacity:.30;color:#f0efeb;filter:none}
-
-
 
 @media(max-width:900px){.hero-eagle{opacity:.25}}
 @media(max-width:650px){.hero-eagle{opacity:.20}}
@@ -331,7 +311,6 @@ footer{width:min(100%,var(--content-width));margin-inline:auto;padding-inline:cl
  .bot-rainbow{display:none}
  .bot-top{gap:12px;flex-wrap:wrap}
 }
-
 
 /* FINAL POLISH — unified typography, balanced surfaces and quiet interactions */
 :root{--content-width:1680px;--panel:#1d1d1d;--panel2:#242424;--divider:#555;--divider-soft:#3c3c3c;--sans:'Inter',Arial,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}

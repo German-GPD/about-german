@@ -80,18 +80,19 @@
   canvas.addEventListener("pointerdown",e=>{e.preventDefault();canvas.focus({preventScroll:true});doJump();});
   window.addEventListener("keydown",e=>{
     if(!gameDetails?.open||document.activeElement!==canvas)return;
-    if(e.code==="ArrowDown"&&running){e.preventDefault();player.duck=true;return;}
+    if(e.code==="ArrowDown"&&running&&player.y>=ground-player.h-1){e.preventDefault();player.duck=true;return;}
     if(["Space","ArrowUp","KeyW"].includes(e.code)&&!e.repeat){e.preventDefault();doJump();}
   });
   window.addEventListener("keyup",e=>{
     if(e.code==="ArrowDown")player.duck=false;
   });
+  window.addEventListener("blur",()=>{player.duck=false;});
   muteButton.addEventListener("click",()=>{muted=!muted;muteButton.textContent=muted?"ЗВУК: ВЫКЛ":"ЗВУК: ВКЛ";muteButton.setAttribute("aria-pressed",String(!muted));if(!muted)sound();});
   gameDetails?.addEventListener("toggle",()=>{
     if(!gameDetails.open&&running){
       running=false;cancelAnimationFrame(raf);raf=0;
       statusEl.textContent="ПАУЗА — ЗАБЕГ СОХРАНЁН";
-      startButton.textContent="▶ ПРОДОЛЖИТЬ ЗАНОВО";
+      startButton.textContent="↻ НАЧАТЬ ЗАНОВО";
       player.duck=false;
     }
   });

@@ -1,123 +1,116 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#12131a">
+  <meta name="theme-color" content="#111411">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="German / GPD — портфолио веб-проектов, Windows-приложений, системных утилит, технологий и личного сетапа.">
+  <meta name="description" content="German / GPD — личное цифровое пространство: сайты, приложения, эксперименты, технологии и рабочая среда.">
   <meta name="author" content="German Petrachenko">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://german-gpd.github.io/about-german/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://german-gpd.github.io/about-german/">
-  <meta property="og:title" content="German / GPD — веб-разработка, проекты и инструменты">
-  <meta property="og:description" content="Портфолио German / GPD: веб-продукты, Windows-приложения, утилиты, технологии, техника и игры.">
+  <meta property="og:title" content="German / GPD — Digital workspace">
+  <meta property="og:description" content="Мои проекты, сайты, приложения, эксперименты и рабочая среда.">
   <meta property="og:site_name" content="German / GPD">
   <meta name="twitter:card" content="summary">
-  <title>German / GPD — разработчик и цифровые проекты</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312131a'/%3E%3Cpath fill='%234fd1c5' d='M8 8h48v8H16v8h32v8H24v8h24v8H16v8H8z'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261124a">
-  <link rel="stylesheet" href="ui-system.css?v=20261118c">
-  <link rel="stylesheet" href="editorial.css?v=20261212a">
+  <title>German / GPD — Digital workspace</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111411'/%3E%3Cpath fill='%23c8f36b' d='M12 12h40v8H20v8h32v8H28v8h24v8H12v-8h32v-8H12v-8h32v-8H12z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css?v=20261212b">
+  <script src="script.js?v=20261212b" defer></script>
+  <script src="game.js" defer></script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"German Petrachenko","alternateName":["German","GPD","German-GPD"],"url":"https://german-gpd.github.io/about-german/","sameAs":["https://github.com/German-GPD","https://t.me/german_gpd","https://www.youtube.com/@german_gpd","https://www.pinterest.com/german_gpd/","https://www.behance.net/german_gpd","https://open.spotify.com/user/3122jc3ee3bcca6lar2jmgo3tmwe","https://www.xbox.com/"],"knowsAbout":["Web development","HTML","CSS","JavaScript","Vue","TypeScript","Python","PHP","Bash","C#",".NET","WPF","WinUI 3","C++","Qt","Kotlin","Rust","SQL","SQLite","JSON","REST APIs","Canvas API","Linux","Fedora","Windows","UI/UX design","Responsive design","Accessibility","Git","GitHub","GitHub Pages","AI-assisted coding","Ollama","Local AI models","Video editing","Image editing","Open-source software"]}
+  {"@context":"https://schema.org","@type":"Person","name":"German Petrachenko","alternateName":["German","GPD","German-GPD"],"url":"https://german-gpd.github.io/about-german/","sameAs":["https://github.com/German-GPD","https://t.me/german_gpd","https://www.youtube.com/@german_gpd","https://www.pinterest.com/german_gpd/","https://www.behance.net/german_gpd","https://open.spotify.com/user/3122jc3ee3bcca6lar2jmgo3tmwe"],"knowsAbout":["Web development","HTML","CSS","JavaScript","Vue","TypeScript","Python","PHP","Bash","C#",".NET","WPF","WinUI 3","C++","Qt","Kotlin","Rust","SQL","SQLite","REST APIs","Linux","Fedora","Windows","UI/UX design","Git","GitHub","GitHub Pages","AI-assisted coding","Ollama","Open-source software"]}
   </script>
-  <script src="script.js?v=20261124a" defer></script>
 </head>
 <body>
-<div class="navbar">
-  <div class="wrap">
-    <nav aria-label="Основная навигация">
-      <a class="logo px" href="#top" aria-label="German GPD home"><span>GP</span><span class="blink">_</span></a>
-      <div class="nav-tools">
-        <div class="status"><i aria-hidden="true"></i><span>НА СВЯЗИ</span></div>
-        <button type="button" class="theme-toggle pixel" id="themeToggle" aria-label="Переключить светлую и тёмную тему" title="Тема по настройкам устройства" >☼ <span>ТЕМА</span></button>
-        <a class="btn ghost pixel pixel-shadow" href="https://t.me/german_gpd" target="_blank" rel="noopener noreferrer">Написать ↗</a>
-      </div>
-    </nav>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="German GPD — главная"><span class="brand-mark">G/</span><span class="brand-name">GERMAN<span class="brand-slash"> / </span>GPD</span></a>
+  <div class="topbar-center"><span class="live-dot"></span><span>PERSONAL DIGITAL SPACE</span><span class="topbar-divider">/</span><span>INDEPENDENT · 2026</span></div>
+  <div class="topbar-actions">
+    <a class="topbar-link" href="https://github.com/German-GPD" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему" aria-pressed="false"><span class="theme-icon">◐</span><span>THEME</span></button>
+    <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Открыть навигацию" aria-expanded="false"><span></span><span></span></button>
   </div>
-</div>
-
-<main id="top">
-  <header class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <div class="badge-lvl px"><span>★</span><span>GPD / ДЕЛАЮ СВОИ ПРОЕКТЫ</span></div>
-          <p class="struck">Изучаю.</p>
-          <h1><span>Создаю</span><br><span>цифровые продукты.</span></h1>
-          <p class="lede">Я Герман. Делаю сайты, приложения и цифровые штуки, которые хочется открыть не только один раз. Учусь на своих проектах: собираю, тестирую, нахожу косяки и переделываю, пока не станет лучше.</p>
-          <div class="cta-row">
-            <a class="btn pixel pixel-shadow" href="#projects" style="--shadow:#17131a">Мои проекты ↓</a>
-            <a class="btn ghost pixel pixel-shadow" href="https://github.com/German-GPD" target="_blank" rel="noopener noreferrer" style="--shadow:var(--cyan)">GitHub ↗</a>
-          </div>
-          <form class="search" action="https://duckduckgo.com/" method="get" target="_blank" rel="noopener">
-            <input type="search" name="q" placeholder="Искать в сети через DuckDuckGo…" aria-label="Поиск в DuckDuckGo">
-            <button type="submit" class="px">GO</button>
-          </form>
-        </div>
-        <div class="monitor terminal-window pixel pixel-shadow" aria-label="Рабочий терминал GPD">
-          <div class="bar terminal-titlebar"><span></span><span></span><span></span><b>GPD SYSTEM / TERMINAL</b><em>● ONLINE</em></div>
-          <div class="screen terminal-screen">
-            <div class="terminal-topline"><span>GERMAN@GPD:~</span><span>SESSION 001 · LOCAL</span></div>
-            <div class="terminal-output" aria-label="Вывод терминала">
-              <p><i>01</i><b class="term-green">[ OK ]</b> Initializing creative workspace...</p>
-              <p><i>02</i><b class="term-yellow">[ RUN ]</b> Loading ideas, coffee and questionable decisions</p>
-              <p><i>03</i><b class="term-green">[ OK ]</b> Projects directory mounted</p>
-              <p><i>04</i><b class="term-red">[ WARN ]</b> Sleep schedule not found</p>
-              <p><i>05</i><b class="term-cyan">[ GPD ]</b> Build something worth opening.</p>
-            </div>
-            <div class="terminal-prompt"><span>german@gpd</span><b>:</b><span>~</span><b>$</b><span class="terminal-command">_</span><span class="terminal-cursor blink"></span></div>
-            <div class="terminal-status"><span><i></i> SYSTEM READY</span><span>HTML · CSS · JS · IDEAS</span><span>LOCAL / 100%</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="hero-quote"><span>GPD / NOTE</span><p>«Сначала сделай, чтобы работало. Потом — чтобы работало хорошо».</p><i>BUILD · TEST · IMPROVE</i></div>
+</header>
+<div class="mobile-nav" id="mobileNav" hidden><a class="side-link" href="#projects"><span class="side-number">01</span><span>Проекты</span><i>↗</i></a>
+<a class="side-link" href="#about"><span class="side-number">02</span><span>Обо мне</span><i>↗</i></a>
+<a class="side-link" href="#experience"><span class="side-number">03</span><span>Путь</span><i>↗</i></a>
+<a class="side-link" href="#skills"><span class="side-number">04</span><span>Технологии</span><i>↗</i></a>
+<a class="side-link" href="#ai-workflow"><span class="side-number">05</span><span>AI workflow</span><i>↗</i></a>
+<a class="side-link" href="#toolkit"><span class="side-number">06</span><span>Рабочая среда</span><i>↗</i></a>
+<a class="side-link" href="#devices"><span class="side-number">07</span><span>Устройства</span><i>↗</i></a>
+<a class="side-link" href="#peripherals"><span class="side-number">08</span><span>Периферия</span><i>↗</i></a>
+<a class="side-link" href="#games"><span class="side-number">09</span><span>Игры</span><i>↗</i></a>
+<a class="side-link" href="#cases"><span class="side-number">10</span><span>Разборы</span><i>↗</i></a>
+<a class="side-link" href="#inspiration"><span class="side-number">11</span><span>Источники</span><i>↗</i></a>
+<a class="side-link" href="#mini-game"><span class="side-number">12</span><span>Мини-игра</span><i>↗</i></a>
+<a class="side-link" href="#wishlist"><span class="side-number">13</span><span>Дальше</span><i>↗</i></a>
+<a class="side-link" href="#math-lab"><span class="side-number">14</span><span>Math lab</span><i>↗</i></a>
+<a class="side-link" href="#contact"><span class="side-number">15</span><span>Контакты</span><i>↗</i></a></div>
+<div class="workspace" id="top">
+  <aside class="sidebar" aria-label="Навигация по сайту">
+    <div class="sidebar-label">DIRECTORY <span>15 ITEMS</span></div>
+    <nav class="side-nav"><a class="side-link" href="#projects"><span class="side-number">01</span><span>Проекты</span><i>↗</i></a>
+<a class="side-link" href="#about"><span class="side-number">02</span><span>Обо мне</span><i>↗</i></a>
+<a class="side-link" href="#experience"><span class="side-number">03</span><span>Путь</span><i>↗</i></a>
+<a class="side-link" href="#skills"><span class="side-number">04</span><span>Технологии</span><i>↗</i></a>
+<a class="side-link" href="#ai-workflow"><span class="side-number">05</span><span>AI workflow</span><i>↗</i></a>
+<a class="side-link" href="#toolkit"><span class="side-number">06</span><span>Рабочая среда</span><i>↗</i></a>
+<a class="side-link" href="#devices"><span class="side-number">07</span><span>Устройства</span><i>↗</i></a>
+<a class="side-link" href="#peripherals"><span class="side-number">08</span><span>Периферия</span><i>↗</i></a>
+<a class="side-link" href="#games"><span class="side-number">09</span><span>Игры</span><i>↗</i></a>
+<a class="side-link" href="#cases"><span class="side-number">10</span><span>Разборы</span><i>↗</i></a>
+<a class="side-link" href="#inspiration"><span class="side-number">11</span><span>Источники</span><i>↗</i></a>
+<a class="side-link" href="#mini-game"><span class="side-number">12</span><span>Мини-игра</span><i>↗</i></a>
+<a class="side-link" href="#wishlist"><span class="side-number">13</span><span>Дальше</span><i>↗</i></a>
+<a class="side-link" href="#math-lab"><span class="side-number">14</span><span>Math lab</span><i>↗</i></a>
+<a class="side-link" href="#contact"><span class="side-number">15</span><span>Контакты</span><i>↗</i></a></nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-status"><span class="live-dot"></span><div><b>AVAILABLE</b><small>Usually building something</small></div></div>
+      <a href="https://t.me/german_gpd" target="_blank" rel="noopener noreferrer" class="sidebar-contact">Связаться <span>↗</span></a>
+      <div class="sidebar-foot">GPD / PERSONAL INDEX<br>BUILT WITH CURIOSITY</div>
     </div>
-  </header>
-  <div class="wrap">
-    <nav class="quick-nav" aria-label="Быстрая навигация по сайту">
-  <div class="quick-nav-head"><span>НАВИГАЦИЯ</span><small>15 РАЗДЕЛОВ <i>·</i> GPD / INDEX</small></div>
-  <div class="quick-nav-grid">
-    <a href="#about"><i>01</i><span>Обо мне</span><b>↗</b></a>
-    <a href="#projects"><i>02</i><span>Проекты</span><b>↗</b></a>
-    <a href="#experience"><i>03</i><span>Мой путь</span><b>↗</b></a>
-    <a href="#skills"><i>04</i><span>Навыки</span><b>↗</b></a>
-    <a href="#devices"><i>05</i><span>Техника</span><b>↗</b></a>
-    <a href="#ai-workflow"><i>06</i><span>ИИ-агенты</span><b>↗</b></a>
-    <a href="#toolkit"><i>07</i><span>Инструменты</span><b>↗</b></a>
-    <a href="#games"><i>08</i><span>Игры</span><b>↗</b></a>
-    <a href="#cases"><i>09</i><span>Кейсы</span><b>↗</b></a>
-    <a href="#inspiration"><i>10</i><span>Моя среда</span><b>↗</b></a>
-    <a href="#mini-game"><i>11</i><span>Мини-игра</span><b>↗</b></a>
-    <a href="#contact"><i>12</i><span>Контакты</span><b>↗</b></a>
-    <a href="#wishlist"><i>13</i><span>Wishlist</span><b>↗</b></a>
-    <a href="#math-lab"><i>14</i><span>Математика</span><b>↗</b></a>
-    <a href="#peripherals"><i>15</i><span>Периферия</span><b>↗</b></a>
-  </div>
-</nav>
-    <div class="divider" aria-hidden="true">
-      <i style="background:var(--amber)"></i><i style="background:var(--violet)"></i><i style="background:var(--cyan)"></i><i style="background:var(--red)"></i>
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
-    <section id="about" class="reveal">
-      <div class="section-heading"><p class="section-kicker">01 / ОБО МНЕ</p><h2>Немного обо мне — без резюме на 40 страниц.</h2></div>
-      <div class="about-grid" style="margin-bottom:24px">
-        <div>
-          <p class="lede" style="max-width:720px;margin:0 0 14px">Я самостоятельно изучаю разработку и проверяю знания на собственных проектах — от веб-сервисов до Windows-приложений. Мне интересен весь путь продукта: идея, архитектура, интерфейс, тестирование, исправление ошибок, установщик и публикация.</p>
-          <p class="section-copy">Сейчас я развиваю веб-проекты, Windows-утилиты и приложения, экспериментирую с Android, Linux и локальными ИИ-моделями. ИИ использую как помощника, но стараюсь разбираться в коде, проверять решения и доводить программы до рабочего состояния.</p>
+  </aside>
+  <main id="main" class="main-content">
+    <section class="hero-new" aria-labelledby="heroTitle">
+      <div class="hero-overline"><span>01 — PERSONAL PROFILE</span><span>ORSH / ONLINE</span></div>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">HELLO, I'M GERMAN <span>✳</span></p>
+          <h1 id="heroTitle">Не просто<br><em>пишу код.</em><br>Собираю цифровые вещи.</h1>
+          <p class="hero-description">Я Герман. Изучаю разработку через собственные проекты — от сайтов и приложений до системных инструментов. Люблю разбираться, как всё устроено, соединять идеи с интерфейсами и доводить результат до состояния, которым действительно хочется пользоваться.</p>
+          <div class="hero-actions"><a class="action-primary" href="#projects">Смотреть проекты <span>↓</span></a><a class="action-secondary" href="https://github.com/German-GPD" target="_blank" rel="noopener noreferrer">Мой GitHub <span>↗</span></a></div>
+          <div class="hero-tags"><span>WEB</span><span>DESKTOP</span><span>TOOLS</span><span>EXPERIMENTS</span></div>
         </div>
-        <div class="pixel-avatar float" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
+        <div class="hero-console">
+          <div class="console-head"><div class="console-lights"><i></i><i></i><i></i></div><span>GPD / WORKSPACE.SYS</span><b>LIVE</b></div>
+          <div class="console-body">
+            <div class="console-intro"><span>SESSION / 001</span><span>LOCAL ENVIRONMENT</span></div>
+            <div class="console-command"><i>german@gpd</i><span>~ $</span> whoami</div>
+            <div class="console-output"><strong>German / GPD</strong><span>Independent maker & developer in progress.</span></div>
+            <div class="console-command"><i>german@gpd</i><span>~ $</span> ls ./interests</div>
+            <div class="console-list"><span>web/</span><span>desktop/</span><span>linux/</span><span>ui-ux/</span><span>automation/</span><span>ideas/</span></div>
+            <div class="console-command"><i>german@gpd</i><span>~ $</span> status --now</div>
+            <div class="console-status"><span><i></i> LEARNING</span><span><i></i> BUILDING</span><span><i></i> IMPROVING</span></div>
+            <div class="console-footer"><span>NO FINISH LINE</span><span>BUILD / TEST / REPEAT <b>_</b></span></div>
+          </div>
+        </div>
       </div>
-      <div class="tags" aria-label="Технологии">
-        <span class="tag"><i style="background:var(--amber)"></i>HTML5</span><span class="tag"><i style="background:var(--violet)"></i>CSS3</span><span class="tag"><i style="background:var(--cyan)"></i>JavaScript</span><span class="tag"><i style="background:var(--red)"></i>Vue · изучаю</span><span class="tag"><i style="background:var(--amber)"></i>TypeScript · изучаю</span><span class="tag"><i style="background:var(--violet)"></i>Python</span><span class="tag"><i style="background:var(--cyan)"></i>PHP · изучаю</span><span class="tag"><i style="background:var(--red)"></i>Bash</span><span class="tag"><i style="background:var(--violet)"></i>C# / .NET</span><span class="tag"><i style="background:var(--cyan)"></i>WPF / WinUI 3</span><span class="tag"><i style="background:var(--red)"></i>C++ / Qt</span><span class="tag"><i style="background:var(--amber)"></i>Kotlin / Android</span><span class="tag"><i style="background:var(--violet)"></i>Rust · изучаю</span><span class="tag"><i style="background:var(--amber)"></i>SQL / SQLite</span><span class="tag"><i style="background:var(--violet)"></i>JSON · REST API</span><span class="tag"><i style="background:var(--cyan)"></i>Git / GitHub</span><span class="tag"><i style="background:var(--red)"></i>Linux / Fedora</span><span class="tag"><i style="background:var(--violet)"></i>Ollama · локальные ИИ-модели</span><span class="tag"><i style="background:var(--amber)"></i>Windows</span><span class="tag"><i style="background:var(--violet)"></i>Canvas API</span><span class="tag"><i style="background:var(--cyan)"></i>Responsive UI</span><span class="tag"><i style="background:var(--red)"></i>SEO · основы</span><span class="tag" style="border-color:var(--cyan)"><i style="background:var(--cyan)"></i><span>+ ИИ в связке</span></span>
-      </div>
+      <div class="hero-bottomline"><span>AN OPEN INDEX OF THINGS I MAKE, USE & EXPLORE</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
-    <section id="projects" class="reveal">
+    <section class="portal-strip" aria-label="Ключевые направления">
+      <a href="#projects"><span class="portal-index">A / 01</span><b>PROJECTS</b><small>Сайты и приложения</small><i>↗</i></a>
+      <a href="#toolkit"><span class="portal-index">B / 02</span><b>WORKSPACE</b><small>Инструменты и среда</small><i>↗</i></a>
+      <a href="#cases"><span class="portal-index">C / 03</span><b>LABORATORY</b><small>Идеи и эксперименты</small><i>↗</i></a>
+      <a href="#contact"><span class="portal-index">D / 04</span><b>CONTACT</b><small>Связаться со мной</small><i>↗</i></a>
+    </section>
+    <div class="content-layout">
+      <div class="content-topline"><span>GPD / INDEX</span><span>SELECT A SECTION TO EXPLORE</span></div>
+      <section id="projects" class="gpd-section">
+
 <div class="section-heading"><p class="section-kicker">02 / ПРОЕКТЫ</p><h2>То, что я реально собираю.</h2><p class="section-copy">Веб-продукты, Windows-приложения, системные утилиты и эксперименты. Статусы показывают, что уже опубликовано, а что ещё развивается.</p></div>
       <div class="project-grid">
         <article class="project project-feature pixel"><div><span class="card-label">01 / RELEASED · V2</span><h3>School Calc</h3><p>Калькулятор школьных оценок с несколькими шкалами, переключением системы оценивания и маскотом Gera. Доступны веб-версия и Android-приложение (APK).</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Android</span><span>APK</span></div><div class="project-actions"><a class="project-link" href="https://german-gpd.github.io/school-calc/">Открыть веб-версию ↗</a><a class="project-link secondary" href="https://github.com/German-GPD/school-calc">Android / APK ↗</a><a class="project-link secondary" href="https://github.com/German-GPD/school-calc">GitHub ↗</a></div></div><div class="project-mark" aria-hidden="true">SC</div></article>
@@ -140,14 +133,25 @@
         <article class="project pixel"><span class="card-label">18 / PRIVATE REPOSITORY</span><h3>G Bot Telegram</h3><p>Закрытый репозиторий Telegram-бота. Подробное публичное описание пока отсутствует, поэтому функциональность здесь не перечисляется.</p><div class="project-tags"><span>Telegram</span><span>Private</span><span>Bot</span></div><span class="project-link secondary">Закрытый проект</span></article>
         <article class="project pixel"><span class="card-label">19 / PRIVATE EXPERIMENT</span><h3>SixSevenBTW</h3><p>Экспериментальный закрытый репозиторий. Детали реализации и назначение пока не опубликованы.</p><div class="project-tags"><span>Experiment</span><span>Private</span></div><span class="project-link secondary">Закрытый проект</span></article>
       </div>
-    </section>
-    <div class="gpd-rail-marquee" aria-hidden="true">
-      <div class="gpd-rail-track">
-        <span class="gpd-rail-engine">▰ GPD EXPRESS <b>▶</b></span><span class="gpd-rail-car">BUILD</span><span class="gpd-rail-car">TEST</span><span class="gpd-rail-car">SHIP</span><span class="gpd-rail-car">REPEAT</span><span class="gpd-rail-engine">▰ GPD EXPRESS <b>▶</b></span><span class="gpd-rail-car">BUILD</span><span class="gpd-rail-car">TEST</span><span class="gpd-rail-car">SHIP</span><span class="gpd-rail-car">REPEAT</span>
+    
+</section>
+<section id="about" class="gpd-section">
+
+      <div class="section-heading"><p class="section-kicker">01 / ОБО МНЕ</p><h2>Немного обо мне — без резюме на 40 страниц.</h2></div>
+      <div class="about-grid" style="margin-bottom:24px">
+        <div>
+          <p class="lede" style="max-width:720px;margin:0 0 14px">Я самостоятельно изучаю разработку и проверяю знания на собственных проектах — от веб-сервисов до Windows-приложений. Мне интересен весь путь продукта: идея, архитектура, интерфейс, тестирование, исправление ошибок, установщик и публикация.</p>
+          <p class="section-copy">Сейчас я развиваю веб-проекты, Windows-утилиты и приложения, экспериментирую с Android, Linux и локальными ИИ-моделями. ИИ использую как помощника, но стараюсь разбираться в коде, проверять решения и доводить программы до рабочего состояния.</p>
+        </div>
+        <div class="pixel-avatar float" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
       </div>
-      <div class="gpd-rail-base"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
-    <section id="experience" class="reveal">
+      <div class="tags" aria-label="Технологии">
+        <span class="tag"><i style="background:var(--amber)"></i>HTML5</span><span class="tag"><i style="background:var(--violet)"></i>CSS3</span><span class="tag"><i style="background:var(--cyan)"></i>JavaScript</span><span class="tag"><i style="background:var(--red)"></i>Vue · изучаю</span><span class="tag"><i style="background:var(--amber)"></i>TypeScript · изучаю</span><span class="tag"><i style="background:var(--violet)"></i>Python</span><span class="tag"><i style="background:var(--cyan)"></i>PHP · изучаю</span><span class="tag"><i style="background:var(--red)"></i>Bash</span><span class="tag"><i style="background:var(--violet)"></i>C# / .NET</span><span class="tag"><i style="background:var(--cyan)"></i>WPF / WinUI 3</span><span class="tag"><i style="background:var(--red)"></i>C++ / Qt</span><span class="tag"><i style="background:var(--amber)"></i>Kotlin / Android</span><span class="tag"><i style="background:var(--violet)"></i>Rust · изучаю</span><span class="tag"><i style="background:var(--amber)"></i>SQL / SQLite</span><span class="tag"><i style="background:var(--violet)"></i>JSON · REST API</span><span class="tag"><i style="background:var(--cyan)"></i>Git / GitHub</span><span class="tag"><i style="background:var(--red)"></i>Linux / Fedora</span><span class="tag"><i style="background:var(--violet)"></i>Ollama · локальные ИИ-модели</span><span class="tag"><i style="background:var(--amber)"></i>Windows</span><span class="tag"><i style="background:var(--violet)"></i>Canvas API</span><span class="tag"><i style="background:var(--cyan)"></i>Responsive UI</span><span class="tag"><i style="background:var(--red)"></i>SEO · основы</span><span class="tag" style="border-color:var(--cyan)"><i style="background:var(--cyan)"></i><span>+ ИИ в связке</span></span>
+      </div>
+    
+</section>
+<section id="experience" class="gpd-section">
+
       <div class="section-heading"><p class="section-kicker">03 / МОЙ ПУТЬ</p><h2>От идеи до работающего продукта.</h2><p class="section-copy">Самостоятельная практика и реальные релизы — без выдуманных должностей. Мой опыт лучше всего виден по тому, что я создаю, публикую и улучшаю.</p></div>
       <div class="timeline">
         <article class="timeline-item"><h3>Собираю продукты целиком</h3><p>Прорабатываю идею, структуру страниц, визуальную систему, интерактивность и адаптацию под разные экраны. Довожу работу до опубликованной версии, а затем возвращаюсь к ошибкам и улучшениям.</p><div class="timeline-meta">IDEA · DESIGN · DEVELOPMENT</div></article>
@@ -166,8 +170,10 @@
         </div>
         <div class="bot-dock-foot"><span>МОЗГ: 2 БАЙТА, ОБА ЗАНЯТЫ</span><span class="bot-mood">MOOD: UNSTABLE</span></div>
       </aside>
-    </section>
-    <section id="skills" class="reveal">
+    
+</section>
+<section id="skills" class="gpd-section">
+
 <div class="section-heading"><p class="section-kicker">04 / НАВЫКИ</p><h2>Не просто список технологий.</h2><p class="section-copy">Показываю навыки через реальные проекты. Разделяю то, что уже применяю, и то, что продолжаю изучать.</p></div>
       <div class="skills-grid">
         <article class="skill-card pixel"><div class="skill-top"><span class="skill-icon">01</span><span class="skill-level">ПРАКТИКА</span></div><h3>Веб-разработка</h3><p>Создаю сайты и интерактивные приложения, разделяю структуру, стили и логику, делаю адаптивные интерфейсы.</p><div class="skill-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div></article>
@@ -177,8 +183,70 @@
         <article class="skill-card pixel"><div class="skill-top"><span class="skill-icon">05</span><span class="skill-level">ПРАКТИКА</span></div><h3>Продукт и UX</h3><p>Продумываю структуру, визуальную иерархию, состояния интерфейса, мобильную адаптацию и доступность.</p><div class="skill-tags"><span>UI/UX</span><span>Responsive</span><span>A11Y</span><span>Design systems</span></div></article>
         <article class="skill-card pixel"><div class="skill-top"><span class="skill-icon">06</span><span class="skill-level">ЭКСПЕРИМЕНТЫ</span></div><h3>ИИ и автоматизация</h3><p>Использую облачных ИИ-помощников и Ollama, экспериментирую с локальными моделями, CI-сборками и автоматизацией релизов.</p><div class="skill-tags"><span>Ollama</span><span>Local LLM</span><span>GitHub Actions</span><span>AI-assisted coding</span></div></article>
       </div>
-    </section>
-    <section id="devices" class="reveal">
+    
+</section>
+<section id="ai-workflow" class="gpd-section">
+
+      <div class="section-heading"><p class="section-kicker">06 / ИИ И ИНТЕГРАЦИИ</p><h2>ИИ — в рабочем процессе, не вместо головы.</h2><p class="section-copy">Использую разные модели как помощников для идей, исследования, кода и проверки решений. Результат всё равно нужно понимать, проверять и доводить.</p></div>
+      <div class="ai-intro-strip"><span class="ai-intro-mark">GPD × AI</span><p>Не привязываюсь к одной модели: собираю собственный набор ИИ-инструментов и выбираю агента под конкретную задачу — от кода и анализа до поиска идей и локальных экспериментов.</p><span class="ai-count">09 CLOUD / LOCAL TOOLS</span></div>
+      <div class="ai-grid ai-directory">
+        <a class="ai-card pixel" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">GPT</span><span class="ai-type">EVERYDAY PARTNER</span><h3>ChatGPT</h3><p>Мой основной универсальный помощник для разработки, планирования, объяснений, отладки и доведения идей до результата.</p><span class="ai-open">Открыть ChatGPT ↗</span></a>
+        <a class="ai-card pixel" href="https://claude.ai/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">C</span><span class="ai-type">REASONING & CODE</span><h3>Claude</h3><p>Ещё один сильный взгляд на архитектуру, большие фрагменты кода, сложные задачи и редактуру.</p><span class="ai-open">Открыть Claude ↗</span></a>
+        <a class="ai-card pixel" href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer"><span class="ai-mark">GH</span><span class="ai-type">DEVELOPER ASSISTANT</span><h3>GitHub Copilot</h3><p>Помощник прямо в процессе разработки: подсказки, работа с кодом и ускорение рутинных действий.</p><span class="ai-open">Открыть Copilot ↗</span></a>
+        <a class="ai-card pixel" href="https://mistral.ai/products/vibe" target="_blank" rel="noopener noreferrer"><span class="ai-mark">V</span><span class="ai-type">AI CODING AGENT</span><h3>Vibe AI</h3><p>Инструмент для агентного подхода к программированию и экспериментов с новым способом собирать проекты.</p><span class="ai-open">Открыть Vibe ↗</span></a>
+        <a class="ai-card pixel" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">DS</span><span class="ai-type">ANALYSIS & RESEARCH</span><h3>DeepSeek</h3><p>Для технических вопросов, логических задач, анализа и альтернативных вариантов решения.</p><span class="ai-open">Открыть DeepSeek ↗</span></a>
+        <a class="ai-card pixel" href="https://grok.com/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">G</span><span class="ai-type">FAST PERSPECTIVE</span><h3>Grok</h3><p>Дополнительный взгляд на темы, идеи и актуальный контекст — ещё один инструмент в наборе.</p><span class="ai-open">Открыть Grok ↗</span></a>
+        <a class="ai-card pixel" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">✦</span><span class="ai-type">GOOGLE AI</span><h3>Gemini</h3><p>Для универсальных запросов, работы с информацией и сравнения ответов разных моделей.</p><span class="ai-open">Открыть Gemini ↗</span></a>
+        <a class="ai-card pixel" href="https://chat.qwen.ai/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">Q</span><span class="ai-type">MODEL FAMILY</span><h3>Qwen</h3><p>Модели для экспериментов с кодом, рассуждениями и разными сценариями использования ИИ.</p><span class="ai-open">Открыть Qwen ↗</span></a>
+        <a class="ai-card pixel" href="https://www.kimi.com/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">K</span><span class="ai-type">LONG CONTEXT</span><h3>Kimi</h3><p>Ещё один агент для исследования, работы с объёмным контекстом и проверки альтернативных подходов.</p><span class="ai-open">Открыть Kimi ↗</span></a>
+      </div>
+      <div class="ollama-feature pixel">
+        <div class="ollama-orbit" aria-hidden="true"><span>OLLAMA</span><i></i><b></b></div>
+        <div class="ollama-copy"><span class="ai-type">LOCAL / SELF-HOSTED</span><h3>Ollama — ИИ у меня дома.</h3><p>Отдельное место в моём наборе занимает локальный запуск языковых моделей. Ollama позволяет экспериментировать с моделями на собственном оборудовании, сохранять больше контроля над процессом и не отправлять каждый запрос в облако.</p><div class="ollama-tags"><span>LOCAL LLM</span><span>PRIVACY & CONTROL</span><span>OFFLINE-READY MODELS*</span></div><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Сайт Ollama ↗</a><small>*Доступность без сети зависит от модели и предварительной загрузки.</small></div>
+      </div>
+      <div class="workflow-panel pixel">
+        <div class="workflow-heading"><span class="section-kicker">КАК СОЕДИНЯЮ ИНСТРУМЕНТЫ</span><span class="workflow-caption">IDEA → CODE → SHIP</span></div>
+        <div class="workflow-steps">
+          <div class="workflow-step"><span>01</span><strong>Идея и план</strong><small>Исследование + ИИ</small></div><i aria-hidden="true">→</i>
+          <div class="workflow-step"><span>02</span><strong>Код и проверка</strong><small>HTML · CSS · JS · Git</small></div><i aria-hidden="true">→</i>
+          <div class="workflow-step"><span>03</span><strong>Публикация</strong><small>GitHub Pages</small></div>
+        </div>
+        <div class="integration-tags"><span>GitHub ↔ GitHub Pages</span><span>DuckDuckGo Search</span><span>Google Fonts</span><span>Telegram / Social</span><span>AI-assisted workflow</span></div>
+        <p class="workflow-note">Это связки, реально используемые сайтом и процессом разработки, а не выдуманные серверные API. Новые интеграции добавляются, когда они нужны продукту.</p>
+      </div>
+      <div class="software-note"><div class="software-symbol" aria-hidden="true">[ open ]</div><div><h3>Открытые технологии — мой ориентир.</h3><p>Мне ближе открытое ПО, прозрачность и контроль над инструментами. Но реальность такая: иногда приходится пользоваться проприетарными сервисами и Windows, когда это практичнее или нет полноценной альтернативы. По возможности предпочитаю открытые решения — без показного «100% open source».</p></div></div>
+    
+</section>
+<section id="toolkit" class="gpd-section">
+
+<div class="section-heading"><p class="section-kicker">07 / ИНСТРУМЕНТЫ</p><h2>Мой софт и рабочая среда.</h2><p class="section-copy">Инструменты для разработки, дизайна, Windows-приложений, контента и публикации проектов.</p></div>
+      <div class="toolkit-grid">
+        <article class="card pixel"><div class="badge px">DEV</div><h3>Код и IDE</h3><p>WebStorm и другие JetBrains IDE, Visual Studio, VS Code, Git и GitHub — от веб-разработки до C#-приложений и системных экспериментов.</p><div class="tool-tags"><span>WebStorm</span><span>Visual Studio</span><span>VS Code</span><span>Git</span><span>GitHub</span></div></article>
+        <article class="card pixel"><div class="badge px">WIN</div><h3>Windows и desktop</h3><p>WPF, WinUI 3 и WebView2 для настольных приложений; .NET, Inno Setup и GitHub Actions для сборки и распространения.</p><div class="tool-tags"><span>C# / .NET</span><span>WPF</span><span>WinUI 3</span><span>WebView2</span><span>Inno Setup</span></div></article>
+        <article class="card pixel"><div class="badge px">UI</div><h3>Дизайн и графика</h3><p>Figma и Canva для компоновки и визуальных материалов; GIMP и инструменты Adobe — для графики и обработки изображений.</p><div class="tool-tags"><span>Figma</span><span>Canva</span><span>GIMP</span><span>Adobe</span></div></article>
+        <article class="card pixel"><div class="badge px">VID</div><h3>Видео и контент</h3><p>DaVinci Resolve для монтажа и подготовки материалов о собственных проектах.</p><div class="tool-tags"><span>DaVinci Resolve</span><span>Video editing</span></div></article>
+        <article class="card pixel"><div class="badge px">DOC</div><h3>Документы и продуктивность</h3><p>Microsoft Office для документов, таблиц и презентаций, когда нужен привычный офисный формат.</p><div class="tool-tags"><span>Office</span><span>Docs</span><span>Sheets</span><span>Slides</span></div></article>
+        <article class="card pixel"><div class="badge px">AI</div><h3>ИИ-помощники и локальные модели</h3><p>ChatGPT, Claude, Copilot, Vibe AI, DeepSeek, Grok, Gemini, Qwen, Kimi и Ollama — выбираю инструмент под задачу.</p><div class="tool-tags"><span>AI-assisted coding</span><span>Research</span><span>Local LLM</span></div></article>
+        <article class="card pixel"><div class="badge px">WEB</div><h3>Публикация и тестирование</h3><p>GitHub Pages, GitHub Actions, браузерные инструменты и проверка интерфейсов на разных экранах и устройствах.</p><div class="tool-tags"><span>GitHub Pages</span><span>CI</span><span>Responsive QA</span></div></article>
+      </div>
+
+      <div class="resource-picks">
+        <div class="section-heading resource-picks-heading"><p class="section-kicker">GPD / COMMUNITY PICKS</p><h3>Полезные программы из Resources.</h3><p class="section-copy">Подборка рекомендаций из Telegram German'$ Code Team. Это каталог интересных инструментов, а не утверждение, что каждая программа установлена или используется мной.</p></div>
+        <div class="toolkit-grid">
+          <article class="card pixel"><div class="badge px">WIN / SYSTEM</div><h3>Системные инструменты</h3><p>PowerToys, Everything, Files, EarTrumpet и Ventoy — настройка Windows, поиск файлов, управление звуком и загрузочными накопителями.</p><div class="tool-tags"><span>Windows</span><span>Поиск</span><span>Система</span></div><a class="project-link" href="https://github.com/microsoft/PowerToys" target="_blank" rel="noopener noreferrer">PowerToys ↗</a><a class="project-link secondary" href="https://www.voidtools.com/" target="_blank" rel="noopener noreferrer">Everything ↗</a><a class="project-link secondary" href="https://github.com/files-community/Files" target="_blank" rel="noopener noreferrer">Files ↗</a><a class="project-link secondary" href="https://github.com/File-New-Project/EarTrumpet" target="_blank" rel="noopener noreferrer">EarTrumpet ↗</a><a class="project-link secondary" href="https://github.com/ventoy/Ventoy" target="_blank" rel="noopener noreferrer">Ventoy ↗</a></article>
+          <article class="card pixel"><div class="badge px">GAMING</div><h3>Игры и стриминг</h3><p>Steam, Playnite, Heroic Games Launcher и Moonlight — библиотеки игр, альтернативные лаунчеры и трансляция игр с ПК.</p><div class="tool-tags"><span>Windows</span><span>Linux</span><span>Gaming</span></div><a class="project-link" href="https://store.steampowered.com/about/" target="_blank" rel="noopener noreferrer">Steam ↗</a><a class="project-link secondary" href="https://github.com/JosefNemec/Playnite" target="_blank" rel="noopener noreferrer">Playnite ↗</a><a class="project-link secondary" href="https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher" target="_blank" rel="noopener noreferrer">Heroic ↗</a><a class="project-link secondary" href="https://github.com/moonlight-stream/moonlight-qt" target="_blank" rel="noopener noreferrer">Moonlight ↗</a></article>
+          <article class="card pixel"><div class="badge px">DEV / DOCS</div><h3>Разработка и документы</h3><p>DevToys, Stirling-PDF и Prism Download Manager — небольшие инструменты разработчика, операции с PDF и управление загрузками.</p><div class="tool-tags"><span>Developer tools</span><span>PDF</span><span>Downloads</span></div><a class="project-link" href="https://github.com/DevToys-app/DevToys" target="_blank" rel="noopener noreferrer">DevToys ↗</a><a class="project-link secondary" href="https://github.com/Stirling-Tools/Stirling-PDF" target="_blank" rel="noopener noreferrer">Stirling-PDF ↗</a><a class="project-link secondary" href="https://github.com/FortoGraphy/prism-download-manager" target="_blank" rel="noopener noreferrer">Prism Download Manager ↗</a></article>
+          <article class="card pixel"><div class="badge px">CONNECTIVITY</div><h3>Связь и устройства</h3><p>LocalSend, RustDesk, scrcpy и Hiddify — обмен файлами по локальной сети, удалённый доступ, управление Android и сетевые подключения.</p><div class="tool-tags"><span>Cross-platform</span><span>Android</span><span>Network</span></div><a class="project-link" href="https://github.com/localsend/localsend" target="_blank" rel="noopener noreferrer">LocalSend ↗</a><a class="project-link secondary" href="https://github.com/rustdesk/rustdesk" target="_blank" rel="noopener noreferrer">RustDesk ↗</a><a class="project-link secondary" href="https://github.com/Genymobile/scrcpy" target="_blank" rel="noopener noreferrer">scrcpy ↗</a><a class="project-link secondary" href="https://github.com/hiddify/hiddify-app" target="_blank" rel="noopener noreferrer">Hiddify ↗</a><a class="project-link secondary" href="https://github.com/ersinkoc/phonebox" target="_blank" rel="noopener noreferrer">PhoneBox ↗</a></article>
+          <article class="card pixel"><div class="badge px">GAMING GEAR</div><h3>Настройка геймпада</h3><p>DS4Windows помогает настраивать совместимые контроллеры, профили управления и эмуляцию виртуального геймпада в Windows.</p><div class="tool-tags"><span>Windows 10/11</span><span>Controllers</span></div><a class="project-link" href="https://github.com/hbashton/DS4Windows" target="_blank" rel="noopener noreferrer">DS4Windows ↗</a></article>
+          <article class="card pixel"><div class="badge px">PRIVACY / MEDIA</div><h3>Браузер и мультимедиа</h3><p>uBlock Origin для фильтрации рекламы и трекеров, ShareX для скриншотов и записи экрана.</p><div class="tool-tags"><span>Privacy</span><span>Capture</span></div><a class="project-link" href="https://github.com/gorhill/uBlock" target="_blank" rel="noopener noreferrer">uBlock Origin ↗</a><a class="project-link secondary" href="https://getsharex.com/" target="_blank" rel="noopener noreferrer">ShareX ↗</a></article>
+          <article class="card pixel"><div class="badge px">LINUX / DISCORD</div><h3>Linux и альтернативные клиенты</h3><p>Dash to Dock расширяет панель GNOME, а Serein предлагает лёгкий нативный Discord-клиент. Отдельно — коллекция мобильных иконок Discord.</p><div class="tool-tags"><span>Linux</span><span>GNOME</span><span>Discord</span></div><a class="project-link" href="https://github.com/ubuntu/dash-to-dock" target="_blank" rel="noopener noreferrer">Dash to Dock ↗</a><a class="project-link secondary" href="https://github.com/VoiceVerse-cz/Serein" target="_blank" rel="noopener noreferrer">Serein ↗</a><a class="project-link secondary" href="https://github.com/MrRedstonia/discord-nitro-icons" target="_blank" rel="noopener noreferrer">Discord Nitro Icons ↗</a></article>
+        </div>
+        <p class="section-copy resource-picks-note">Оригинальные проекты German / GPD находятся выше в разделе «Проекты». Здесь собраны сторонние рекомендации из Telegram; перед установкой проверяй официальный источник, совместимость и лицензию. <a href="https://t.me/g_code_team/115" target="_blank" rel="noopener noreferrer">Открыть подборку Resources в Telegram ↗</a></p>
+      </div>
+    
+</section>
+<section id="devices" class="gpd-section">
+
       <div class="section-heading"><p class="section-kicker">05 / МОЙ СЕТАП</p><h2>Моя техника — мой рабочий полигон.</h2><p class="section-copy">Основной ПК, ноутбуки и смартфоны для разработки, тестирования интерфейсов и повседневных задач.</p></div>
       <div class="devices-layout">
         <article class="device-main pixel"><div class="device-top"><span class="device-chip">GPD / CURRENT BUILD</span><span class="device-led"></span></div><div class="device-art" aria-hidden="true"><div class="device-tower"><i></i><i></i><i></i><b></b></div><div class="device-monitor"><div class="device-screen"><span>GPD_</span><i></i><i></i><i></i></div><div class="device-stand"></div></div></div><h3>Основной ПК</h3><div class="spec-list"><div><span>Процессор</span><strong>Intel Core i5-12400F</strong></div><div><span>Видеокарта</span><strong>NVIDIA GeForce RTX 3050 · 8 GB</strong></div><div><span>Оперативная память</span><strong>16 GB DDR4</strong></div><div><span>Накопитель</span><strong>1 TB NVMe SSD</strong></div><div><span>Система</span><strong>Windows 11</strong></div></div></article>
@@ -222,64 +290,10 @@
         </div>
         <div class="peripheral-footer"><span>MY INPUT PHILOSOPHY</span><b>Точность за столом. Свобода в игре.</b></div>
       </div>
-    </section>
-    <section id="ai-workflow" class="reveal">
-      <div class="section-heading"><p class="section-kicker">06 / ИИ И ИНТЕГРАЦИИ</p><h2>ИИ — в рабочем процессе, не вместо головы.</h2><p class="section-copy">Использую разные модели как помощников для идей, исследования, кода и проверки решений. Результат всё равно нужно понимать, проверять и доводить.</p></div>
-      <div class="ai-intro-strip"><span class="ai-intro-mark">GPD × AI</span><p>Не привязываюсь к одной модели: собираю собственный набор ИИ-инструментов и выбираю агента под конкретную задачу — от кода и анализа до поиска идей и локальных экспериментов.</p><span class="ai-count">09 CLOUD / LOCAL TOOLS</span></div>
-      <div class="ai-grid ai-directory">
-        <a class="ai-card pixel" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">GPT</span><span class="ai-type">EVERYDAY PARTNER</span><h3>ChatGPT</h3><p>Мой основной универсальный помощник для разработки, планирования, объяснений, отладки и доведения идей до результата.</p><span class="ai-open">Открыть ChatGPT ↗</span></a>
-        <a class="ai-card pixel" href="https://claude.ai/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">C</span><span class="ai-type">REASONING & CODE</span><h3>Claude</h3><p>Ещё один сильный взгляд на архитектуру, большие фрагменты кода, сложные задачи и редактуру.</p><span class="ai-open">Открыть Claude ↗</span></a>
-        <a class="ai-card pixel" href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer"><span class="ai-mark">GH</span><span class="ai-type">DEVELOPER ASSISTANT</span><h3>GitHub Copilot</h3><p>Помощник прямо в процессе разработки: подсказки, работа с кодом и ускорение рутинных действий.</p><span class="ai-open">Открыть Copilot ↗</span></a>
-        <a class="ai-card pixel" href="https://mistral.ai/products/vibe" target="_blank" rel="noopener noreferrer"><span class="ai-mark">V</span><span class="ai-type">AI CODING AGENT</span><h3>Vibe AI</h3><p>Инструмент для агентного подхода к программированию и экспериментов с новым способом собирать проекты.</p><span class="ai-open">Открыть Vibe ↗</span></a>
-        <a class="ai-card pixel" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">DS</span><span class="ai-type">ANALYSIS & RESEARCH</span><h3>DeepSeek</h3><p>Для технических вопросов, логических задач, анализа и альтернативных вариантов решения.</p><span class="ai-open">Открыть DeepSeek ↗</span></a>
-        <a class="ai-card pixel" href="https://grok.com/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">G</span><span class="ai-type">FAST PERSPECTIVE</span><h3>Grok</h3><p>Дополнительный взгляд на темы, идеи и актуальный контекст — ещё один инструмент в наборе.</p><span class="ai-open">Открыть Grok ↗</span></a>
-        <a class="ai-card pixel" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">✦</span><span class="ai-type">GOOGLE AI</span><h3>Gemini</h3><p>Для универсальных запросов, работы с информацией и сравнения ответов разных моделей.</p><span class="ai-open">Открыть Gemini ↗</span></a>
-        <a class="ai-card pixel" href="https://chat.qwen.ai/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">Q</span><span class="ai-type">MODEL FAMILY</span><h3>Qwen</h3><p>Модели для экспериментов с кодом, рассуждениями и разными сценариями использования ИИ.</p><span class="ai-open">Открыть Qwen ↗</span></a>
-        <a class="ai-card pixel" href="https://www.kimi.com/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">K</span><span class="ai-type">LONG CONTEXT</span><h3>Kimi</h3><p>Ещё один агент для исследования, работы с объёмным контекстом и проверки альтернативных подходов.</p><span class="ai-open">Открыть Kimi ↗</span></a>
-      </div>
-      <div class="ollama-feature pixel">
-        <div class="ollama-orbit" aria-hidden="true"><span>OLLAMA</span><i></i><b></b></div>
-        <div class="ollama-copy"><span class="ai-type">LOCAL / SELF-HOSTED</span><h3>Ollama — ИИ у меня дома.</h3><p>Отдельное место в моём наборе занимает локальный запуск языковых моделей. Ollama позволяет экспериментировать с моделями на собственном оборудовании, сохранять больше контроля над процессом и не отправлять каждый запрос в облако.</p><div class="ollama-tags"><span>LOCAL LLM</span><span>PRIVACY & CONTROL</span><span>OFFLINE-READY MODELS*</span></div><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Сайт Ollama ↗</a><small>*Доступность без сети зависит от модели и предварительной загрузки.</small></div>
-      </div>
-      <div class="workflow-panel pixel">
-        <div class="workflow-heading"><span class="section-kicker">КАК СОЕДИНЯЮ ИНСТРУМЕНТЫ</span><span class="workflow-caption">IDEA → CODE → SHIP</span></div>
-        <div class="workflow-steps">
-          <div class="workflow-step"><span>01</span><strong>Идея и план</strong><small>Исследование + ИИ</small></div><i aria-hidden="true">→</i>
-          <div class="workflow-step"><span>02</span><strong>Код и проверка</strong><small>HTML · CSS · JS · Git</small></div><i aria-hidden="true">→</i>
-          <div class="workflow-step"><span>03</span><strong>Публикация</strong><small>GitHub Pages</small></div>
-        </div>
-        <div class="integration-tags"><span>GitHub ↔ GitHub Pages</span><span>DuckDuckGo Search</span><span>Google Fonts</span><span>Telegram / Social</span><span>AI-assisted workflow</span></div>
-        <p class="workflow-note">Это связки, реально используемые сайтом и процессом разработки, а не выдуманные серверные API. Новые интеграции добавляются, когда они нужны продукту.</p>
-      </div>
-      <div class="software-note"><div class="software-symbol" aria-hidden="true">[ open ]</div><div><h3>Открытые технологии — мой ориентир.</h3><p>Мне ближе открытое ПО, прозрачность и контроль над инструментами. Но реальность такая: иногда приходится пользоваться проприетарными сервисами и Windows, когда это практичнее или нет полноценной альтернативы. По возможности предпочитаю открытые решения — без показного «100% open source».</p></div></div>
-    </section>
-    <section id="toolkit" class="reveal">
-<div class="section-heading"><p class="section-kicker">07 / ИНСТРУМЕНТЫ</p><h2>Мой софт и рабочая среда.</h2><p class="section-copy">Инструменты для разработки, дизайна, Windows-приложений, контента и публикации проектов.</p></div>
-      <div class="toolkit-grid">
-        <article class="card pixel"><div class="badge px">DEV</div><h3>Код и IDE</h3><p>WebStorm и другие JetBrains IDE, Visual Studio, VS Code, Git и GitHub — от веб-разработки до C#-приложений и системных экспериментов.</p><div class="tool-tags"><span>WebStorm</span><span>Visual Studio</span><span>VS Code</span><span>Git</span><span>GitHub</span></div></article>
-        <article class="card pixel"><div class="badge px">WIN</div><h3>Windows и desktop</h3><p>WPF, WinUI 3 и WebView2 для настольных приложений; .NET, Inno Setup и GitHub Actions для сборки и распространения.</p><div class="tool-tags"><span>C# / .NET</span><span>WPF</span><span>WinUI 3</span><span>WebView2</span><span>Inno Setup</span></div></article>
-        <article class="card pixel"><div class="badge px">UI</div><h3>Дизайн и графика</h3><p>Figma и Canva для компоновки и визуальных материалов; GIMP и инструменты Adobe — для графики и обработки изображений.</p><div class="tool-tags"><span>Figma</span><span>Canva</span><span>GIMP</span><span>Adobe</span></div></article>
-        <article class="card pixel"><div class="badge px">VID</div><h3>Видео и контент</h3><p>DaVinci Resolve для монтажа и подготовки материалов о собственных проектах.</p><div class="tool-tags"><span>DaVinci Resolve</span><span>Video editing</span></div></article>
-        <article class="card pixel"><div class="badge px">DOC</div><h3>Документы и продуктивность</h3><p>Microsoft Office для документов, таблиц и презентаций, когда нужен привычный офисный формат.</p><div class="tool-tags"><span>Office</span><span>Docs</span><span>Sheets</span><span>Slides</span></div></article>
-        <article class="card pixel"><div class="badge px">AI</div><h3>ИИ-помощники и локальные модели</h3><p>ChatGPT, Claude, Copilot, Vibe AI, DeepSeek, Grok, Gemini, Qwen, Kimi и Ollama — выбираю инструмент под задачу.</p><div class="tool-tags"><span>AI-assisted coding</span><span>Research</span><span>Local LLM</span></div></article>
-        <article class="card pixel"><div class="badge px">WEB</div><h3>Публикация и тестирование</h3><p>GitHub Pages, GitHub Actions, браузерные инструменты и проверка интерфейсов на разных экранах и устройствах.</p><div class="tool-tags"><span>GitHub Pages</span><span>CI</span><span>Responsive QA</span></div></article>
-      </div>
+    
+</section>
+<section id="games" class="gpd-section">
 
-      <div class="resource-picks">
-        <div class="section-heading resource-picks-heading"><p class="section-kicker">GPD / COMMUNITY PICKS</p><h3>Полезные программы из Resources.</h3><p class="section-copy">Подборка рекомендаций из Telegram German'$ Code Team. Это каталог интересных инструментов, а не утверждение, что каждая программа установлена или используется мной.</p></div>
-        <div class="toolkit-grid">
-          <article class="card pixel"><div class="badge px">WIN / SYSTEM</div><h3>Системные инструменты</h3><p>PowerToys, Everything, Files, EarTrumpet и Ventoy — настройка Windows, поиск файлов, управление звуком и загрузочными накопителями.</p><div class="tool-tags"><span>Windows</span><span>Поиск</span><span>Система</span></div><a class="project-link" href="https://github.com/microsoft/PowerToys" target="_blank" rel="noopener noreferrer">PowerToys ↗</a><a class="project-link secondary" href="https://www.voidtools.com/" target="_blank" rel="noopener noreferrer">Everything ↗</a><a class="project-link secondary" href="https://github.com/files-community/Files" target="_blank" rel="noopener noreferrer">Files ↗</a><a class="project-link secondary" href="https://github.com/File-New-Project/EarTrumpet" target="_blank" rel="noopener noreferrer">EarTrumpet ↗</a><a class="project-link secondary" href="https://github.com/ventoy/Ventoy" target="_blank" rel="noopener noreferrer">Ventoy ↗</a></article>
-          <article class="card pixel"><div class="badge px">GAMING</div><h3>Игры и стриминг</h3><p>Steam, Playnite, Heroic Games Launcher и Moonlight — библиотеки игр, альтернативные лаунчеры и трансляция игр с ПК.</p><div class="tool-tags"><span>Windows</span><span>Linux</span><span>Gaming</span></div><a class="project-link" href="https://store.steampowered.com/about/" target="_blank" rel="noopener noreferrer">Steam ↗</a><a class="project-link secondary" href="https://github.com/JosefNemec/Playnite" target="_blank" rel="noopener noreferrer">Playnite ↗</a><a class="project-link secondary" href="https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher" target="_blank" rel="noopener noreferrer">Heroic ↗</a><a class="project-link secondary" href="https://github.com/moonlight-stream/moonlight-qt" target="_blank" rel="noopener noreferrer">Moonlight ↗</a></article>
-          <article class="card pixel"><div class="badge px">DEV / DOCS</div><h3>Разработка и документы</h3><p>DevToys, Stirling-PDF и Prism Download Manager — небольшие инструменты разработчика, операции с PDF и управление загрузками.</p><div class="tool-tags"><span>Developer tools</span><span>PDF</span><span>Downloads</span></div><a class="project-link" href="https://github.com/DevToys-app/DevToys" target="_blank" rel="noopener noreferrer">DevToys ↗</a><a class="project-link secondary" href="https://github.com/Stirling-Tools/Stirling-PDF" target="_blank" rel="noopener noreferrer">Stirling-PDF ↗</a><a class="project-link secondary" href="https://github.com/FortoGraphy/prism-download-manager" target="_blank" rel="noopener noreferrer">Prism Download Manager ↗</a></article>
-          <article class="card pixel"><div class="badge px">CONNECTIVITY</div><h3>Связь и устройства</h3><p>LocalSend, RustDesk, scrcpy и Hiddify — обмен файлами по локальной сети, удалённый доступ, управление Android и сетевые подключения.</p><div class="tool-tags"><span>Cross-platform</span><span>Android</span><span>Network</span></div><a class="project-link" href="https://github.com/localsend/localsend" target="_blank" rel="noopener noreferrer">LocalSend ↗</a><a class="project-link secondary" href="https://github.com/rustdesk/rustdesk" target="_blank" rel="noopener noreferrer">RustDesk ↗</a><a class="project-link secondary" href="https://github.com/Genymobile/scrcpy" target="_blank" rel="noopener noreferrer">scrcpy ↗</a><a class="project-link secondary" href="https://github.com/hiddify/hiddify-app" target="_blank" rel="noopener noreferrer">Hiddify ↗</a><a class="project-link secondary" href="https://github.com/ersinkoc/phonebox" target="_blank" rel="noopener noreferrer">PhoneBox ↗</a></article>
-          <article class="card pixel"><div class="badge px">GAMING GEAR</div><h3>Настройка геймпада</h3><p>DS4Windows помогает настраивать совместимые контроллеры, профили управления и эмуляцию виртуального геймпада в Windows.</p><div class="tool-tags"><span>Windows 10/11</span><span>Controllers</span></div><a class="project-link" href="https://github.com/hbashton/DS4Windows" target="_blank" rel="noopener noreferrer">DS4Windows ↗</a></article>
-          <article class="card pixel"><div class="badge px">PRIVACY / MEDIA</div><h3>Браузер и мультимедиа</h3><p>uBlock Origin для фильтрации рекламы и трекеров, ShareX для скриншотов и записи экрана.</p><div class="tool-tags"><span>Privacy</span><span>Capture</span></div><a class="project-link" href="https://github.com/gorhill/uBlock" target="_blank" rel="noopener noreferrer">uBlock Origin ↗</a><a class="project-link secondary" href="https://getsharex.com/" target="_blank" rel="noopener noreferrer">ShareX ↗</a></article>
-          <article class="card pixel"><div class="badge px">LINUX / DISCORD</div><h3>Linux и альтернативные клиенты</h3><p>Dash to Dock расширяет панель GNOME, а Serein предлагает лёгкий нативный Discord-клиент. Отдельно — коллекция мобильных иконок Discord.</p><div class="tool-tags"><span>Linux</span><span>GNOME</span><span>Discord</span></div><a class="project-link" href="https://github.com/ubuntu/dash-to-dock" target="_blank" rel="noopener noreferrer">Dash to Dock ↗</a><a class="project-link secondary" href="https://github.com/VoiceVerse-cz/Serein" target="_blank" rel="noopener noreferrer">Serein ↗</a><a class="project-link secondary" href="https://github.com/MrRedstonia/discord-nitro-icons" target="_blank" rel="noopener noreferrer">Discord Nitro Icons ↗</a></article>
-        </div>
-        <p class="section-copy resource-picks-note">Оригинальные проекты German / GPD находятся выше в разделе «Проекты». Здесь собраны сторонние рекомендации из Telegram; перед установкой проверяй официальный источник, совместимость и лицензию. <a href="https://t.me/g_code_team/115" target="_blank" rel="noopener noreferrer">Открыть подборку Resources в Telegram ↗</a></p>
-      </div>
-    </section>
-    <section id="games" class="reveal">
 <div class="section-heading"><p class="section-kicker">08 / GAME LIBRARY</p><h2>Игровая библиотека — мой отдельный проект.</h2><p class="section-copy">Не очередной список, а отдельный каталог с обложками, поиском и навигацией по коллекции.</p></div>
 <div class="games-showcase pixel">
 <div class="games-showcase-copy">
@@ -296,12 +310,10 @@
 <a class="games-art games-art-side games-art-gta" href="https://german-gpd.github.io/german-games-library-/" target="_blank" rel="noopener noreferrer" aria-label="GTA V в библиотеке"><img src="assets/grand-theft-auto-v-07ea8b06.webp" alt="Grand Theft Auto V" loading="lazy" decoding="async"><span>GRAND THEFT AUTO V</span></a>
 <div class="games-art-note"><span>COLLECTION / GPD</span><strong>PLAY</strong><small>YOUR OWN ARCHIVE</small></div>
 </div><div class="games-showcase-foot"><span>BUILT AROUND THE GAMES I PLAY</span><span>GERMAN / GPD <i>●</i></span></div>
-</div></section>
-    <div class="marquee" aria-hidden="true"><div class="marquee-track">
-      <span><b>HTML</b> · CSS · JavaScript · Vue · Python · Bash · Linux · GitHub · UI/UX · <b>BUILD SOMETHING</b> ·</span>
-      <span><b>HTML</b> · CSS · JavaScript · Vue · Python · Bash · Linux · GitHub · UI/UX · <b>BUILD SOMETHING</b> ·</span>
-    </div></div>
-    <section id="cases" class="reveal">
+</div>
+</section>
+<section id="cases" class="gpd-section">
+
       <div class="section-heading"><p class="section-kicker">09 / КЕЙСЫ</p><h2>Проекты, решения и эксперименты.</h2><p class="section-copy">Коротко разбираю задачу, принятые решения и то, что получилось. Без выдуманных метрик и красивых цифр из воздуха.</p></div>
       <div class="case-grid">
         <article class="case-study pixel"><div class="case-number">CASE / 01</div><h3>School Calc</h3><p class="case-lead">Школьные оценки — без лишнего шума.</p><div class="case-row"><span>Задача</span><p>Сделать понятный калькулятор с разными системами оценивания, чтобы результат был виден сразу.</p></div><div class="case-row"><span>Решение</span><p>Упор на короткий путь до результата, ясные состояния интерфейса и отсутствие сохранения списка оценок после перезагрузки.</p></div><div class="case-outcome"><b>Фокус</b><span>Простота · приватность · несколько шкал</span></div><a class="project-link" href="https://german-gpd.github.io/school-calc/" target="_blank" rel="noopener noreferrer">Посмотреть проект ↗</a></article>
@@ -316,10 +328,10 @@
       <article class="case-study pixel"><div class="case-number">CASE / 08 · WINDOWS UTILITY</div><h3>German OS Backup</h3><p class="case-lead">Резервные копии без облака и лишних аккаунтов.</p><div class="case-row"><span>Задача</span><p>Сделать локальный инструмент, который регулярно сохраняет выбранные папки и не уничтожает предыдущую копию при ошибке.</p></div><div class="case-row"><span>Решение</span><p>Сверка файлов, временные копии и атомарная замена, SHA-256, журнал, восстановление и управление нагрузкой.</p></div><div class="case-outcome"><b>РЕЛИЗ</b><span>Версия 1.4.3 · Windows 10/11 x64</span></div><a class="project-link" href="https://german-gpd.github.io/German-OS-Backup/">Сайт проекта ↗</a></article>
         <article class="case-study pixel"><div class="case-number">CASE / 09 · WINDOWS DEVELOPMENT</div><h3>G_Tweaker</h3><p class="case-lead">Настройки Windows с возможностью отката.</p><div class="case-row"><span>Задача</span><p>Собрать понятную утилиту для системных настроек без непрозрачных «ускорителей» и необратимых действий.</p></div><div class="case-row"><span>Решение</span><p>Категории настроек, профили, предварительный просмотр, сохранение предыдущих значений и откат последнего изменения.</p></div><div class="case-outcome"><b>СТАТУС</b><span>Разработка · 17 обратимых настроек</span></div><a class="project-link" href="https://github.com/German-GPD/g_tweaker">Исходный код ↗</a></article>
         <article class="case-study pixel"><div class="case-number">CASE / 10 · WEB + ANDROID</div><h3>Calculator</h3><p class="case-lead">Один калькулятор — браузер и Android.</p><div class="case-row"><span>Задача</span><p>Сделать научный калькулятор, который работает на телефоне и компьютере и не зависит от сети при вычислениях.</p></div><div class="case-row"><span>Решение</span><p>Собственный разбор выражений без eval, ограничения на ввод и вычисления, локальная история и автономные ресурсы Android.</p></div><div class="case-outcome"><b>ФОКУС</b><span>Парсер · офлайн · безопасность вычислений</span></div><a class="project-link" href="https://github.com/German-GPD/calculator">Исходный код ↗</a></article></div>
-    </section>
-
     
-    <section id="inspiration" class="reveal">
+</section>
+<section id="inspiration" class="gpd-section">
+
       <div class="section-heading"><p class="section-kicker">10 / МОЯ СРЕДА</p><h2>Люди, каналы и книги, у которых я учусь.</h2><p class="section-copy">Моя личная подборка источников, авторов и идей. Здесь не рейтинг: просто то, что помогает смотреть на разработку, дизайн и цифровые продукты шире.</p></div>
       <div class="inspiration-block inspiration-authors">
         <div class="inspiration-heading"><span class="inspiration-index">01</span><div><h3>Авторы и разработчики</h3><p>Люди, чей опыт, подход и работы помогают лучше понимать создание цифровых продуктов.</p></div></div>
@@ -397,61 +409,20 @@
       <div class="ecosystem-note">
         <div class="ecosystem-mark">A / S</div><div><span class="inspiration-type">МОЙ ВЗГЛЯД НА УСТРОЙСТВА</span><h3>Apple и Samsung — мой эталон экосистем.</h3><p>Из мобильных экосистем признаю для себя Apple и Samsung: цельность устройств, сервисов и взаимодействия между ними. Но iOS — не вся Apple и не безоговорочный эталон лично для меня; macOS мне, наоборот, очень даже нравится.</p><div class="inspiration-pills"><span>Apple · macOS</span><span>Samsung · Galaxy</span><span>Экосистема важнее отдельных характеристик</span></div></div>
       </div>
-    </section>
+    
+</section>
+<section id="mini-game" class="gpd-section">
 
-    <section id="mini-game" class="reveal">
       <div class="section-heading"><p class="section-kicker">11 / МИНИ-ИГРА</p><h2>GPD Pixel Run</h2><p class="section-copy">Пиксельный забег в духе классических endless runner. Перепрыгивай препятствия, набирай очки и побей свой рекорд.</p></div>
       <div class="game-shell pixel">
         <div class="game-top"><span class="game-status" id="gameStatus" aria-live="polite">ГОТОВ К ЗАБЕГУ</span><div class="game-scores"><span>СЧЁТ <b id="gameScore">00000</b></span><span>РЕКОРД <b id="gameBest">00000</b></span></div></div>
         <canvas id="runnerCanvas" width="900" height="260" role="img" aria-label="Игровое поле GPD Pixel Run. Нажми пробел или кнопку ниже, чтобы начать и прыгать."></canvas>
         <div class="game-controls"><button class="btn pixel" type="button" id="gameStart">▶ НАЧАТЬ</button><p>Пробел / ↑ / W — прыжок · на телефоне — нажми на игровое поле</p><button class="btn ghost pixel" type="button" id="gameMute" aria-pressed="false">ЗВУК: ВЫКЛ</button></div>
       </div>
-    </section>
-    <section id="contact" class="reveal">
-      <div class="section-heading"><p class="section-kicker">12 / СВЯЗЬ</p><h2>Основные ссылки. Без лабиринта.</h2><p class="section-copy">Самое важное — в первом ряду. Остальные площадки не потерялись: они аккуратно собраны ниже.</p></div>
-      <div class="contact-primary">
-        <a class="contact pixel" href="https://t.me/german_gpd" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">TG</div><div><strong>Telegram</strong><span>Написать лично</span></div></a>
-        <a class="contact pixel" href="https://github.com/German-GPD" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">GH</div><div><strong>GitHub</strong><span>German-GPD</span></div></a>
-        <a class="contact pixel" href="https://t.me/g_code_team" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">DEV</div><div><strong>German'$ Code Team</strong><span>Моя Telegram-группа и проекты</span></div></a>
-        <a class="contact pixel" href="https://www.youtube.com/@german_gpd" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">YT</div><div><strong>YouTube</strong><span>@german_gpd</span></div></a>
-      </div>
-      <details class="extra-links project-shortcuts"><summary>Мои проекты и репозитории (18)</summary><div class="grid3">
-        <a class="contact pixel" href="https://german-gpd.github.io/school-calc/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">SC</div><div><strong>School Calc</strong><span>Веб-версия и Android · репозиторий в разделе проектов</span></div></a>
-        <a class="contact pixel" href="https://github.com/German-GPD/you-daily" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">YD</div><div><strong>You Daily</strong><span>Персональная ИИ-газета · GitHub</span></div></a>
-        <a class="contact pixel" href="https://german-gpd.github.io/German-OS-Backup/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">OB</div><div><strong>German OS Backup</strong><span>Windows backup · GitHub</span></div></a>
-        <a class="contact pixel" href="https://german-gpd.github.io/Cash-Converter/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">CC</div><div><strong>Cash Converter</strong><span>Конвертер валют · GitHub</span></div></a>
-        <a class="contact pixel" href="https://german-gpd.github.io/german-games-library-/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">GL</div><div><strong>German'$ Games Library</strong><span>Игровая библиотека · GitHub</span></div></a>
-        <a class="contact pixel" href="https://german-gpd.github.io/AI-Desktop-App-Chat-GPT/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">GPT</div><div><strong>ChatGPT Desktop</strong><span>Windows-приложение · GitHub</span></div></a>
-        <a class="contact pixel" href="https://github.com/German-GPD/g_tweaker" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">GT</div><div><strong>G_Tweaker</strong><span>Настройка Windows · GitHub</span></div></a>
-        <a class="contact pixel" href="https://github.com/German-GPD/calculator" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">CALC</div><div><strong>Calculator</strong><span>Научный калькулятор · GitHub</span></div></a>
-        <a class="contact pixel" href="https://github.com/German-GPD/SuperLuxCalc" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">SL</div><div><strong>SuperLuxCalc</strong><span>Коллекция калькуляторов · GitHub</span></div></a>
-        <a class="contact pixel" href="https://github.com/German-GPD/aero7-gram" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">A7</div><div><strong>AERO7 GRAM</strong><span>Telegram в стиле Windows 7 · GitHub</span></div></a>
-        <a class="contact pixel" href="https://github.com/German-GPD/Web-Desktop-App-Telegram" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">TG</div><div><strong>Telegram Desktop</strong><span>Windows-клиент · GitHub</span></div></a>
-        <a class="contact pixel" href="https://github.com/German-GPD/pdf-workspace" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">PDF</div><div><strong>PDF Workspace</strong><span>Чтение и разметка PDF · GitHub</span></div></a>
-        <a class="contact pixel" href="https://github.com/German-GPD/device-try-hub" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">DTH</div><div><strong>Device Tray Hub</strong><span>Мониторинг периферии · GitHub</span></div></a>
-        <a class="contact pixel" href="https://github.com/German-GPD/jetbra-hack" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">JB</div><div><strong>JetBrains Resource Hub</strong><span>Справочник ресурсов · private repo</span></div></a>
-        <a class="contact pixel" href="https://github.com/German-GPD/g-bot-telegram-" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">BOT</div><div><strong>G Bot Telegram</strong><span>Telegram-бот · private repo</span></div></a>
-        <a class="contact pixel" href="https://github.com/German-GPD/AI-Desktop-App-Claude" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">CL</div><div><strong>Claude Desktop</strong><span>Windows-приложение · private repo</span></div></a>
-        <a class="contact pixel" href="https://github.com/German-GPD/fake-gta6" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">VI</div><div><strong>Fake GTA VI</strong><span>Discord Rich Presence · private repo</span></div></a>
-        <a class="contact pixel" href="https://github.com/German-GPD/sixsevenbtw" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">67</div><div><strong>SixSevenBTW</strong><span>Эксперимент · private repo</span></div></a>
-      </div></details>
-      <details class="extra-links"><summary>Ещё мои площадки (10)</summary><div class="grid3">
-        <a class="contact pixel" href="https://t.me/german_gpd" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">TG</div><div><strong>Telegram</strong><span>@german_gpd</span></div></a>
-        <a class="contact pixel" href="https://t.me/redfox_g56" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">RF</div><div><strong>RedFox</strong><span>Telegram channel</span></div></a>
-        <a class="contact pixel" href="https://discord.gg/mTkQtrHABz" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">DC</div><div><strong>Discord</strong><span>Сервер сообщества</span></div></a>
-        <a class="contact pixel" href="https://www.tiktok.com/@dev.german" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">TT</div><div><strong>TikTok</strong><span>@dev.german</span></div></a>
-        <a class="contact pixel" href="https://www.instagram.com/german_gpd" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">IG</div><div><strong>Instagram</strong><span>@german_gpd</span></div></a>
-        <a class="contact pixel" href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">STM</div><div><strong>Steam</strong><span>Магазин игр</span></div></a>
-        <a class="contact pixel" href="https://open.spotify.com/user/3122jc3ee3bcca6lar2jmgo3tmwe" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">SP</div><div><strong>Spotify</strong><span>Мой профиль и музыка</span></div></a>
-        <a class="contact pixel" href="https://www.xbox.com/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">XB</div><div><strong>Xbox</strong><span>Платформа и игры</span></div></a>
-        <a class="contact pixel" href="https://www.pinterest.com/german_gpd/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">PIN</div><div><strong>Pinterest</strong><span>@german_gpd · подборки и идеи</span></div></a>
-        <a class="contact pixel" href="https://www.behance.net/german_gpd" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">BE</div><div><strong>Behance</strong><span>@german_gpd · портфолио</span></div></a>
-      </div></details>
-    </section>
-    <div class="gpd-word-marquee" aria-hidden="true">
-      <div class="gpd-word-track"><span>DESIGN WITH INTENT</span><i>✳</i><span>MAKE IT WORK</span><i>✳</i><span>MAKE IT CLEAR</span><i>✳</i><span>MAKE IT YOURS</span><i>✳</i><span>DESIGN WITH INTENT</span><i>✳</i><span>MAKE IT WORK</span><i>✳</i><span>MAKE IT CLEAR</span><i>✳</i><span>MAKE IT YOURS</span><i>✳</i></div>
-    </div>
-    <section id="wishlist" class="reveal">
+    
+</section>
+<section id="wishlist" class="gpd-section">
+
       <div class="section-heading"><p class="section-kicker">13 / WISHLIST</p><h2>Что дальше в моём сетапе.</h2><p class="section-copy">Техника и игровые планы, которые пока остаются в списке желаемого.</p></div>
       <div class="wishlist-grid">
         <article class="wishlist-card pixel">
@@ -471,8 +442,10 @@
       <article class="wishlist-card pixel"><div class="wishlist-card-top"><span class="wishlist-type">03 / DESK ACCESSORY</span><span class="wishlist-status">В ПЛАНАХ</span></div><div class="wishlist-visual felt-mat-visual" aria-hidden="true"><div class="felt-mat-shape"><span>GPD / DESK</span></div></div><div class="wishlist-brand">DESK SETUP <span>FELT</span></div><h3>Серый фетровый коврик</h3><p>Хочу заменить яркий игровой коврик на спокойный серый фетр, чтобы он сочетался со светлой деревянной столешницей и периферией.</p><div class="wishlist-specs"><span>Материал <b>Фетр</b></span><span>Цвет <b>Серый</b></span><span>Статус <b>В планах</b></span></div></article>
       </div>
       
-    </section>
-    <section id="math-lab" class="reveal math-lab-section">
+    
+</section>
+<section id="math-lab" class="gpd-section">
+
       <div class="section-heading"><p class="section-kicker">13 / МАТЕМАТИЧЕСКИЙ УГОЛОК</p><h2>У меня есть любимая функция. Да, это гипербола.</h2><p class="section-copy">Пока другие выбирают любимый цвет, я выбрал y = k/x. У каждого свои странности.</p></div>
       <div class="math-lab pixel">
         <div class="math-lab-intro"><span class="math-stamp">GPD / MATH.EXE</span><div><span class="math-eyebrow">ОСОБАЯ СИМПАТИЯ</span><div class="math-equation">y = <span>k</span>/<span class="math-x">x</span></div><p>Обратная пропорциональность. Простая формула — узнаваемый характер.</p></div><span class="math-doodle" aria-hidden="true">∿</span></div>
@@ -515,28 +488,59 @@
         </div>
         <div class="math-bottomline"><span>НЕ ВСЕ ГЕРОИ НОСЯТ ПИШУЩИЕ РУЧКИ</span><span>y = k/x <b>♥</b></span></div>
       </div>
-    </section>
-    <footer class="site-footer">
-      <div><div class="copy px">© <span id="year">2026</span> GERMAN PETRACHENKO</div><div class="copy" style="margin-top:8px">MADE WITH VIBE<span class="blink">_</span> · GPD PIXEL SYSTEM</div></div>
-      <div class="footer-links"><a href="https://github.com/German-GPD" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://t.me/german_gpd" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="LICENSE">Лицензия</a><a href="#top">Наверх ↑</a></div>
-      <div class="palette" aria-hidden="true"><i style="background:var(--amber)"></i><i style="background:var(--violet)"></i><i style="background:var(--cyan)"></i><i style="background:var(--red)"></i></div>
-    </footer>
-  </div></main>
+    
+</section>
+<section id="contact" class="gpd-section">
 
-  <section class="event-modal" id="birthdayEvent" aria-labelledby="birthdayEventTitle" aria-describedby="birthdayEventText" hidden>
-    <button class="event-backdrop" type="button" data-event-close aria-label="Закрыть событие"></button>
-    <div class="event-dialog pixel" role="dialog" aria-modal="true">
-      <div class="event-topline"><span>GPD / SPECIAL EVENT</span><span>26.11.2026</span></div>
-      <button class="event-close" type="button" data-event-close aria-label="Закрыть окно">×</button>
-      <div class="event-mark" aria-hidden="true">26</div>
-      <p class="event-kicker">СОБЫТИЕ · НОЯБРЬ 2026</p>
-      <h2 id="birthdayEventTitle">У меня день рождения!</h2>
-      <p id="birthdayEventText">26 ноября — мой день. Заглянул оставить маленькое напоминание. Хорошего дня! ✦</p>
-      <div class="event-date"><b>26 НОЯБРЯ</b><span>2026</span></div>
-      <button class="event-dismiss" type="button" data-event-close>ПОНЯТНО</button>
-      <small class="event-expiry">Это событие исчезнет после 26 ноября.</small>
+      <div class="section-heading"><p class="section-kicker">12 / СВЯЗЬ</p><h2>Основные ссылки. Без лабиринта.</h2><p class="section-copy">Самое важное — в первом ряду. Остальные площадки не потерялись: они аккуратно собраны ниже.</p></div>
+      <div class="contact-primary">
+        <a class="contact pixel" href="https://t.me/german_gpd" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">TG</div><div><strong>Telegram</strong><span>Написать лично</span></div></a>
+        <a class="contact pixel" href="https://github.com/German-GPD" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">GH</div><div><strong>GitHub</strong><span>German-GPD</span></div></a>
+        <a class="contact pixel" href="https://t.me/g_code_team" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">DEV</div><div><strong>German'$ Code Team</strong><span>Моя Telegram-группа и проекты</span></div></a>
+        <a class="contact pixel" href="https://www.youtube.com/@german_gpd" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">YT</div><div><strong>YouTube</strong><span>@german_gpd</span></div></a>
+      </div>
+      <details class="extra-links project-shortcuts"><summary>Мои проекты и репозитории (18)</summary><div class="grid3">
+        <a class="contact pixel" href="https://german-gpd.github.io/school-calc/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">SC</div><div><strong>School Calc</strong><span>Веб-версия и Android · репозиторий в разделе проектов</span></div></a>
+        <a class="contact pixel" href="https://github.com/German-GPD/you-daily" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">YD</div><div><strong>You Daily</strong><span>Персональная ИИ-газета · GitHub</span></div></a>
+        <a class="contact pixel" href="https://german-gpd.github.io/German-OS-Backup/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">OB</div><div><strong>German OS Backup</strong><span>Windows backup · GitHub</span></div></a>
+        <a class="contact pixel" href="https://german-gpd.github.io/Cash-Converter/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">CC</div><div><strong>Cash Converter</strong><span>Конвертер валют · GitHub</span></div></a>
+        <a class="contact pixel" href="https://german-gpd.github.io/german-games-library-/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">GL</div><div><strong>German'$ Games Library</strong><span>Игровая библиотека · GitHub</span></div></a>
+        <a class="contact pixel" href="https://german-gpd.github.io/AI-Desktop-App-Chat-GPT/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">GPT</div><div><strong>ChatGPT Desktop</strong><span>Windows-приложение · GitHub</span></div></a>
+        <a class="contact pixel" href="https://github.com/German-GPD/g_tweaker" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">GT</div><div><strong>G_Tweaker</strong><span>Настройка Windows · GitHub</span></div></a>
+        <a class="contact pixel" href="https://github.com/German-GPD/calculator" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">CALC</div><div><strong>Calculator</strong><span>Научный калькулятор · GitHub</span></div></a>
+        <a class="contact pixel" href="https://github.com/German-GPD/SuperLuxCalc" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">SL</div><div><strong>SuperLuxCalc</strong><span>Коллекция калькуляторов · GitHub</span></div></a>
+        <a class="contact pixel" href="https://github.com/German-GPD/aero7-gram" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">A7</div><div><strong>AERO7 GRAM</strong><span>Telegram в стиле Windows 7 · GitHub</span></div></a>
+        <a class="contact pixel" href="https://github.com/German-GPD/Web-Desktop-App-Telegram" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">TG</div><div><strong>Telegram Desktop</strong><span>Windows-клиент · GitHub</span></div></a>
+        <a class="contact pixel" href="https://github.com/German-GPD/pdf-workspace" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">PDF</div><div><strong>PDF Workspace</strong><span>Чтение и разметка PDF · GitHub</span></div></a>
+        <a class="contact pixel" href="https://github.com/German-GPD/device-try-hub" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">DTH</div><div><strong>Device Tray Hub</strong><span>Мониторинг периферии · GitHub</span></div></a>
+        <a class="contact pixel" href="https://github.com/German-GPD/jetbra-hack" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">JB</div><div><strong>JetBrains Resource Hub</strong><span>Справочник ресурсов · private repo</span></div></a>
+        <a class="contact pixel" href="https://github.com/German-GPD/g-bot-telegram-" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">BOT</div><div><strong>G Bot Telegram</strong><span>Telegram-бот · private repo</span></div></a>
+        <a class="contact pixel" href="https://github.com/German-GPD/AI-Desktop-App-Claude" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">CL</div><div><strong>Claude Desktop</strong><span>Windows-приложение · private repo</span></div></a>
+        <a class="contact pixel" href="https://github.com/German-GPD/fake-gta6" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">VI</div><div><strong>Fake GTA VI</strong><span>Discord Rich Presence · private repo</span></div></a>
+        <a class="contact pixel" href="https://github.com/German-GPD/sixsevenbtw" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">67</div><div><strong>SixSevenBTW</strong><span>Эксперимент · private repo</span></div></a>
+      </div></details>
+      <details class="extra-links"><summary>Ещё мои площадки (10)</summary><div class="grid3">
+        <a class="contact pixel" href="https://t.me/german_gpd" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">TG</div><div><strong>Telegram</strong><span>@german_gpd</span></div></a>
+        <a class="contact pixel" href="https://t.me/redfox_g56" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">RF</div><div><strong>RedFox</strong><span>Telegram channel</span></div></a>
+        <a class="contact pixel" href="https://discord.gg/mTkQtrHABz" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">DC</div><div><strong>Discord</strong><span>Сервер сообщества</span></div></a>
+        <a class="contact pixel" href="https://www.tiktok.com/@dev.german" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">TT</div><div><strong>TikTok</strong><span>@dev.german</span></div></a>
+        <a class="contact pixel" href="https://www.instagram.com/german_gpd" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">IG</div><div><strong>Instagram</strong><span>@german_gpd</span></div></a>
+        <a class="contact pixel" href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">STM</div><div><strong>Steam</strong><span>Магазин игр</span></div></a>
+        <a class="contact pixel" href="https://open.spotify.com/user/3122jc3ee3bcca6lar2jmgo3tmwe" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">SP</div><div><strong>Spotify</strong><span>Мой профиль и музыка</span></div></a>
+        <a class="contact pixel" href="https://www.xbox.com/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">XB</div><div><strong>Xbox</strong><span>Платформа и игры</span></div></a>
+        <a class="contact pixel" href="https://www.pinterest.com/german_gpd/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">PIN</div><div><strong>Pinterest</strong><span>@german_gpd · подборки и идеи</span></div></a>
+        <a class="contact pixel" href="https://www.behance.net/german_gpd" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">BE</div><div><strong>Behance</strong><span>@german_gpd · портфолио</span></div></a>
+      </div></details>
+    
+</section>
+      <footer class="new-footer">
+        <div class="footer-brand"><span class="brand-mark">G/</span><div><b>GERMAN / GPD</b><small>PERSONAL DIGITAL SPACE</small></div></div>
+        <p>Собираю, проверяю, улучшаю. И начинаю заново.</p>
+        <div class="footer-links"><a href="https://github.com/German-GPD" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://t.me/german_gpd" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="LICENSE">Лицензия</a><a href="#top">Наверх ↑</a></div>
+        <small class="copyright">© <span id="year">2026</span> GERMAN PETRACHENKO · MADE WITH CURIOSITY</small>
+      </footer>
     </div>
-  </section>
-<script src="game.js" defer></script>
+  </main>
+</div>
 </body>
 </html>

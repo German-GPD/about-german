@@ -14,7 +14,7 @@ const canvas=$('#gridField'),ctx=canvas?.getContext('2d',{alpha:true}),fine=matc
 if(canvas&&ctx){
  let w=0,h=0,dpr=1,raf=0,active=true,opacity=0,cell=116;
  const pointer={x:-1,y:-1},current={x:-1,y:-1};
- function resize(){cell=innerWidth<650?92:innerWidth<1000?108:132;dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);draw(true)}
+ function resize(){cell=innerWidth<650?34:innerWidth<1000?42:50;dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);draw(true)}
  function draw(force=false){
   if(!active)return;
   ctx.clearRect(0,0,w,h);

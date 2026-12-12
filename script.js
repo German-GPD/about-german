@@ -8,7 +8,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=$(a.ge
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 const reveal=$$('.reveal');
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.12});reveal.forEach(el=>io.observe(el))}else reveal.forEach(el=>el.classList.add('is-visible'));
-const topNav=$('.topbar nav'),topNavLinks=topNav?$(,topNav):[];
+const topNav=$('.topbar nav'),topNavLinks=topNav?$$('a[href^="#"]',topNav):[];
 if(topNavLinks.length&&'IntersectionObserver'in window){
  const navSections=[$('#top'),...topNavLinks.map(link=>$(link.getAttribute('href')))].filter(Boolean);
  const sectionObserver=new IntersectionObserver(entries=>{

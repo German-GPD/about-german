@@ -70,9 +70,10 @@
   }
   function finish(){
     running=false;dead=true;started=true;
-    const final=Math.floor(score);
-    if(final>best){best=final;bestEl.textContent=fmt(best);try{localStorage.setItem("gpd-pixel-run-best",String(best));}catch(_){}}
-    statusEl.textContent="РЕКОРД? ЕСТЬ К ЧЕМУ СТРЕМИТЬСЯ";startButton.textContent="↻ ПОВТОРИТЬ";drawScene();
+    const final=Math.floor(score),isRecord=final>best;
+    if(isRecord){best=final;bestEl.textContent=fmt(best);try{localStorage.setItem("gpd-pixel-run-best",String(best));}catch(_){}}
+    statusEl.textContent=isRecord?"НОВЫЙ РЕКОРД!":"ЗАБЕГ ЗАВЕРШЁН";
+    startButton.textContent="↻ ПОВТОРИТЬ";drawScene();
   }
   function sound(){if(muted)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();const osc=audio.createOscillator(),gain=audio.createGain();osc.type="square";osc.frequency.value=560;gain.gain.value=.035;osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.055);}catch(_){}}
   function doJump(){sound();jump();}

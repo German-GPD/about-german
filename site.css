@@ -21,7 +21,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 
 
 
-.orbit-track:after{inset:27%;border-style:dotted;animation:orbit-spin 16s linear infinite reverse}
+
 
 
 
@@ -54,7 +54,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 @keyframes rainbow-pulse{0%,100%{opacity:1}50%{opacity:.55}}
 @media(max-width:900px){.hero-title{position:relative;z-index:2}.tech-marquee{margin-inline:-22px}}
 @media(max-width:650px){.hero-content{padding-bottom:34px}.tech-marquee{margin-inline:-20px}.marquee-heading{font-size:7px;padding:10px 20px}.marquee-window{padding:13px 0}.marquee-group{gap:23px;padding-inline:23px}.tech-item{font-size:10px;gap:7px}.tech-logo{width:27px;height:27px}.marquee-track{animation-duration:36s}.hero-index{padding-top:14px}}
-@media(prefers-reduced-motion:reduce){.orbit-track,.orbit-track:after,.orbit-cross,.pixel-rainbow,.pixel-rainbow i,.marquee-track,.marquee-rainbow i{animation:none!important}.marquee-window{overflow-x:auto}.marquee-track{transform:none}.marquee-group[aria-hidden=true]{display:none}}
+@media(prefers-reduced-motion:reduce){..pixel-rainbow,.pixel-rainbow i,.marquee-track,.marquee-rainbow i{animation:none!important}.marquee-window{overflow-x:auto}.marquee-track{transform:none}.marquee-group[aria-hidden=true]{display:none}}
 
 
 

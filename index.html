@@ -1,446 +1,103 @@
 <!doctype html>
-<html lang="ru" data-theme="dark">
+<html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0b0c">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="German / GPD — личное цифровое пространство: сайты, приложения, эксперименты, технологии и рабочая среда.">
-  <meta name="author" content="German Petrachenko">
-  <meta name="robots" content="index,follow,max-image-preview:large">
-  <link rel="canonical" href="https://german-gpd.github.io/about-german/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://german-gpd.github.io/about-german/">
-  <meta property="og:title" content="German / GPD — Digital workspace">
-  <meta property="og:description" content="Мои проекты, сайты, приложения, эксперименты и рабочая среда.">
-  <meta property="og:site_name" content="German / GPD">
-  <meta name="twitter:card" content="summary">
-  <title>German / GPD — Digital workspace</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Cpath fill='%2383c995' d='M12 12h40v8H20v8h32v8H28v8h24v8H12v-8h32v-8H12v-8h32v-8H12z'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="site.css?v=20261212b">
-  <script src="script.js?v=20261212b" defer></script>
-  <script src="game.js" defer></script>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"German Petrachenko","alternateName":["German","GPD","German-GPD"],"url":"https://german-gpd.github.io/about-german/","sameAs":["https://github.com/German-GPD","https://t.me/german_gpd","https://www.youtube.com/@german_gpd","https://www.pinterest.com/german_gpd/","https://www.behance.net/german_gpd","https://open.spotify.com/user/3122jc3ee3bcca6lar2jmgo3tmwe"],"knowsAbout":["Web development","HTML","CSS","JavaScript","Vue","TypeScript","Python","PHP","Bash","C#",".NET","WPF","WinUI 3","C++","Qt","Kotlin","Rust","SQL","SQLite","REST APIs","Linux","Fedora","Windows","UI/UX design","Git","GitHub","GitHub Pages","AI-assisted coding","Ollama","Open-source software"]}
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171717">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="German / GPD — разработка, технологии, инструменты и цифровые эксперименты.">
+<meta name="author" content="German Petrachenko">
+<link rel="canonical" href="https://german-gpd.github.io/about-german/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="German / GPD — Digital space">
+<meta property="og:description" content="Разработка. Инструменты. Цифровые вещи.">
+<title>German / GPD — Digital space</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css?v=20261212c">
+<script src="script.js?v=20261212c" defer></script>
+<script src="game.js" defer></script>
 </head>
 <body>
-<canvas class="ambient-grid" id="gpdGrid" aria-hidden="true"></canvas>
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-<a class="skip-link" href="#main">Перейти к содержимому</a>
+<canvas class="grid-field" id="gridField" aria-hidden="true"></canvas>
+<div class="pixel-spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<a class="skip" href="#main">К содержимому</a>
 <header class="topbar">
-  <a class="brand" href="#top" aria-label="German GPD — главная"><span class="brand-mark">G/</span><span class="brand-name">GERMAN<span class="brand-slash"> / </span>GPD</span></a>
-  <nav class="topbar-nav" aria-label="Основная навигация">
-      <a class="topbar-nav-link" href="#projects">Проекты</a>
-      <a class="topbar-nav-link" href="#about">Профиль</a>
-      <a class="topbar-nav-link" href="#skills">Навыки</a>
-      <a class="topbar-nav-link" href="#toolkit">Инструменты</a>
-      <a class="topbar-nav-link" href="#devices">Техника</a>
-      <a class="topbar-nav-link" href="#cases">Кейсы</a>
-      <a class="topbar-nav-link" href="#mini-game">Лаборатория</a>
-      <a class="topbar-nav-link" href="#contact">Связь</a>
-    </nav>
-  <div class="topbar-actions">
-    <a class="topbar-link" href="https://github.com/German-GPD" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
-    <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Открыть навигацию" aria-expanded="false"><span></span><span></span></button>
-  </div>
+ <a class="wordmark" href="#top" aria-label="German GPD"><span class="wordmark-icon">G<span>/</span></span><span>GERMAN <b>/</b> GPD</span></a>
+ <nav aria-label="Основная навигация"><a href="#about">Профиль</a><a href="#skills">Стек</a><a href="#toolkit">Инструменты</a><a href="#resources">Resources</a><a href="#contact">Контакты</a></nav>
+ <a class="header-github" href="https://github.com/German-GPD" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+ <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
 </header>
-<nav class="mobile-nav" id="mobileNav" aria-label="Навигация по сайту" hidden>
-  <a class="side-link" href="#projects"><span class="side-number">01</span><span>Проекты</span><i>↗</i></a>
-  <a class="side-link" href="#about"><span class="side-number">02</span><span>Профиль</span><i>↗</i></a>
-  <a class="side-link" href="#skills"><span class="side-number">03</span><span>Навыки</span><i>↗</i></a>
-  <a class="side-link" href="#toolkit"><span class="side-number">04</span><span>Инструменты</span><i>↗</i></a>
-  <a class="side-link" href="#devices"><span class="side-number">05</span><span>Техника</span><i>↗</i></a>
-  <a class="side-link" href="#cases"><span class="side-number">06</span><span>Кейсы</span><i>↗</i></a>
-  <a class="side-link" href="#mini-game"><span class="side-number">07</span><span>Лаборатория</span><i>↗</i></a>
-  <a class="side-link" href="#contact"><span class="side-number">08</span><span>Связь</span><i>↗</i></a>
-</nav>
-<div class="workspace" id="top">
-  <main id="main" class="main-content">
-    <section class="hero-new" aria-labelledby="heroTitle">
-      <div class="hero-overline"><span>01 — PERSONAL PROFILE</span><span>INDEPENDENT / IN PROGRESS</span></div>
-      <div class="hero-layout">
-        <div class="hero-copy">
-          <p class="hero-eyebrow">HELLO, I'M GERMAN <span>✳</span></p>
-          <h1 id="heroTitle">
-            <span class="hero-title-line"><span>Не просто</span></span>
-            <span class="hero-title-line"><span><em>пишу код.</em></span></span>
-            <span class="hero-title-line"><span>Собираю цифровые вещи.</span></span>
-          </h1>
-          <p class="hero-description">Я Герман. Изучаю разработку через собственные проекты — от сайтов и приложений до системных инструментов. Люблю разбираться, как всё устроено, соединять идеи с интерфейсами и доводить результат до состояния, которым действительно хочется пользоваться.</p>
-          <div class="hero-actions"><a class="action-primary" href="#projects">Смотреть проекты <span>↓</span></a><a class="action-secondary" href="https://github.com/German-GPD" target="_blank" rel="noopener noreferrer">Мой GitHub <span>↗</span></a></div>
-          <div class="hero-tags"><span>WEB</span><span>DESKTOP</span><span>TOOLS</span><span>EXPERIMENTS</span></div>
-        </div>
-        <div class="hero-console">
-          <div class="console-head"><div class="console-lights"><i></i><i></i><i></i></div><span>GPD / WORKSPACE.SYS</span><b>LIVE</b></div>
-          <div class="console-body">
-            <div class="console-intro"><span>SESSION / 001</span><span>LOCAL ENVIRONMENT</span></div>
-            <div class="console-command"><i>german@gpd</i><span>~ $</span> whoami</div>
-            <div class="console-output"><strong>German / GPD</strong><span>Independent maker & developer in progress.</span></div>
-            <div class="console-command"><i>german@gpd</i><span>~ $</span> ls ./interests</div>
-            <div class="console-list"><span>web/</span><span>desktop/</span><span>linux/</span><span>ui-ux/</span><span>automation/</span><span>ideas/</span></div>
-            <div class="console-command"><i>german@gpd</i><span>~ $</span> status --now</div>
-            <div class="console-status"><span><i></i> LEARNING</span><span><i></i> BUILDING</span><span><i></i> IMPROVING</span></div>
-            <div class="console-footer"><span>NO FINISH LINE</span><span>BUILD / TEST / REPEAT <b>_</b></span></div>
-          </div>
-        </div>
-      </div>
-      <div class="hero-bottomline"><span>AN OPEN INDEX OF THINGS I MAKE, USE & EXPLORE</span><span>SCROLL TO EXPLORE ↓</span></div>
-    </section>
-    <div class="content-layout">
-      <div class="content-topline"><span>GPD / OPEN INDEX</span><span>PROJECTS · TOOLS · EXPERIMENTS</span></div>
-      <section id="projects" class="gpd-section">
-
-<div class="section-heading"><p class="section-kicker">02 / ПРОЕКТЫ</p><h2>То, что я реально собираю.</h2><p class="section-copy">Веб-продукты, Windows-приложения, системные утилиты и эксперименты. Статусы показывают, что уже опубликовано, а что ещё развивается.</p></div>
-      <div class="project-grid">
-        <article class="project project-feature pixel"><div><span class="card-label">01 / RELEASED · V2</span><h3>School Calc</h3><p>Калькулятор школьных оценок с несколькими шкалами, переключением системы оценивания и маскотом Gera. Доступны веб-версия и Android-приложение (APK).</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Android</span><span>APK</span></div><div class="project-actions"><a class="project-link" href="https://german-gpd.github.io/school-calc/">Открыть веб-версию ↗</a><a class="project-link secondary" href="https://github.com/German-GPD/school-calc">Android / APK ↗</a><a class="project-link secondary" href="https://github.com/German-GPD/school-calc">GitHub ↗</a></div></div><div class="project-mark" aria-hidden="true">SC</div></article>
-        <article class="project pixel"><span class="card-label">02 / RELEASED · v1.4.3</span><h3>German OS Backup</h3><p>Локальная утилита резервного копирования для Windows 10/11: выбор папок, SHA-256, журнал, восстановление файлов и защита предыдущей копии при ошибке обновления.</p><div class="project-tags"><span>C#</span><span>Rust</span><span>Windows</span><span>WebView2</span></div><a class="project-link" href="https://german-gpd.github.io/German-OS-Backup/">Сайт проекта ↗</a><a class="project-link secondary" href="https://github.com/German-GPD/German-OS-Backup/releases/latest">Релизы ↗</a></article>
-        <article class="project pixel"><span class="card-label">03 / WINDOWS DESKTOP · v1.0.127</span><h3>ChatGPT Desktop</h3><p>Отдельное приложение ChatGPT для Windows 10/11. Собственное компактное окно, постоянная сессия, настройки темы и масштаба, выбор своей иконки, обновление приложения и аккуратная интеграция с меню «Пуск».</p><div class="project-tags"><span>C#</span><span>.NET 8</span><span>WPF</span><span>WebView2</span><span>Windows 10/11</span></div><div class="project-actions"><a class="project-link" href="https://github.com/German-GPD/AI-Desktop-App-Chat-GPT/releases/latest/download/ChatGPT-Setup.exe">Скачать для Windows ↗</a><a class="project-link secondary" href="https://github.com/German-GPD/AI-Desktop-App-Chat-GPT/releases/latest">Релизы ↗</a><a class="project-link secondary" href="https://github.com/German-GPD/AI-Desktop-App-Chat-GPT">GitHub ↗</a></div></article>
-        <article class="project pixel"><span class="card-label">04 / WINDOWS DESKTOP · v1.0.96</span><h3>Claude Desktop</h3><p>Самостоятельное приложение Claude для Windows 10/11. Компактное окно, постоянная сессия, управление темой и масштабом, собственная иконка, обработка загрузок и разрешений сайта, встроенное обновление.</p><div class="project-tags"><span>C#</span><span>.NET 8</span><span>WPF</span><span>WebView2</span><span>Windows 10/11</span></div><div class="project-actions"><a class="project-link" href="https://github.com/German-GPD/AI-Desktop-App-Claude/releases/latest/download/Claude-Setup.exe">Скачать для Windows ↗</a><a class="project-link secondary" href="https://github.com/German-GPD/AI-Desktop-App-Claude/releases/latest">Релизы ↗</a><a class="project-link secondary" href="https://github.com/German-GPD/AI-Desktop-App-Claude">GitHub ↗</a></div></article>
-        <article class="project pixel"><span class="card-label">05 / RELEASED</span><h3>Cash Converter</h3><p>Браузерный конвертер валют, Bitcoin и золота с несколькими источниками курсов, локальной историей, графиками и автоматической светлой/тёмной темой.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Charts</span></div><a class="project-link" href="https://german-gpd.github.io/Cash-Converter/">Открыть приложение ↗</a><a class="project-link secondary" href="https://github.com/German-GPD/Cash-Converter">GitHub ↗</a></article>
-        <article class="project pixel"><span class="card-label">06 / IN DEVELOPMENT</span><h3>G_Tweaker</h3><p>Утилита настройки Windows 10/11 на WinUI 3. Профили приватности, производительности и игр, 17 обратимых системных изменений, история и откат.</p><div class="project-tags"><span>C#</span><span>.NET 10</span><span>WinUI 3</span><span>Windows</span></div><div class="case-proof"><strong>СТАТУС</strong><p>Разработка и тестирование продолжаются; готового установочного релиза пока нет.</p></div><a class="project-link" href="https://github.com/German-GPD/g_tweaker">Репозиторий ↗</a></article>
-        <article class="project pixel"><span class="card-label">07 / WEB + ANDROID</span><h3>Calculator</h3><p>Научный калькулятор с тригонометрией, логарифмами, памятью и историей. Android-версия использует локальные ресурсы и выполняет расчёты офлайн.</p><div class="project-tags"><span>JavaScript</span><span>Kotlin</span><span>Android</span><span>Offline</span></div><a class="project-link" href="https://github.com/German-GPD/calculator">GitHub ↗</a></article>
-        <article class="project pixel"><span class="card-label">08 / MULTI-LANGUAGE</span><h3>SuperLuxCalc</h3><p>Коллекция калькуляторов на разных языках: браузерная версия и консольные реализации на Python, JavaScript, C, C++, Go, PHP и Pascal.</p><div class="project-tags"><span>Python</span><span>C / C++</span><span>Go</span><span>PHP</span><span>Pascal</span></div><a class="project-link" href="https://github.com/German-GPD/SuperLuxCalc">Исходный код ↗</a></article>
-        <article class="project pixel"><span class="card-label">09 / PRIVATE CONCEPT</span><h3>You Daily</h3><p>Персональная ИИ-газета из выбранных источников: важные сообщения, планы и новости в структурированном выпуске для экрана, PDF или компактного принтера.</p><div class="project-tags"><span>Personal AI</span><span>Editorial UI</span><span>Private repo</span></div><div class="case-proof"><strong>СТАТУС</strong><p>Концепция и раннее планирование. Интеграции и полноценный сервис ещё не готовы.</p></div></article>
-        <article class="project pixel"><span class="card-label">10 / RELEASED</span><h3>German'$ Games Library</h3><p>Каталог игровой коллекции с обложками, поиском, жанрами, алфавитной навигацией и ручными статусами прохождения.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Game catalog</span></div><a class="project-link" href="https://german-gpd.github.io/german-games-library-/">Открыть библиотеку ↗</a></article>
-        <article class="project pixel"><span class="card-label">11 / EARLY DEVELOPMENT</span><h3>AERO7 GRAM</h3><p>Экспериментальный нативный Telegram-клиент в эстетике Windows 7 Aero. C++ и Qt Widgets, интеграция через TDLib; совместимость с Windows 7 и полноценный вход ещё требуют проверки.</p><div class="project-tags"><span>C++</span><span>Qt</span><span>TDLib</span><span>Legacy Windows</span></div><a class="project-link" href="https://github.com/German-GPD/aero7-gram">Статус и код ↗</a></article>
-        <article class="project pixel"><span class="card-label">12 / PERSONAL</span><h3>German / GPD</h3><p>Это портфолио — отдельный проект о разработке, экспериментах, устройствах и цифровых интересах. Развиваю его вместе с остальными продуктами.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div><a class="project-link" href="https://github.com/German-GPD/about-german">Исходный код ↗</a></article>
-        <article class="project pixel"><span class="card-label">13 / WINDOWS DESKTOP</span><h3>Telegram Desktop</h3><p>Отдельное Windows-приложение для официального Telegram Web A: компактное окно WPF, сохранение входа, навигация и проверка обновлений с контролем SHA-256.</p><div class="project-tags"><span>C#</span><span>.NET 8</span><span>WPF</span><span>WebView2</span></div><div class="project-actions"><a class="project-link" href="https://german-gpd.github.io/Web-Desktop-App-Telegram/">Сайт проекта ↗</a><a class="project-link secondary" href="https://github.com/German-GPD/Web-Desktop-App-Telegram/releases/latest">Релизы ↗</a></div></article>
-        <article class="project pixel"><span class="card-label">14 / WINDOWS · FUNCTIONAL MVP</span><h3>PDF Workspace</h3><p>Настольное пространство для PDF: просмотр, поиск, масштабирование, рукописные пометки, маркер, локальное сохранение разметки и экспорт копии с аннотациями.</p><div class="project-tags"><span>Windows</span><span>PDF</span><span>Annotations</span><span>MVP 0.2.0</span></div><div class="project-actions"><a class="project-link" href="https://github.com/German-GPD/pdf-workspace">GitHub ↗</a><a class="project-link secondary" href="https://github.com/German-GPD/pdf-workspace/releases/latest">Релизы ↗</a></div></article>
-        <article class="project pixel"><span class="card-label">15 / WINDOWS UTILITY · PLANNING</span><h3>German'$ Device Tray Hub</h3><p>Проект на стадии планирования: системный трей Windows, состояние подключения и доступный уровень батареи периферии. Первая цель — Keychron K3 Max, Attack Shark R1 и DualShock 4; если устройство не отдаёт данные о батарее, приложение должно показывать «неизвестно», а не выдумывать процент.</p><div class="project-tags"><span>C#</span><span>WPF</span><span>HID</span><span>Windows APIs</span></div><a class="project-link" href="https://github.com/German-GPD/device-try-hub">Репозиторий ↗</a></article>
-        <article class="project pixel"><span class="card-label">16 / WINDOWS DESKTOP · V2.0</span><h3>Fake GTA VI</h3><p>Компаньон для Discord Rich Presence в эстетике Vice City: готовые карточки активности, собственный текст, таймер сессии, переподключение, трей и настройки.</p><div class="project-tags"><span>C#</span><span>.NET 8</span><span>Discord RPC</span><span>Windows x64</span></div><a class="project-link" href="https://github.com/German-GPD/fake-gta6/releases/latest">Скачать / релизы ↗</a></article>
-        <article class="project pixel"><span class="card-label">17 / DEVELOPER RESOURCE</span><h3>JetBrains Resource Hub</h3><p>Собранная в одном месте подборка официальных страниц JetBrains: загрузки IDE, документация, Toolbox, студенческие программы и легальные варианты лицензирования.</p><div class="project-tags"><span>Documentation</span><span>JetBrains</span><span>Open resources</span></div><a class="project-link" href="https://github.com/German-GPD/jetbra-hack">Открыть ресурс ↗</a></article>
-        <article class="project pixel"><span class="card-label">18 / PRIVATE REPOSITORY</span><h3>G Bot Telegram</h3><p>Закрытый репозиторий Telegram-бота. Подробное публичное описание пока отсутствует, поэтому функциональность здесь не перечисляется.</p><div class="project-tags"><span>Telegram</span><span>Private</span><span>Bot</span></div><span class="project-link secondary">Закрытый проект</span></article>
-        <article class="project pixel"><span class="card-label">19 / PRIVATE EXPERIMENT</span><h3>SixSevenBTW</h3><p>Экспериментальный закрытый репозиторий. Детали реализации и назначение пока не опубликованы.</p><div class="project-tags"><span>Experiment</span><span>Private</span></div><span class="project-link secondary">Закрытый проект</span></article>
-      </div>
-    
+<nav class="mobile-menu" id="mobileMenu" hidden><a href="#about">Профиль</a><a href="#skills">Стек</a><a href="#toolkit">Инструменты</a><a href="#resources">Resources</a><a href="#contact">Контакты</a></nav>
+<main id="main">
+<section class="hero" id="top">
+ <div class="hero-meta"><span>INDEPENDENT DIGITAL SPACE</span><span>ORSHА / ONLINE <i class="live-dot"></i></span></div>
+ <div class="hero-content">
+  <p class="eyebrow reveal">HELLO, I'M GERMAN <span>— GPD</span></p>
+  <h1 class="hero-title" aria-label="Создаю цифровые вещи"><span class="title-line reveal"><span>СОЗДАЮ</span></span><span class="title-line reveal"><span>ЦИФРОВЫЕ</span></span><span class="title-line reveal"><span class="title-last">ВЕЩИ<span class="pixel-rainbow" aria-label="Пиксельная радуга"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span></h1>
+  <div class="hero-bottom reveal"><p>Изучаю разработку через практику. Проектирую интерфейсы, пишу код и собираю приложения — от веба до Windows.</p><div class="hero-links"><a class="button button-light" href="https://github.com/German-GPD" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg> GitHub <span>↗</span></a><a class="button button-quiet" href="#about">Обо мне <span>↓</span></a></div></div>
+ </div>
+ <div class="hero-index"><span>01 / 05</span><span>BUILD · LEARN · REFINE</span><span>SCROLL TO EXPLORE ↓</span></div>
 </section>
-<section id="about" class="gpd-section">
-      <div class="section-heading profile-heading"><p class="section-kicker">03 / ПРОФИЛЬ</p><h2>Изучаю разработку через реальные вещи.</h2><p class="section-copy">Мой путь, подход к работе и источники, которые помогают двигаться дальше.</p></div>
-<div class="about-grid" style="margin-bottom:24px">
-        <div>
-          <p class="lede" style="max-width:720px;margin:0 0 14px">Я самостоятельно изучаю разработку и проверяю знания на собственных проектах — от веб-сервисов до Windows-приложений. Мне интересен весь путь продукта: идея, архитектура, интерфейс, тестирование, исправление ошибок, установщик и публикация.</p>
-          <p class="section-copy">Сейчас я развиваю веб-проекты, Windows-утилиты и приложения, экспериментирую с Android, Linux и локальными ИИ-моделями. ИИ использую как помощника, но стараюсь разбираться в коде, проверять решения и доводить программы до рабочего состояния.</p>
-        </div>
-        <div class="pixel-avatar float" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
-      </div>
-      <div class="tags" aria-label="Технологии">
-        <span class="tag"><i style="background:var(--amber)"></i>HTML5</span><span class="tag"><i style="background:var(--violet)"></i>CSS3</span><span class="tag"><i style="background:var(--cyan)"></i>JavaScript</span><span class="tag"><i style="background:var(--red)"></i>Vue · изучаю</span><span class="tag"><i style="background:var(--amber)"></i>TypeScript · изучаю</span><span class="tag"><i style="background:var(--violet)"></i>Python</span><span class="tag"><i style="background:var(--cyan)"></i>PHP · изучаю</span><span class="tag"><i style="background:var(--red)"></i>Bash</span><span class="tag"><i style="background:var(--violet)"></i>C# / .NET</span><span class="tag"><i style="background:var(--cyan)"></i>WPF / WinUI 3</span><span class="tag"><i style="background:var(--red)"></i>C++ / Qt</span><span class="tag"><i style="background:var(--amber)"></i>Kotlin / Android</span><span class="tag"><i style="background:var(--violet)"></i>Rust · изучаю</span><span class="tag"><i style="background:var(--amber)"></i>SQL / SQLite</span><span class="tag"><i style="background:var(--violet)"></i>JSON · REST API</span><span class="tag"><i style="background:var(--cyan)"></i>Git / GitHub</span><span class="tag"><i style="background:var(--red)"></i>Linux / Fedora</span><span class="tag"><i style="background:var(--violet)"></i>Ollama · локальные ИИ-модели</span><span class="tag"><i style="background:var(--amber)"></i>Windows</span><span class="tag"><i style="background:var(--violet)"></i>Canvas API</span><span class="tag"><i style="background:var(--cyan)"></i>Responsive UI</span><span class="tag"><i style="background:var(--red)"></i>SEO · основы</span><span class="tag" style="border-color:var(--cyan)"><i style="background:var(--cyan)"></i><span>+ ИИ в связке</span></span>
-      </div>
-    
-
-<details class="profile-fold"><summary><span>Мой путь</span><small>Практика, релизы и развитие</small></summary><div class="fold-content"><div class="timeline">
-        <article class="timeline-item"><h3>Собираю продукты целиком</h3><p>Прорабатываю идею, структуру страниц, визуальную систему, интерактивность и адаптацию под разные экраны. Довожу работу до опубликованной версии, а затем возвращаюсь к ошибкам и улучшениям.</p><div class="timeline-meta">IDEA · DESIGN · DEVELOPMENT</div></article>
-        <article class="timeline-item"><h3>Публикация и сопровождение</h3><p>Выпустил School Calc V2, веду проекты на GitHub и использую GitHub Pages для публикации. Оформляю README, сохраняю понятную структуру репозитория и готовлю материалы, которые объясняют продукт пользователям.</p><div class="timeline-meta">GIT · RELEASE · DOCUMENTATION</div></article>
-        <article class="timeline-item"><h3>Интерфейсы и качество</h3><p>Практикую адаптивную вёрстку, состояния элементов, навигацию с клавиатуры, поддержку уменьшения анимации и проверку мелких ошибок. Стараюсь делать интерфейс не только эффектным, но и понятным.</p><div class="timeline-meta">UI/UX · RESPONSIVE · ACCESSIBILITY</div></article>
-        <article class="timeline-item"><h3>Исследую инструменты</h3><p>Изучаю веб-технологии, пробую Linux и разные IDE, использую ИИ для исследования и отладки. Сравниваю подходы и проверяю предложенные решения на собственных проектах.</p><div class="timeline-meta">LEARN · TEST · IMPROVE</div></article>
-        <article class="timeline-item"><h3>Перешёл от веба к Windows-приложениям</h3><p>Собрал ChatGPT Desktop и Claude Desktop на C# / .NET 8, WPF и WebView2. Развиваю German OS Backup и G_Tweaker, изучаю нативную разработку и автоматизацию сборок.</p><div class="timeline-meta">C# · .NET · WPF · WINUI 3 · WEBVIEW2</div></article><article class="timeline-item"><h3>Изучаю open-source и системные проекты</h3><p>Интересуюсь устройством игровых лаунчеров, Linux и открытого ПО. Среди проектов, за которыми слежу, — Hydra Launcher; собственные продукты и эксперименты веду отдельно.</p><div class="timeline-meta">OPEN SOURCE · LINUX · SYSTEM TOOLS</div></article>
-        <article class="timeline-item"><h3>Главный квест на ближайшее время</h3><p>Очень хочу сдать ЦТ и ЦЭ и перейти в 10-й класс. В общем, сейчас прокачиваю не только навыки разработчика, но и навык выживания в школьной сюжетной линии. Финальный босс — экзамены.</p><div class="timeline-meta">QUEST STATUS: PLEASE LET ME PASS</div></article>
-      </div>
-      <aside class="bot-dock pixel" aria-label="GPD Bot — цифровой напарник">
-        <div class="bot-dock-head"><span class="bot-live"><i></i> GPD BOT / ONLINE</span><span class="bot-tag">BUILD 0.∞</span></div>
-        <div class="bot-dock-body">
-          <div class="robot-face bot-face" aria-hidden="true"><i class="bot-eye"></i><i class="bot-eye"></i><b></b></div>
-          <div class="robot-copy"><span class="robot-label">СООБЩЕНИЕ ОТ СИСТЕМЫ</span><p id="robotMessage" aria-live="polite">Я не торможу. Я загружаю следующий уровень реальности.</p></div>
-          <span class="bot-speech-mark" aria-hidden="true">“</span>
-        </div>
-        <div class="bot-dock-foot"><span>МОЗГ: 2 БАЙТА, ОБА ЗАНЯТЫ</span><span class="bot-mood">MOOD: UNSTABLE</span></div>
-      </aside>
-    
-</div></details>
-<details class="profile-fold"><summary><span>Источники вдохновения</span><small>Авторы, каналы и книги</small></summary><div class="fold-content"><div class="inspiration-block inspiration-authors">
-        <div class="inspiration-heading"><span class="inspiration-index">01</span><div><h3>Авторы и разработчики</h3><p>Люди, чей опыт, подход и работы помогают лучше понимать создание цифровых продуктов.</p></div></div>
-        <div class="inspiration-grid">
-          <article class="inspiration-card has-art"><div class="source-art source-freelstep" role="img" aria-label="Графическая обложка FREELSTEP"><span>FREEL</span><b>STEP</b><i>MOTION DESIGN / CREATIVE</i></div><span class="inspiration-type">MOTION DESIGN / FREELANCE</span><h4>Mr Param Pam <span>· FREELSTEP</span></h4><p>Александр Степенко. Моушн-дизайн, After Effects, анимация для клиентов и практический опыт фриланса.</p><div class="inspiration-links"><a href="https://t.me/FreelStep" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://www.youtube.com/@freelstep" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://www.instagram.com/freelstep" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.behance.net/Alexander_Stepenko" target="_blank" rel="noopener noreferrer">Behance ↗</a></div></article>
-          <article class="inspiration-card has-art"><div class="source-art source-danya" aria-hidden="true"><span>ДАНЯ</span><b>PRO DESIGN</b><i>DESIGN / VISUAL</i></div><span class="inspiration-type">PRODUCT DESIGN / UI·UX</span><h4>Даня тут <span>· Даниил Макаренко</span></h4><p>Product Designer с опытом 7+ лет. Пишет о дизайне интерфейсов, цифровых продуктах и работе в IT.</p><div class="inspiration-links"><a href="https://t.me/dany_prodesign" target="_blank" rel="noopener noreferrer">Канал ↗</a><a href="https://t.me/dany_tut" target="_blank" rel="noopener noreferrer">Личный Telegram ↗</a><a href="https://dany-tut-portf.up.railway.app/" target="_blank" rel="noopener noreferrer">Портфолио ↗</a></div></article>
-          <article class="inspiration-card has-art"><div class="source-art source-mutim" aria-hidden="true"><span>MUTIM</span><b>DIGITAL</b><i>IDEAS INTO ACTION</i></div><span class="inspiration-type">DESIGN / MARKETING</span><h4>Лёша · Mutim Digital</h4><p>Дизайн и маркетинг: разборы визуальных решений, брендинга, рекламы и цифровых коммуникаций.</p><div class="inspiration-links"><a href="https://youtube.com/@mutimdigital" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://t.me/mutimdigital" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://www.behance.net/mutimdigital" target="_blank" rel="noopener noreferrer">Behance ↗</a></div></article>
-          <article class="inspiration-card has-art"><div class="source-art source-vladilen" role="img" aria-label="Графическая обложка Владилена Минина"><span>VLADILEN</span><b>MININ</b><i>WEB DEVELOPMENT / AI</i></div><span class="inspiration-type">DEVELOPMENT / EDUCATION</span><h4>Владилен Минин</h4><p>Frontend-разработка, JavaScript, создание продуктов и образовательных проектов. Интересен его переход к AI-инструментам и инженерии.</p><div class="inspiration-links"><a href="https://www.youtube.com/results?search_query=Владилен+Минин" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://t.me/js_by_vladilen" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://github.com/vladilenm" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>
-          <article class="inspiration-card has-art"><div class="source-art source-timofey" aria-hidden="true"><span>ТХ</span><b>АЛГОРИТМЫ</b><i>PYTHON / COMPUTER SCIENCE</i></div><span class="inspiration-type">COMPUTER SCIENCE / PYTHON</span><h4>Тимофей Хирьянов</h4><p>Лекции по алгоритмам, структурам данных и программированию на Python. Хороший пример фундаментального, вдумчивого подхода к IT.</p><div class="inspiration-links"><a href="https://www.youtube.com/results?search_query=Тимофей+Хирьянов" target="_blank" rel="noopener noreferrer">Лекции на YouTube ↗</a></div></article>
-        </div>
-      </div>
-      <div class="inspiration-block inspiration-channels">
-        <div class="inspiration-heading"><span class="inspiration-index">02</span><div><h3>Каналы и полезный контент</h3><p>Источники идей, технических разборов и новых знаний.</p></div></div>
-        <div class="inspiration-grid channel-grid">
-          <article class="inspiration-card has-art"><div class="source-art source-itproger" aria-hidden="true"><span>IT</span><b>PROGER</b><i>LEARN / BUILD / GROW</i></div><span class="inspiration-type">PROGRAMMING / EDUCATION</span><h4>itProger</h4><p>Официальный канал школы программирования: статьи, видеоуроки, практические задачи и подборки по IT.</p><div class="inspiration-links"><a href="https://t.me/itProger_official" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://itproger.com/" target="_blank" rel="noopener noreferrer">Сайт ↗</a></div></article>
-          <article class="inspiration-card has-art"><div class="source-art source-marty source-marty-mark" role="img" aria-label="Графическая обложка MartyFiles"><b>MF<span>/</span></b><span>MARTYFILES · TECH MEDIA</span><i>TOOLS / WINDOWS / TECH</i></div><span class="inspiration-type">TECH / MEDIA</span><h4>MartyFiles</h4><p>Авторские утилиты для Windows, обзоры программ и устройств, технологические находки и практические рекомендации.</p><div class="inspiration-links"><a href="https://t.me/martyfiles" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://youtube.com/martyfiles" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://github.com/MartyFiles" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>
-          <article class="inspiration-card has-art"><div class="source-art source-marion" role="img" aria-label="Графическая обложка Merion Academy"><b>MERION<span>/</span></b><i>IT KNOWLEDGE · EDUCATION</i></div><span class="inspiration-type">IT / EDUCATION</span><h4>Merion Academy</h4><p>Образовательная платформа и база знаний об IT: программирование, Linux, сети, DevOps, безопасность и другие технические направления.</p><div class="inspiration-links"><a href="https://t.me/it_knowledge_base" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://wiki.merionet.ru/merion-academy" target="_blank" rel="noopener noreferrer">Платформа ↗</a></div></article>
-          <article class="inspiration-card has-art"><div class="source-art source-howdy" aria-hidden="true"><span>HOWDY</span><b>HO™</b><i>IT / PROGRAMMING / TECH</i></div><span class="inspiration-type">IT / PROGRAMMING</span><h4>Хауди Хо</h4><p>Понятные объяснения программирования, технологий и цифровой среды — от базовых тем до экспериментов и гайдов.</p><div class="inspiration-links"><a href="https://www.youtube.com/channel/UC7f5bVxWsm3jlZIPDzOMcAg" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://t.me/howdyho_official" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></article>
-          <article class="inspiration-card has-art"><div class="source-art source-habr" aria-hidden="true"><span>H</span><b>HABR</b><i>ENGINEERING / OPEN SOURCE</i></div><span class="inspiration-type">TECH / ENGINEERING</span><h4>Хабр</h4><p>Технические статьи, инженерные разборы, Linux, разработка, DevOps и open source. Полезен для чтения опыта других разработчиков.</p><div class="inspiration-links"><a href="https://t.me/habr_com" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://habr.com/ru/" target="_blank" rel="noopener noreferrer">Сайт ↗</a></div></article>
-        </div>
-      </div>
-      <div class="inspiration-block book-library-block">
-        <div class="inspiration-heading"><span class="inspiration-index">03</span><div><h3>Техническая библиотека</h3><p>Книги и справочники по направлениям, которые мне интересны.</p></div></div>
-        <details class="book-library" id="bookLibrary">
-          <summary><span><b>Моя полка</b><small>Python · Linux · сети · DevOps · веб · базы данных</small></span><span class="book-library-action">Вся библиотека <i aria-hidden="true">＋</i></span></summary>
-          <div class="book-grid" id="bookGrid">
-            <article class="book-card"><span>PYTHON / START</span><h4>Python Crash Course</h4><p>Практика Python: от основ до небольших проектов.</p><a href="https://nostarch.com/pythoncrashcourse3e" target="_blank" rel="noopener noreferrer">Издательство ↗</a></article>
-            <article class="book-card"><span>PYTHON / AUTOMATION</span><h4>Automate the Boring Stuff with Python</h4><p>Автоматизация повседневных задач с помощью Python.</p><a href="https://automatetheboringstuff.com/" target="_blank" rel="noopener noreferrer">Читать онлайн ↗</a></article>
-            <article class="book-card"><span>PYTHON / ADVANCED</span><h4>Fluent Python</h4><p>Идиомы языка, модели данных и продвинутый Python.</p><a href="https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/" target="_blank" rel="noopener noreferrer">Издательство ↗</a></article>
-            <article class="book-card"><span>NETWORKS</span><h4>Computer Networking: A Top-Down Approach</h4><p>Сетевые протоколы и устройство интернета.</p><a href="https://gaia.cs.umass.edu/kurose_ross/" target="_blank" rel="noopener noreferrer">Издательство ↗</a></article>
-            <article class="book-card"><span>LINUX / SYSTEMS</span><h4>The Linux Command Line</h4><p>Терминал, Bash и повседневная работа в Linux.</p><a href="https://linuxcommand.org/tlcl.php" target="_blank" rel="noopener noreferrer">Бесплатная книга ↗</a></article>
-            <article class="book-card"><span>LINUX / ADMIN</span><h4>UNIX and Linux System Administration Handbook</h4><p>Администрирование Linux/Unix и серверная практика.</p><a href="https://www.pearson.com/en-us/subject-catalog/p/unix-and-linux-system-administration-handbook/P200000003337" target="_blank" rel="noopener noreferrer">Издательство ↗</a></article>
-            <article class="book-card"><span>BASH / SHELL</span><h4>Learning the bash Shell</h4><p>Командная оболочка, скрипты и автоматизация.</p><a href="https://www.oreilly.com/library/view/learning-the-bash/0596009658/" target="_blank" rel="noopener noreferrer">Издательство ↗</a></article>
-            <article class="book-card"><span>DEVOPS</span><h4>The Phoenix Project</h4><p>История о DevOps, процессах и инженерных узких местах.</p><a href="https://itrevolution.com/product/the-phoenix-project/" target="_blank" rel="noopener noreferrer">Официальная страница ↗</a></article>
-            <article class="book-card"><span>SRE / OPERATIONS</span><h4>Site Reliability Engineering</h4><p>Надёжность сервисов, мониторинг и инциденты.</p><a href="https://sre.google/books/" target="_blank" rel="noopener noreferrer">Бесплатная книга ↗</a></article>
-            <article class="book-card"><span>JAVA</span><h4>Head First Java</h4><p>Основы Java и объектно-ориентированное мышление.</p><a href="https://www.oreilly.com/library/view/head-first-java/9781492091646/" target="_blank" rel="noopener noreferrer">Издательство ↗</a></article>
-            <article class="book-card"><span>WEB / HTML + CSS</span><h4>HTML and CSS: Design and Build Websites</h4><p>Структура веб-страниц и визуальный дизайн.</p><a href="https://www.htmlandcssbook.com/" target="_blank" rel="noopener noreferrer">Сайт книги ↗</a></article>
-            <article class="book-card"><span>JAVASCRIPT</span><h4>You Don't Know JS Yet</h4><p>Глубокое понимание JavaScript и его механизмов.</p><a href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener noreferrer">Открытая серия ↗</a></article>
-            <article class="book-card"><span>DATABASE / ORACLE</span><h4>Oracle Database Concepts</h4><p>Архитектура Oracle Database и основы СУБД.</p><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/" target="_blank" rel="noopener noreferrer">Документация Oracle ↗</a></article>
-            <article class="book-card"><span>VIRTUALIZATION</span><h4>Mastering VMware vSphere</h4><p>Виртуальные машины и инфраструктура VMware.</p><a href="https://www.vmware.com/" target="_blank" rel="noopener noreferrer">VMware ↗</a></article>
-            <article class="book-card"><span>ENGINEERING</span><h4>The Pragmatic Programmer</h4><p>Инженерное мышление, качество кода и практика.</p><a href="https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/" target="_blank" rel="noopener noreferrer">Издательство ↗</a></article>
-            <article class="book-card"><span>OPEN SOURCE</span><h4>Pro Git</h4><p>Git от базовых команд до продвинутых сценариев.</p><a href="https://git-scm.com/book/ru/v2" target="_blank" rel="noopener noreferrer">Бесплатная книга ↗</a></article>
-          </div>
-          <p class="book-library-note">Это список для изучения и будущего чтения, а не отметка о прочитанном.</p>
-        </details>
-      </div>
-      <div class="inspiration-block">
-        <div class="inspiration-heading"><span class="inspiration-index">04</span><div><h3>Легенды, которые вдохновляют</h3><p>Люди, которые меняют игровую индустрию, создают операционные системы и формируют фундамент современной разработки.</p></div></div>
-        <div class="legend-grid">
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-314f25e5.webp" alt="Портрет Павла Дурова" loading="lazy" decoding="async"></div><span>01 / COMMUNICATION</span><h4>Павел Дуров</h4><p>Создание цифровых платформ и ставка на приватность.</p><div class="inspiration-links"><a href="https://t.me/durov" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-65b8db4b.webp" alt="Портрет Илона Маска" loading="lazy" decoding="async"></div><span>02 / ENGINEERING</span><h4>Илон Маск</h4><p>Амбициозные инженерные проекты и масштабирование идей.</p><div class="inspiration-links"><a href="https://x.com/elonmusk" target="_blank" rel="noopener noreferrer">X ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-21aca3f4.webp" alt="Портрет Эндрю Таненбаума" loading="lazy" decoding="async"></div><span>03 / COMPUTER SCIENCE</span><h4>Эндрю Таненбаум</h4><p>Компьютерные сети, операционные системы и фундаментальные знания.</p><div class="inspiration-links"><a href="https://www.cs.vu.nl/~ast/" target="_blank" rel="noopener noreferrer">Сайт ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-e25b53d3.webp" alt="Портрет Линуса Торвальдса" loading="lazy" decoding="async"></div><span>04 / LINUX</span><h4>Линус Торвальдс</h4><p>Linux и Git — инструменты, изменившие разработку.</p><div class="inspiration-links"><a href="https://github.com/torvalds" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-cd5c998f.webp" alt="Портрет Ричарда Столлмана" loading="lazy" decoding="async"></div><span>05 / FREE SOFTWARE</span><h4>Ричард Столлман</h4><p>Идеи свободного ПО, открытости и контроля пользователей над программами.</p><div class="inspiration-links"><a href="https://stallman.org/" target="_blank" rel="noopener noreferrer">Сайт ↗</a><a href="https://www.gnu.org/people/rms/" target="_blank" rel="noopener noreferrer">GNU ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-e9deb5e0.webp" alt="Портрет Билла Гейтса" loading="lazy" decoding="async"></div><span>06 / PERSONAL COMPUTING</span><h4>Билл Гейтс</h4><p>Развитие персональных компьютеров и программной индустрии.</p><div class="inspiration-links"><a href="https://www.gatesnotes.com/" target="_blank" rel="noopener noreferrer">Gates Notes ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/xbox-games-showcase-2026-ebbfc777.webp" alt="Аша Шарма на Xbox Games Showcase 2026" loading="lazy" decoding="async"></div><span>07 / XBOX LEADERSHIP</span><h4>Аша Шарма</h4><p>CEO Xbox. Руководит развитием игровой платформы и её экосистемы, уделяя внимание играм, игрокам и будущему игрового опыта.</p><div class="inspiration-links"><a href="https://news.xbox.com/en-us/leadership/" target="_blank" rel="noopener noreferrer">Команда Xbox ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-63dc1b7a.webp" alt="Портрет Денниса Ритчи" loading="lazy" decoding="async"></div><span>08 / UNIX &amp; C</span><h4>Деннис Ритчи</h4><p>Соавтор Unix и создатель языка C. Его разработки стали фундаментом для огромной части современной программной индустрии.</p><div class="inspiration-links"><a href="https://cvw.cac.cornell.edu/linux/intro/history" target="_blank" rel="noopener noreferrer">История Unix и Linux ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-20880008.webp" alt="Портрет Кена Томпсона" loading="lazy" decoding="async"></div><span>09 / UNIX PIONEER</span><h4>Кен Томпсон</h4><p>Соавтор Unix, разработчик языка B и один из пионеров системного программирования. Его работа повлияла на целые поколения операционных систем.</p><div class="inspiration-links"><a href="https://commons.wikimedia.org/wiki/Category:Ken_Thompson" target="_blank" rel="noopener noreferrer">Материалы Wikimedia ↗</a></div></article>
-
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-3edb043f.webp" alt="Портрет Ады Лавлейс" loading="lazy" decoding="async"></div><span>10 / FIRST PROGRAMMING</span><h4>Ада Лавлейс</h4><p>Математик, чьи заметки к проекту аналитической машины Чарльза Бэббиджа содержали алгоритм для вычислений. Её часто называют первым программистом.</p><div class="inspiration-links"><a href="https://www.npg.org.uk/collections/search/person/mp50509/augusta-ada-king-nee-byron-countess-of-lovelace" target="_blank" rel="noopener noreferrer">Биография ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-834a7ebc.webp" alt="Портрет Алана Тьюринга" loading="lazy" decoding="async"></div><span>11 / COMPUTER SCIENCE</span><h4>Алан Тьюринг</h4><p>Заложил основы теории вычислений и формальной модели универсального компьютера. Его идеи стали фундаментом информатики.</p><div class="inspiration-links"><a href="https://www.turing.org.uk/" target="_blank" rel="noopener noreferrer">Turing Archive ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-08020f69.webp" alt="Портрет Грейс Хоппер" loading="lazy" decoding="async"></div><span>12 / COMPILERS &amp; COBOL</span><h4>Грейс Хоппер</h4><p>Пионер программирования, работала над одним из первых компиляторов и внесла большой вклад в развитие COBOL.</p><div class="inspiration-links"><a href="https://president.yale.edu/biography-grace-murray-hopper" target="_blank" rel="noopener noreferrer">Биография Yale ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-564d28df.webp" alt="Портрет Маргарет Гамильтон" loading="lazy" decoding="async"></div><span>13 / SOFTWARE ENGINEERING</span><h4>Маргарет Гамильтон</h4><p>Руководила разработкой бортового программного обеспечения Apollo. Её работа помогла сформировать практики надёжной программной инженерии.</p><div class="inspiration-links"><a href="https://www.nasa.gov/people/margaret-hamilton/" target="_blank" rel="noopener noreferrer">NASA ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-93eb3a2a.webp" alt="Портрет Тима Бернерса-Ли" loading="lazy" decoding="async"></div><span>14 / WORLD WIDE WEB</span><h4>Тим Бернерс-Ли</h4><p>Изобретатель Всемирной паутины. Предложил систему WWW и разработал первые версии HTML, HTTP и веб-сервера.</p><div class="inspiration-links"><a href="https://www.w3.org/People/Berners-Lee/" target="_blank" rel="noopener noreferrer">W3C ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-22250e0a.webp" alt="Портрет Гвидо ван Россума" loading="lazy" decoding="async"></div><span>15 / PYTHON</span><h4>Гвидо ван Россум</h4><p>Создатель Python — языка, который широко используют в веб-разработке, автоматизации, науке и машинном обучении.</p><div class="inspiration-links"><a href="https://www.python.org/" target="_blank" rel="noopener noreferrer">Python.org ↗</a><a href="https://github.com/gvanrossum" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-e62a0278.webp" alt="Портрет Брендана Айка" loading="lazy" decoding="async"></div><span>16 / JAVASCRIPT</span><h4>Брендан Айк</h4><p>Создатель JavaScript — языка, который стал одной из ключевых технологий интерактивного веба.</p><div class="inspiration-links"><a href="https://brendaneich.com/" target="_blank" rel="noopener noreferrer">Сайт ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-252ce865.webp" alt="Портрет Джеймса Гослинга" loading="lazy" decoding="async"></div><span>17 / JAVA</span><h4>Джеймс Гослинг</h4><p>Создатель языка Java и один из главных инженеров, повлиявших на развитие кроссплатформенного программного обеспечения.</p><div class="inspiration-links"><a href="https://www.oracle.com/java/" target="_blank" rel="noopener noreferrer">Java ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-1e7e1ba8.webp" alt="Портрет Бьёрна Страуструпа" loading="lazy" decoding="async"></div><span>18 / C++</span><h4>Бьёрн Страуструп</h4><p>Создатель C++. Язык широко применяется в системном программировании, игровых движках и высокопроизводительных приложениях.</p><div class="inspiration-links"><a href="https://www.stroustrup.com/" target="_blank" rel="noopener noreferrer">Личный сайт ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-8b003d55.webp" alt="Портрет Джона Кармака" loading="lazy" decoding="async"></div><span>19 / GAME ENGINEERING</span><h4>Джон Кармак</h4><p>Легендарный программист и инженер, известный работой над технологиями 3D-графики и игровыми движками Doom и Quake.</p><div class="inspiration-links"><a href="https://github.com/id-Software" target="_blank" rel="noopener noreferrer">id Software · GitHub ↗</a></div></article>
-
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-309995f9.webp" alt="Портрет Терри Дэвиса" loading="lazy" decoding="async"></div><span>20 / OPERATING SYSTEMS</span><h4>Терри Дэвис</h4><p>Создатель TempleOS — необычной 64-битной операционной системы, которую он разработал практически в одиночку. Один из самых самобытных проектов в истории персональных ОС.</p><div class="inspiration-links"><a href="https://templeos.org/" target="_blank" rel="noopener noreferrer">TempleOS ↗</a></div></article>
-          <article class="legend-card legend-photo"><div class="legend-image"><img class="legend-portrait" src="assets/image-f7dd36f9.webp" alt="Портрет Гейба Ньюэлла" loading="lazy" decoding="async"></div><span>21 / PC GAMING</span><h4>Гейб Ньюэлл</h4><p>Сооснователь Valve. Под его руководством компания создала Steam — платформу, сильно повлиявшую на распространение и развитие компьютерных игр.</p><div class="inspiration-links"><a href="https://www.valvesoftware.com/en/about" target="_blank" rel="noopener noreferrer">Valve ↗</a><a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer">Steam ↗</a></div></article>
-        </div>
-      </div>
-      <div class="ecosystem-note">
-        <div class="ecosystem-mark">A / S</div><div><span class="inspiration-type">МОЙ ВЗГЛЯД НА УСТРОЙСТВА</span><h3>Apple и Samsung — мой эталон экосистем.</h3><p>Из мобильных экосистем признаю для себя Apple и Samsung: цельность устройств, сервисов и взаимодействия между ними. Но iOS — не вся Apple и не безоговорочный эталон лично для меня; macOS мне, наоборот, очень даже нравится.</p><div class="inspiration-pills"><span>Apple · macOS</span><span>Samsung · Galaxy</span><span>Экосистема важнее отдельных характеристик</span></div></div>
-      </div>
-    
-</div></details>
+<section class="section about-section" id="about">
+ <div class="section-label"><span>01</span><span>PROFILE</span></div>
+ <div class="section-main">
+  <h2 class="display-heading reveal">НЕ ПРОСТО<br>УЧУСЬ. <span>СОЗДАЮ.</span></h2>
+  <div class="about-copy"><p class="lead">Я Герман. Самостоятельно изучаю разработку и проверяю знания на собственных проектах — от веб-сервисов до Windows-приложений.</p><p>Мне интересен весь путь продукта: идея, архитектура, интерфейс, тестирование, исправление ошибок и публикация. ИИ использую как помощника, но решения стараюсь понимать и проверять самостоятельно.</p><div class="about-facts"><span><b>01</b> Практика через проекты</span><span><b>02</b> Внимание к интерфейсам</span><span><b>03</b> Постоянное обучение</span></div></div>
+ </div>
+ <div class="bot-panel reveal">
+  <div class="bot-top"><span><i class="live-dot"></i> GPD BOT</span><span>SMALL HELPER · BUILD 0.∞</span></div>
+  <div class="bot-middle"><div class="robot" aria-hidden="true"><span class="robot-antenna"></span><span class="robot-eye"></span><span class="robot-eye"></span><span class="robot-mouth"></span></div><div class="bot-message"><small>MESSAGE FROM THE SYSTEM</small><p id="robotMessage">Я не торможу. Я загружаю следующий уровень реальности.</p><button id="botSpeak" type="button">Ещё сообщение <span>↗</span></button></div><div class="bot-rainbow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <details class="mini-game"><summary><span>Запустить Pixel Run</span><span>ОТКРЫТЬ ИГРУ +</span></summary><div class="game-shell"><div class="game-top"><span id="gameStatus">ГОТОВ К ЗАБЕГУ</span><div class="game-scores"><span>СЧЁТ <b id="gameScore">00000</b></span><span>РЕКОРД <b id="gameBest">00000</b></span></div></div><canvas id="runnerCanvas" width="900" height="260" role="img" aria-label="GPD Pixel Run. Нажми пробел или кнопку, чтобы начать и прыгать."></canvas><div class="game-controls"><button id="gameStart" type="button">▶ НАЧАТЬ</button><span>ПРОБЕЛ / ↑ / W — ПРЫЖОК</span><button id="gameMute" type="button" aria-pressed="false">ЗВУК: ВЫКЛ</button></div></div></details>
+ </div>
 </section>
-
-<section id="skills" class="gpd-section">
-
-<div class="section-heading"><p class="section-kicker">04 / НАВЫКИ</p><h2>Не просто список технологий.</h2><p class="section-copy">Показываю навыки через реальные проекты. Разделяю то, что уже применяю, и то, что продолжаю изучать.</p></div>
-      <div class="skills-grid">
-        <article class="skill-card pixel"><div class="skill-top"><span class="skill-icon">01</span><span class="skill-level">ПРАКТИКА</span></div><h3>Веб-разработка</h3><p>Создаю сайты и интерактивные приложения, разделяю структуру, стили и логику, делаю адаптивные интерфейсы.</p><div class="skill-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div></article>
-        <article class="skill-card pixel"><div class="skill-top"><span class="skill-icon">02</span><span class="skill-level">ПРАКТИКА</span></div><h3>Windows-разработка</h3><p>Собираю desktop-приложения и системные утилиты, работаю с локальными данными, установщиками и интерфейсами Windows.</p><div class="skill-tags"><span>C#</span><span>.NET</span><span>WPF</span><span>WinUI 3</span><span>WebView2</span></div></article>
-        <article class="skill-card pixel"><div class="skill-top"><span class="skill-icon">03</span><span class="skill-level">ИЗУЧАЮ / ПРАКТИКА</span></div><h3>Языки и платформы</h3><p>Расширяю стек через отдельные проекты и эксперименты с нативным кодом, Android и системными инструментами.</p><div class="skill-tags"><span>Python</span><span>Kotlin</span><span>C / C++</span><span>Qt</span><span>Rust</span><span>PHP</span><span>Bash</span></div></article>
-        <article class="skill-card pixel"><div class="skill-top"><span class="skill-icon">04</span><span class="skill-level">ПРАКТИКА</span></div><h3>Данные и логика</h3><p>Работаю с локальным хранением, JSON, API и обработкой выражений; учитываю ошибки ввода и ограничения вычислений.</p><div class="skill-tags"><span>SQL / SQLite</span><span>JSON</span><span>REST API</span><span>Parsers</span></div></article>
-        <article class="skill-card pixel"><div class="skill-top"><span class="skill-icon">05</span><span class="skill-level">ПРАКТИКА</span></div><h3>Продукт и UX</h3><p>Продумываю структуру, визуальную иерархию, состояния интерфейса, мобильную адаптацию и доступность.</p><div class="skill-tags"><span>UI/UX</span><span>Responsive</span><span>A11Y</span><span>Design systems</span></div></article>
-        <article class="skill-card pixel"><div class="skill-top"><span class="skill-icon">06</span><span class="skill-level">ЭКСПЕРИМЕНТЫ</span></div><h3>ИИ и автоматизация</h3><p>Использую облачных ИИ-помощников и Ollama, экспериментирую с локальными моделями, CI-сборками и автоматизацией релизов.</p><div class="skill-tags"><span>Ollama</span><span>Local LLM</span><span>GitHub Actions</span><span>AI-assisted coding</span></div></article>
-      </div>
-    
+<section class="section skills-section" id="skills">
+ <div class="section-label"><span>02</span><span>STACK & SKILLS</span></div>
+ <div class="section-main"><h2 class="display-heading reveal">МОЙ <span>СТЕК.</span><br>МОИ ИНСТРУМЕНТЫ.</h2><p class="section-intro">Технологии, с которыми работаю на практике, и направления, которые продолжаю изучать.</p>
+ <div class="stack-layout">
+  <article class="stack-feature"><div class="stack-icon"><svg viewBox="0 0 32 32"><path d="M4 5h24v22H4zM4 11h24M11 11v16M16 17l3 3-3 3"/></svg></div><small>01 / WEB</small><h3>Web development</h3><p>Создаю сайты и интерактивные приложения, разделяю структуру, стили и логику.</p><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Vue</span><span>TypeScript</span><span>PHP</span></div></article>
+  <article class="stack-card"><div class="stack-icon"><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="17" rx="1"/><path d="M11 27h10M16 22v5M10 11h12M10 15h8"/></svg></div><small>02 / DESKTOP</small><h3>Windows development</h3><p>Настольные приложения, системные утилиты и интеграция с Windows.</p><div class="chips"><span>C#</span><span>.NET</span><span>WPF</span><span>WinUI 3</span><span>WebView2</span></div></article>
+  <article class="stack-card"><div class="stack-icon"><svg viewBox="0 0 32 32"><path d="M7 5h18v22H7zM11 10h10M11 15h10M11 20h6"/></svg></div><small>03 / LANGUAGES</small><h3>Языки и платформы</h3><p>Расширяю стек через небольшие проекты, эксперименты и нативную разработку.</p><div class="chips"><span>Python</span><span>C / C++</span><span>Kotlin</span><span>Rust</span><span>Qt</span><span>Bash</span></div></article>
+  <article class="stack-card"><div class="stack-icon"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="8" rx="10" ry="4"/><path d="M6 8v8c0 2 4 4 10 4s10-2 10-4V8M6 16v8c0 2 4 4 10 4s10-2 10-4v-8"/></svg></div><small>04 / DATA</small><h3>Данные и API</h3><p>Локальное хранение, форматы данных, запросы и обработка пользовательского ввода.</p><div class="chips"><span>SQL</span><span>SQLite</span><span>JSON</span><span>REST API</span></div></article>
+  <article class="stack-card"><div class="stack-icon"><svg viewBox="0 0 32 32"><path d="M5 25 13 7l6 13 3-7 5 12M5 27h22"/></svg></div><small>05 / PRODUCT</small><h3>UI / UX</h3><p>Иерархия, адаптивность, состояния интерфейса, доступность и дизайн-системы.</p><div class="chips"><span>UI/UX</span><span>Responsive</span><span>A11Y</span><span>Design systems</span></div></article>
+  <article class="stack-card"><div class="stack-icon"><svg viewBox="0 0 32 32"><path d="M16 4v24M4 16h24M8 8l16 16M24 8 8 24"/><circle cx="16" cy="16" r="5"/></svg></div><small>06 / WORKFLOW</small><h3>Automation & AI</h3><p>ИИ-помощники, локальные модели, автоматизация сборок и публикаций.</p><div class="chips"><span>Ollama</span><span>GitHub Actions</span><span>Local LLM</span><span>AI-assisted coding</span></div></article>
+ </div></div>
 </section>
-
-<section id="toolkit" class="gpd-section">
-
-<div class="section-heading"><p class="section-kicker">05 / ИНСТРУМЕНТЫ</p><h2>Мой софт и рабочая среда.</h2><p class="section-copy">Инструменты для разработки, дизайна, Windows-приложений, контента и публикации проектов.</p></div>
-      <div class="toolkit-grid">
-        <article class="card pixel"><div class="badge px">DEV</div><h3>Код и IDE</h3><p>WebStorm и другие JetBrains IDE, Visual Studio, VS Code, Git и GitHub — от веб-разработки до C#-приложений и системных экспериментов.</p><div class="tool-tags"><span>WebStorm</span><span>Visual Studio</span><span>VS Code</span><span>Git</span><span>GitHub</span></div></article>
-        <article class="card pixel"><div class="badge px">WIN</div><h3>Windows и desktop</h3><p>WPF, WinUI 3 и WebView2 для настольных приложений; .NET, Inno Setup и GitHub Actions для сборки и распространения.</p><div class="tool-tags"><span>C# / .NET</span><span>WPF</span><span>WinUI 3</span><span>WebView2</span><span>Inno Setup</span></div></article>
-        <article class="card pixel"><div class="badge px">UI</div><h3>Дизайн и графика</h3><p>Figma и Canva для компоновки и визуальных материалов; GIMP и инструменты Adobe — для графики и обработки изображений.</p><div class="tool-tags"><span>Figma</span><span>Canva</span><span>GIMP</span><span>Adobe</span></div></article>
-        <article class="card pixel"><div class="badge px">VID</div><h3>Видео и контент</h3><p>DaVinci Resolve для монтажа и подготовки материалов о собственных проектах.</p><div class="tool-tags"><span>DaVinci Resolve</span><span>Video editing</span></div></article>
-        <article class="card pixel"><div class="badge px">DOC</div><h3>Документы и продуктивность</h3><p>Microsoft Office для документов, таблиц и презентаций, когда нужен привычный офисный формат.</p><div class="tool-tags"><span>Office</span><span>Docs</span><span>Sheets</span><span>Slides</span></div></article>
-        
-        <article class="card pixel"><div class="badge px">WEB</div><h3>Публикация и тестирование</h3><p>GitHub Pages, GitHub Actions, браузерные инструменты и проверка интерфейсов на разных экранах и устройствах.</p><div class="tool-tags"><span>GitHub Pages</span><span>CI</span><span>Responsive QA</span></div></article>
-      </div>
-
-      <div class="resource-picks">
-        <div class="section-heading resource-picks-heading"><p class="section-kicker">GPD / COMMUNITY PICKS</p><h3>Полезные программы из Resources.</h3><p class="section-copy">Подборка рекомендаций из Telegram German'$ Code Team. Это каталог интересных инструментов, а не утверждение, что каждая программа установлена или используется мной.</p></div>
-        <div class="toolkit-grid">
-          <article class="card pixel"><div class="badge px">WIN / SYSTEM</div><h3>Системные инструменты</h3><p>PowerToys, Everything, Files, EarTrumpet и Ventoy — настройка Windows, поиск файлов, управление звуком и загрузочными накопителями.</p><div class="tool-tags"><span>Windows</span><span>Поиск</span><span>Система</span></div><a class="project-link" href="https://github.com/microsoft/PowerToys" target="_blank" rel="noopener noreferrer">PowerToys ↗</a><a class="project-link secondary" href="https://www.voidtools.com/" target="_blank" rel="noopener noreferrer">Everything ↗</a><a class="project-link secondary" href="https://github.com/files-community/Files" target="_blank" rel="noopener noreferrer">Files ↗</a><a class="project-link secondary" href="https://github.com/File-New-Project/EarTrumpet" target="_blank" rel="noopener noreferrer">EarTrumpet ↗</a><a class="project-link secondary" href="https://github.com/ventoy/Ventoy" target="_blank" rel="noopener noreferrer">Ventoy ↗</a></article>
-          <article class="card pixel"><div class="badge px">GAMING</div><h3>Игры и стриминг</h3><p>Steam, Playnite, Heroic Games Launcher и Moonlight — библиотеки игр, альтернативные лаунчеры и трансляция игр с ПК.</p><div class="tool-tags"><span>Windows</span><span>Linux</span><span>Gaming</span></div><a class="project-link" href="https://store.steampowered.com/about/" target="_blank" rel="noopener noreferrer">Steam ↗</a><a class="project-link secondary" href="https://github.com/JosefNemec/Playnite" target="_blank" rel="noopener noreferrer">Playnite ↗</a><a class="project-link secondary" href="https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher" target="_blank" rel="noopener noreferrer">Heroic ↗</a><a class="project-link secondary" href="https://github.com/moonlight-stream/moonlight-qt" target="_blank" rel="noopener noreferrer">Moonlight ↗</a></article>
-          <article class="card pixel"><div class="badge px">DEV / DOCS</div><h3>Разработка и документы</h3><p>DevToys, Stirling-PDF и Prism Download Manager — небольшие инструменты разработчика, операции с PDF и управление загрузками.</p><div class="tool-tags"><span>Developer tools</span><span>PDF</span><span>Downloads</span></div><a class="project-link" href="https://github.com/DevToys-app/DevToys" target="_blank" rel="noopener noreferrer">DevToys ↗</a><a class="project-link secondary" href="https://github.com/Stirling-Tools/Stirling-PDF" target="_blank" rel="noopener noreferrer">Stirling-PDF ↗</a><a class="project-link secondary" href="https://github.com/FortoGraphy/prism-download-manager" target="_blank" rel="noopener noreferrer">Prism Download Manager ↗</a></article>
-          <article class="card pixel"><div class="badge px">CONNECTIVITY</div><h3>Связь и устройства</h3><p>LocalSend, RustDesk, scrcpy и Hiddify — обмен файлами по локальной сети, удалённый доступ, управление Android и сетевые подключения.</p><div class="tool-tags"><span>Cross-platform</span><span>Android</span><span>Network</span></div><a class="project-link" href="https://github.com/localsend/localsend" target="_blank" rel="noopener noreferrer">LocalSend ↗</a><a class="project-link secondary" href="https://github.com/rustdesk/rustdesk" target="_blank" rel="noopener noreferrer">RustDesk ↗</a><a class="project-link secondary" href="https://github.com/Genymobile/scrcpy" target="_blank" rel="noopener noreferrer">scrcpy ↗</a><a class="project-link secondary" href="https://github.com/hiddify/hiddify-app" target="_blank" rel="noopener noreferrer">Hiddify ↗</a><a class="project-link secondary" href="https://github.com/ersinkoc/phonebox" target="_blank" rel="noopener noreferrer">PhoneBox ↗</a></article>
-          <article class="card pixel"><div class="badge px">GAMING GEAR</div><h3>Настройка геймпада</h3><p>DS4Windows помогает настраивать совместимые контроллеры, профили управления и эмуляцию виртуального геймпада в Windows.</p><div class="tool-tags"><span>Windows 10/11</span><span>Controllers</span></div><a class="project-link" href="https://github.com/hbashton/DS4Windows" target="_blank" rel="noopener noreferrer">DS4Windows ↗</a></article>
-          <article class="card pixel"><div class="badge px">PRIVACY / MEDIA</div><h3>Браузер и мультимедиа</h3><p>uBlock Origin для фильтрации рекламы и трекеров, ShareX для скриншотов и записи экрана.</p><div class="tool-tags"><span>Privacy</span><span>Capture</span></div><a class="project-link" href="https://github.com/gorhill/uBlock" target="_blank" rel="noopener noreferrer">uBlock Origin ↗</a><a class="project-link secondary" href="https://getsharex.com/" target="_blank" rel="noopener noreferrer">ShareX ↗</a></article>
-          <article class="card pixel"><div class="badge px">LINUX / DISCORD</div><h3>Linux и альтернативные клиенты</h3><p>Dash to Dock расширяет панель GNOME, а Serein предлагает лёгкий нативный Discord-клиент. Отдельно — коллекция мобильных иконок Discord.</p><div class="tool-tags"><span>Linux</span><span>GNOME</span><span>Discord</span></div><a class="project-link" href="https://github.com/ubuntu/dash-to-dock" target="_blank" rel="noopener noreferrer">Dash to Dock ↗</a><a class="project-link secondary" href="https://github.com/VoiceVerse-cz/Serein" target="_blank" rel="noopener noreferrer">Serein ↗</a><a class="project-link secondary" href="https://github.com/MrRedstonia/discord-nitro-icons" target="_blank" rel="noopener noreferrer">Discord Nitro Icons ↗</a></article>
-        </div>
-        <p class="section-copy resource-picks-note">Оригинальные проекты German / GPD находятся выше в разделе «Проекты». Здесь собраны сторонние рекомендации из Telegram; перед установкой проверяй официальный источник, совместимость и лицензию. <a href="https://t.me/g_code_team/115" target="_blank" rel="noopener noreferrer">Открыть подборку Resources в Telegram ↗</a></p>
-      </div>
-    
-
-<details class="profile-fold toolkit-ai-fold"><summary><span>ИИ-инструменты</span><small>Модели и сервисы, которые использую</small></summary><div class="fold-content"><div class="ai-intro-strip"><span class="ai-intro-mark">GPD × AI</span><p>Не привязываюсь к одной модели: собираю собственный набор ИИ-инструментов и выбираю агента под конкретную задачу — от кода и анализа до поиска идей и локальных экспериментов.</p><span class="ai-count">09 CLOUD / LOCAL TOOLS</span></div>
-      <div class="ai-grid ai-directory">
-        <a class="ai-card pixel" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">GPT</span><span class="ai-type">EVERYDAY PARTNER</span><h3>ChatGPT</h3><p>Мой основной универсальный помощник для разработки, планирования, объяснений, отладки и доведения идей до результата.</p><span class="ai-open">Открыть ChatGPT ↗</span></a>
-        <a class="ai-card pixel" href="https://claude.ai/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">C</span><span class="ai-type">REASONING & CODE</span><h3>Claude</h3><p>Ещё один сильный взгляд на архитектуру, большие фрагменты кода, сложные задачи и редактуру.</p><span class="ai-open">Открыть Claude ↗</span></a>
-        <a class="ai-card pixel" href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer"><span class="ai-mark">GH</span><span class="ai-type">DEVELOPER ASSISTANT</span><h3>GitHub Copilot</h3><p>Помощник прямо в процессе разработки: подсказки, работа с кодом и ускорение рутинных действий.</p><span class="ai-open">Открыть Copilot ↗</span></a>
-        <a class="ai-card pixel" href="https://mistral.ai/products/vibe" target="_blank" rel="noopener noreferrer"><span class="ai-mark">V</span><span class="ai-type">AI CODING AGENT</span><h3>Vibe AI</h3><p>Инструмент для агентного подхода к программированию и экспериментов с новым способом собирать проекты.</p><span class="ai-open">Открыть Vibe ↗</span></a>
-        <a class="ai-card pixel" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">DS</span><span class="ai-type">ANALYSIS & RESEARCH</span><h3>DeepSeek</h3><p>Для технических вопросов, логических задач, анализа и альтернативных вариантов решения.</p><span class="ai-open">Открыть DeepSeek ↗</span></a>
-        <a class="ai-card pixel" href="https://grok.com/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">G</span><span class="ai-type">FAST PERSPECTIVE</span><h3>Grok</h3><p>Дополнительный взгляд на темы, идеи и актуальный контекст — ещё один инструмент в наборе.</p><span class="ai-open">Открыть Grok ↗</span></a>
-        <a class="ai-card pixel" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">✦</span><span class="ai-type">GOOGLE AI</span><h3>Gemini</h3><p>Для универсальных запросов, работы с информацией и сравнения ответов разных моделей.</p><span class="ai-open">Открыть Gemini ↗</span></a>
-        <a class="ai-card pixel" href="https://chat.qwen.ai/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">Q</span><span class="ai-type">MODEL FAMILY</span><h3>Qwen</h3><p>Модели для экспериментов с кодом, рассуждениями и разными сценариями использования ИИ.</p><span class="ai-open">Открыть Qwen ↗</span></a>
-        <a class="ai-card pixel" href="https://www.kimi.com/" target="_blank" rel="noopener noreferrer"><span class="ai-mark">K</span><span class="ai-type">LONG CONTEXT</span><h3>Kimi</h3><p>Ещё один агент для исследования, работы с объёмным контекстом и проверки альтернативных подходов.</p><span class="ai-open">Открыть Kimi ↗</span></a>
-      </div>
-      <div class="ollama-feature pixel">
-        <div class="ollama-orbit" aria-hidden="true"><span>OLLAMA</span><i></i><b></b></div>
-        <div class="ollama-copy"><span class="ai-type">LOCAL / SELF-HOSTED</span><h3>Ollama — ИИ у меня дома.</h3><p>Отдельное место в моём наборе занимает локальный запуск языковых моделей. Ollama позволяет экспериментировать с моделями на собственном оборудовании, сохранять больше контроля над процессом и не отправлять каждый запрос в облако.</p><div class="ollama-tags"><span>LOCAL LLM</span><span>PRIVACY & CONTROL</span><span>OFFLINE-READY MODELS*</span></div><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Сайт Ollama ↗</a><small>*Доступность без сети зависит от модели и предварительной загрузки.</small></div>
-      </div>
-      <div class="workflow-panel pixel">
-        <div class="workflow-heading"><span class="section-kicker">КАК СОЕДИНЯЮ ИНСТРУМЕНТЫ</span><span class="workflow-caption">IDEA → CODE → SHIP</span></div>
-        <div class="workflow-steps">
-          <div class="workflow-step"><span>01</span><strong>Идея и план</strong><small>Исследование + ИИ</small></div><i aria-hidden="true">→</i>
-          <div class="workflow-step"><span>02</span><strong>Код и проверка</strong><small>HTML · CSS · JS · Git</small></div><i aria-hidden="true">→</i>
-          <div class="workflow-step"><span>03</span><strong>Публикация</strong><small>GitHub Pages</small></div>
-        </div>
-        <div class="integration-tags"><span>GitHub ↔ GitHub Pages</span><span>DuckDuckGo Search</span><span>Google Fonts</span><span>Telegram / Social</span><span>AI-assisted workflow</span></div>
-        <p class="workflow-note">Это связки, реально используемые сайтом и процессом разработки, а не выдуманные серверные API. Новые интеграции добавляются, когда они нужны продукту.</p>
-      </div>
-      <div class="software-note"><div class="software-symbol" aria-hidden="true">[ open ]</div><div><h3>Открытые технологии — мой ориентир.</h3><p>Мне ближе открытое ПО, прозрачность и контроль над инструментами. Но реальность такая: иногда приходится пользоваться проприетарными сервисами и Windows, когда это практичнее или нет полноценной альтернативы. По возможности предпочитаю открытые решения — без показного «100% open source».</p></div></div>
-    
-</div></details>
+<section class="section tools-section" id="toolkit">
+ <div class="section-label"><span>03</span><span>TOOLKIT</span></div>
+ <div class="section-main"><h2 class="display-heading reveal">СОФТ, КОТОРЫЙ<br><span>РАБОТАЕТ.</span></h2><p class="section-intro">Мой рабочий набор — только основные инструменты, без длинного каталога.</p>
+ <div class="tool-list">
+  <div><span class="tool-number">01</span><div><h3>Development</h3><p>WebStorm · Visual Studio · VS Code · CLion · Git · GitHub</p></div><span class="tool-symbol">⌘</span></div>
+  <div><span class="tool-number">02</span><div><h3>Desktop & system</h3><p>.NET · WPF · WinUI 3 · WebView2 · Inno Setup · Fedora · Windows</p></div><span class="tool-symbol">▣</span></div>
+  <div><span class="tool-number">03</span><div><h3>Design</h3><p>Figma · Canva · GIMP · Adobe tools</p></div><span class="tool-symbol">◈</span></div>
+  <div><span class="tool-number">04</span><div><h3>Creation & productivity</h3><p>DaVinci Resolve · Microsoft Office · GitHub Pages · GitHub Actions</p></div><span class="tool-symbol">↗</span></div>
+ </div>
+ </div>
 </section>
-<section id="devices" class="gpd-section">
-
-      <div class="section-heading"><p class="section-kicker">06 / МОЙ СЕТАП</p><h2>Моя техника — мой рабочий полигон.</h2><p class="section-copy">Основной ПК и мониторы — в центре. Остальные устройства и периферия собраны компактно ниже.</p></div>
-      <div class="devices-layout">
-        <article class="device-main pixel"><div class="device-top"><span class="device-chip">GPD / CURRENT BUILD</span><span class="device-led"></span></div><div class="device-art" aria-hidden="true"><div class="device-tower"><i></i><i></i><i></i><b></b></div><div class="device-monitor"><div class="device-screen"><span>GPD_</span><i></i><i></i><i></i></div><div class="device-stand"></div></div></div><h3>Основной ПК</h3><div class="spec-list"><div><span>Процессор</span><strong>Intel Core i5-12400F</strong></div><div><span>Видеокарта</span><strong>NVIDIA GeForce RTX 3050 · 8 GB</strong></div><div><span>Оперативная память</span><strong>16 GB DDR4</strong></div><div><span>Накопитель</span><strong>1 TB NVMe SSD</strong></div><div><span>Система</span><strong>Windows 11</strong></div></div></article>
-        
-        <div class="device-side">
-          <article class="device-card pixel"><div class="monitor-preview"><div class="monitor-preview-screen"><span>2560 × 1440</span><b>200 Hz</b></div></div><h3>Основной монитор</h3><p>Rder Gaming AQ27N1 · 27″ IPS · 2560 × 1440 · 200 Гц — основное пространство для кода, браузера и дизайна.</p></article>
-          <article class="device-card pixel"><div class="monitor-preview vertical"><div class="monitor-preview-screen"><span>1080 × 1920</span><b>100 Hz</b></div></div><h3>Вертикальный второй монитор</h3><p>Full HD · 100 Гц — для документации, чатов, справки и дополнительных окон.</p></article>
-        </div>
-      </div>
-      <details class="profile-fold device-more"><summary><span>Остальные устройства</span><small>MacBook · Fedora laptop · смартфон</small></summary><div class="fold-content"><div class="device-catalog">
-        <article class="device-card pixel"><div class="device-mini-icon">AIR</div><div class="device-chip">APPLE / LAPTOP</div><h3>MacBook Air M1</h3><p>Apple Silicon M1 — компактный ноутбук для мобильной работы, веба и проверки интерфейсов в macOS.</p><div class="device-pills"><span>Apple M1</span><span>macOS</span><span>ARM</span></div></article>
-        <article class="device-card pixel"><div class="device-mini-icon">FED</div><div class="device-chip">ACER / LINUX</div><h3>Acer Aspire A315-53G</h3><p>Ноутбук на Fedora Linux для экспериментов с Linux-средой и разработки.</p><div class="spec-list compact"><div><span>Процессор</span><strong>Intel Core i3-7020U</strong></div><div><span>Память</span><strong>8 GB DDR4</strong></div><div><span>Накопитель</span><strong>250 GB M.2 SSD</strong></div><div><span>Система</span><strong>Fedora Linux</strong></div></div></article>
-        <article class="device-card pixel"><div class="device-mini-icon">S26 FE</div><div class="device-chip">SAMSUNG / PHONE</div><h3>Samsung Galaxy S26 FE</h3><p>Основной смартфон для повседневных задач, мобильной работы и проверки адаптивных интерфейсов.</p><div class="device-pills"><span>Android</span><span>One UI</span><span>Responsive</span></div></article>
-      </div></div></details>
-      
-      <div id="peripherals" class="peripheral-showcase pixel">
-        <div class="peripheral-intro">
-          <span class="device-chip">GPD / INPUT DEVICES</span>
-          <h3>Периферия и управление.</h3>
-          <p>Повседневный набор для работы и игр — без лишних подробностей о брендах.</p>
-        </div>
-        <div class="peripheral-current">
-          <span class="device-chip">MY CURRENT INPUT SETUP</span>
-          <div class="peripheral-current-grid">
-            <div><small>MAIN KEYBOARD</small><b>Keychron K3 Max</b><span>Low-profile · Brown switches</span></div>
-            <div><small>GAMING KEYPAD</small><b>AJAZZ AK029</b><span>30% · magnetic switches · USB · чёрно-жёлтая</span></div>
-            <div><small>MOUSE</small><b>Attack Shark R1</b><span>White · накладки сняты</span></div>
-            <div><small>GAMEPAD</small><b>Sony DualShock 4</b><span>Текущий контроллер</span></div>
-          </div>
-        </div>
-        
-        <div class="peripheral-footer"><span>MY INPUT PHILOSOPHY</span><b>Точность за столом. Свобода в игре.</b></div>
-      </div>
-    
+<section class="section resources-section" id="resources">
+ <div class="section-label"><span>04</span><span>COMMUNITY PICKS</span></div>
+ <div class="section-main"><h2 class="display-heading reveal">ХОРОШИЕ<br><span>ИНСТРУМЕНТЫ.</span></h2><p class="section-intro">Подборка сторонних программ из German'$ Code Team. Это рекомендации сообщества, а не список установленного софта.</p>
+ <div class="resource-grid">
+  <article><small>01 / WINDOWS</small><h3>System utilities</h3><p>PowerToys, Everything, Files, EarTrumpet и Ventoy — настройка системы, поиск и управление файлами.</p><a href="https://github.com/microsoft/PowerToys">PowerToys ↗</a><a href="https://www.voidtools.com/">Everything ↗</a><a href="https://github.com/files-community/Files">Files ↗</a><a href="https://github.com/ventoy/Ventoy">Ventoy ↗</a></article>
+  <article><small>02 / DEV & DOCS</small><h3>Developer tools</h3><p>Утилиты разработчика, инструменты для PDF и управления загрузками.</p><a href="https://github.com/DevToys-app/DevToys">DevToys ↗</a><a href="https://github.com/Stirling-Tools/Stirling-PDF">Stirling-PDF ↗</a><a href="https://github.com/FortoGraphy/prism-download-manager">Prism Download Manager ↗</a></article>
+  <article><small>03 / CONNECTIVITY</small><h3>Connect & share</h3><p>Обмен файлами, удалённый доступ, управление Android и сетевые инструменты.</p><a href="https://github.com/localsend/localsend">LocalSend ↗</a><a href="https://github.com/rustdesk/rustdesk">RustDesk ↗</a><a href="https://github.com/Genymobile/scrcpy">scrcpy ↗</a></article>
+  <article><small>04 / LINUX & MEDIA</small><h3>Everyday utilities</h3><p>Инструменты приватности, записи экрана и настройки рабочего стола Linux.</p><a href="https://github.com/gorhill/uBlock">uBlock Origin ↗</a><a href="https://getsharex.com/">ShareX ↗</a><a href="https://github.com/ubuntu/dash-to-dock">Dash to Dock ↗</a></article>
+ </div><a class="community-link" href="https://t.me/g_code_team/115" target="_blank" rel="noopener">Полная подборка в Telegram German'$ Code Team <span>↗</span></a>
+ </div>
 </section>
-
-<section id="cases" class="gpd-section">
-
-      <div class="section-heading"><p class="section-kicker">07 / КЕЙСЫ</p><h2>Проекты, решения и эксперименты.</h2><p class="section-copy">Коротко разбираю задачу, принятые решения и то, что получилось. Без выдуманных метрик и красивых цифр из воздуха.</p></div>
-      <div class="case-grid">
-        <article class="case-study pixel"><div class="case-number">CASE / 01</div><h3>School Calc</h3><p class="case-lead">Школьные оценки — без лишнего шума.</p><div class="case-row"><span>Задача</span><p>Сделать понятный калькулятор с разными системами оценивания, чтобы результат был виден сразу.</p></div><div class="case-row"><span>Решение</span><p>Упор на короткий путь до результата, ясные состояния интерфейса и отсутствие сохранения списка оценок после перезагрузки.</p></div><div class="case-outcome"><b>Фокус</b><span>Простота · приватность · несколько шкал</span></div><a class="project-link" href="https://german-gpd.github.io/school-calc/" target="_blank" rel="noopener noreferrer">Посмотреть проект ↗</a></article>
-        <article class="case-study pixel"><div class="case-number">CASE / 02</div><h3>Cash Converter</h3><p class="case-lead">Данные, которые легко считывать.</p><div class="case-row"><span>Задача</span><p>Собрать конвертер валют и показателей в одном выразительном интерфейсе.</p></div><div class="case-row"><span>Решение</span><p>Собрать OLED-визуальную систему, подключить источники курсов, добавить локальную историю и графики динамики без собственного серверного API.</p></div><div class="case-outcome"><b>Фокус</b><span>Опубликован · источники данных · графики</span></div><a class="project-link" href="https://github.com/German-GPD/Cash-Converter" target="_blank" rel="noopener noreferrer">Исходный код ↗</a></article>
-        <article class="case-study pixel"><div class="case-number">CASE / 03</div><h3>GPD Portfolio</h3><p class="case-lead">Портфолио с собственным характером.</p><div class="case-row"><span>Задача</span><p>Показать проекты, навыки и контакты, не превращая сайт в бесконечную стену ссылок.</p></div><div class="case-row"><span>Решение</span><p>Пиксельная система, цветные акценты, адаптивные сетки, отдельные кейсы и уважение к настройке уменьшения анимации.</p></div><div class="case-outcome"><b>Фокус</b><span>Навигация · доступность · единый стиль</span></div><a class="project-link" href="https://github.com/German-GPD/about-german" target="_blank" rel="noopener noreferrer">Как устроен сайт ↗</a></article>
-        <article class="case-study pixel"><div class="case-number">CASE / 04 · ARCHIVED IDEA</div><h3>Games Tracker</h3><p class="case-lead">Единая игровая статистика с разных лаунчеров.</p><div class="case-row"><span>Идея</span><p>Разработать программу, которая собирала бы статистику игр с ПК — из Steam и других лаунчеров — и передавала данные на сервер для обработки.</p></div><div class="case-row"><span>Связка</span><p>Обработанная информация должна была поступать в German Games Library, чтобы связывать каталог игр с реальными данными пользователя.</p></div><div class="case-row"><span>Итог</span><p>Проект не сложился в полноценный работающий сервис. Идея осталась важным опытом проектирования системы из приложения, серверной обработки и веб-каталога.</p></div><div class="case-outcome"><b>Фокус</b><span>Сбор данных · лаунчеры · серверная архитектура</span></div></article>
-        <article class="case-study pixel"><div class="case-number">CASE / 05 · LIBRARY</div><h3>German'$ Games Library</h3><p class="case-lead">Игровая коллекция как самостоятельный продукт.</p><div class="case-row"><span>Задача</span><p>Сделать большую коллекцию игр удобной для просмотра, а не оставлять её длинным неструктурированным списком.</p></div><div class="case-row"><span>Решение</span><p>Отдельный каталог с обложками, алфавитной навигацией, категориями и поиском. Проект задуман как понятный личный архив.</p></div><div class="case-outcome"><b>Фокус</b><span>Каталог · визуальная навигация · личная коллекция</span></div><a class="project-link" href="https://german-gpd.github.io/german-games-library-/" target="_blank" rel="noopener noreferrer">Открыть библиотеку ↗</a></article>
-
-        <article class="case-study pixel"><div class="case-number">CASE / 06 · ARCHIVED PROJECT</div><h3>German Music Sync</h3><p class="case-lead">Одна музыкальная библиотека — Spotify и Яндекс Музыка.</p><div class="case-row"><span>Идея</span><p>Создать облачный сервис двусторонней синхронизации плейлистов между Spotify и Яндекс Музыкой. Пользователь продолжал бы слушать музыку в привычных приложениях на телефоне, компьютере, телевизоре и Яндекс Станции — без установки отдельного клиента на каждое устройство.</p></div><div class="case-row"><span>Что проработали</span><p>Архитектуру облачной синхронизации, подключение аккаунтов, сопоставление композиций между каталогами, обработку добавления и удаления треков, защиту от дубликатов и конфликтов.</p></div><div class="case-row"><span>Почему остановили</span><p>Главным препятствием стали ограничения Spotify API, включая требования к доступу для приложений в режиме разработки, а также отсутствие у Яндекс Музыки стабильного публичного API для полноценной интеграции. Неофициальные интерфейсы могут меняться без предупреждения. На такой основе нельзя гарантировать надёжную круглосуточную синхронизацию.</p></div><div class="case-row"><span>Результат</span><p>Удалось проработать рабочую концепцию и техническую схему продукта, но выпускать облачный сервис, который не сможет стабильно поддерживаться из-за внешних ограничений, не стали.</p></div><div class="case-outcome"><b>СТАТУС</b><span>Архивирован · исходный репозиторий скрыт · публичного релиза нет</span></div></article>
-
-        <article class="case-study pixel"><div class="case-number">CASE / 07 · EARLY DEVELOPMENT</div><h3>AERO7 GRAM</h3><p class="case-lead">Telegram в стиле Windows 7 Aero.</p><div class="case-row"><span>Идея</span><p>Создать отдельный Telegram-клиент с интерфейсом, вдохновлённым Windows 7: стеклянные элементы Aero, привычная оконная рамка и классическая компоновка мессенджера.</p></div><div class="case-row"><span>Целевая система</span><p>Только Windows 7 SP1 — как для x86 (32-bit), так и для x64 (64-bit). Совместимость с более новыми версиями Windows не является основной целью проекта.</p></div><div class="case-row"><span>Технический подход</span><p>Рассматривается нативное приложение на C++ и Qt 5.15 с интеграцией Telegram через TDLib. Подготовлены начальные файлы проекта, каркас окна и документация по сборке для Windows 7.</p></div><div class="case-row"><span>Текущий статус</span><p>Сборка TDLib вынесена в CI отдельно для x86 и x64, однако успешная авторизация ещё не подтверждена. Совместимость с Windows 7 SP1 также пока не доказана — проект остаётся ранней разработкой, а не готовым Telegram-клиентом.</p></div><div class="case-outcome"><b>ФОКУС</b><span>Early development · C++ / Qt · TDLib CI · compatibility unconfirmed</span></div><a class="project-link" href="https://github.com/German-GPD/aero7-gram" target="_blank" rel="noopener noreferrer">Репозиторий на GitHub ↗</a></article>
-      <article class="case-study pixel"><div class="case-number">CASE / 08 · WINDOWS UTILITY</div><h3>German OS Backup</h3><p class="case-lead">Резервные копии без облака и лишних аккаунтов.</p><div class="case-row"><span>Задача</span><p>Сделать локальный инструмент, который регулярно сохраняет выбранные папки и не уничтожает предыдущую копию при ошибке.</p></div><div class="case-row"><span>Решение</span><p>Сверка файлов, временные копии и атомарная замена, SHA-256, журнал, восстановление и управление нагрузкой.</p></div><div class="case-outcome"><b>РЕЛИЗ</b><span>Версия 1.4.3 · Windows 10/11 x64</span></div><a class="project-link" href="https://german-gpd.github.io/German-OS-Backup/">Сайт проекта ↗</a></article>
-        <article class="case-study pixel"><div class="case-number">CASE / 09 · WINDOWS DEVELOPMENT</div><h3>G_Tweaker</h3><p class="case-lead">Настройки Windows с возможностью отката.</p><div class="case-row"><span>Задача</span><p>Собрать понятную утилиту для системных настроек без непрозрачных «ускорителей» и необратимых действий.</p></div><div class="case-row"><span>Решение</span><p>Категории настроек, профили, предварительный просмотр, сохранение предыдущих значений и откат последнего изменения.</p></div><div class="case-outcome"><b>СТАТУС</b><span>Разработка · 17 обратимых настроек</span></div><a class="project-link" href="https://github.com/German-GPD/g_tweaker">Исходный код ↗</a></article>
-        <article class="case-study pixel"><div class="case-number">CASE / 10 · WEB + ANDROID</div><h3>Calculator</h3><p class="case-lead">Один калькулятор — браузер и Android.</p><div class="case-row"><span>Задача</span><p>Сделать научный калькулятор, который работает на телефоне и компьютере и не зависит от сети при вычислениях.</p></div><div class="case-row"><span>Решение</span><p>Собственный разбор выражений без eval, ограничения на ввод и вычисления, локальная история и автономные ресурсы Android.</p></div><div class="case-outcome"><b>ФОКУС</b><span>Парсер · офлайн · безопасность вычислений</span></div><a class="project-link" href="https://github.com/German-GPD/calculator">Исходный код ↗</a></article></div>
-    
+<section class="section contact-section" id="contact">
+ <div class="section-label"><span>05</span><span>FIND ME</span></div>
+ <div class="section-main"><h2 class="display-heading reveal">ДАВАЙ<br><span>НА СВЯЗИ.</span></h2><p class="section-intro">Основные площадки и остальные мои профили — в одном месте.</p>
+ <div class="contact-feature">
+  <a href="https://github.com/German-GPD" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg></span><span><small>CODE & PROJECTS</small><b>GitHub</b><em>German-GPD</em></span><strong>↗</strong></a>
+  <a href="https://t.me/german_gpd" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="m21 3-7 18-4-8-8-4 19-6ZM10 13l11-10"/></svg></span><span><small>PERSONAL</small><b>Telegram</b><em>@german_gpd</em></span><strong>↗</strong></a>
+  <a href="https://t.me/g_code_team" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24"><path d="m8 8-5 4 5 4m8-8 5 4-5 4m-2-9-4 10"/></svg></span><span><small>COMMUNITY</small><b>German'$ Code Team</b><em>Telegram group</em></span><strong>↗</strong></a>
+  <a href="https://www.youtube.com/@german_gpd" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span><small>VIDEO</small><b>YouTube</b><em>@german_gpd</em></span><strong>↗</strong></a>
+ </div>
+ <details class="all-links"><summary>Все площадки <span>10 LINKS +</span></summary><div class="social-grid">
+  <a href="https://t.me/redfox_g56">RedFox ↗</a><a href="https://discord.gg/mTkQtrHABz">Discord ↗</a><a href="https://www.tiktok.com/@dev.german">TikTok ↗</a><a href="https://www.instagram.com/german_gpd">Instagram ↗</a><a href="https://store.steampowered.com/">Steam ↗</a><a href="https://open.spotify.com/user/3122jc3ee3bcca6lar2jmgo3tmwe">Spotify ↗</a><a href="https://www.xbox.com/">Xbox ↗</a><a href="https://www.pinterest.com/german_gpd/">Pinterest ↗</a><a href="https://www.behance.net/german_gpd">Behance ↗</a><a href="https://t.me/german_gpd">Telegram ↗</a>
+ </div></details>
+ </div>
 </section>
-
-<section id="mini-game" class="gpd-section">
-
-      <div class="section-heading"><p class="section-kicker">08 / МИНИ-ИГРА</p><h2>GPD Pixel Run</h2><p class="section-copy">Пиксельный забег в духе классических endless runner. Перепрыгивай препятствия, набирай очки и побей свой рекорд.</p></div>
-      <div class="game-shell pixel">
-        <div class="game-top"><span class="game-status" id="gameStatus" aria-live="polite">ГОТОВ К ЗАБЕГУ</span><div class="game-scores"><span>СЧЁТ <b id="gameScore">00000</b></span><span>РЕКОРД <b id="gameBest">00000</b></span></div></div>
-        <canvas id="runnerCanvas" width="900" height="260" role="img" aria-label="Игровое поле GPD Pixel Run. Нажми пробел или кнопку ниже, чтобы начать и прыгать."></canvas>
-        <div class="game-controls"><button class="btn pixel" type="button" id="gameStart">▶ НАЧАТЬ</button><p>Пробел / ↑ / W — прыжок · на телефоне — нажми на игровое поле</p><button class="btn ghost pixel" type="button" id="gameMute" aria-pressed="false">ЗВУК: ВЫКЛ</button></div>
-      </div>
-    
-</section>
-
-<section id="math-lab" class="gpd-section">
-
-      <div class="section-heading"><p class="section-kicker">09 / МАТЕМАТИЧЕСКИЙ УГОЛОК</p><h2>У меня есть любимая функция. Да, это гипербола.</h2><p class="section-copy">Пока другие выбирают любимый цвет, я выбрал y = k/x. У каждого свои странности.</p></div>
-      <div class="math-lab pixel">
-        <div class="math-lab-intro"><span class="math-stamp">GPD / MATH.EXE</span><div><span class="math-eyebrow">ОСОБАЯ СИМПАТИЯ</span><div class="math-equation">y = <span>k</span>/<span class="math-x">x</span></div><p>Обратная пропорциональность. Простая формула — узнаваемый характер.</p></div><span class="math-doodle" aria-hidden="true">∿</span></div>
-        <div class="math-lab-grid">
-          <div class="math-plot-wrap">
-            <div class="math-plot-head"><b>ГРАФИК ФУНКЦИИ</b><span>k = 4 · МАСШТАБ: 1 ДЕЛЕНИЕ = 1</span></div>
-            <svg class="math-plot" viewBox="0 0 440 300" role="img" aria-label="График гиперболы y равно 4 делить на x с двумя ветвями в первой и третьей четвертях">
-              <defs><pattern id="mathGrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="1"/></pattern><linearGradient id="mathCurve" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58d6b0"/><stop offset="1" stop-color="#a18aff"/></linearGradient></defs>
-              <rect x="16" y="12" width="408" height="276" fill="url(#mathGrid)"/>
-              <path d="M16 150H424 M220 12V288" class="math-axis"/>
-              <path d="M416 145L424 150L416 155 M215 20L220 12L225 20" class="math-axis"/><path d="M44 146v8 M88 146v8 M132 146v8 M176 146v8 M264 146v8 M308 146v8 M352 146v8 M396 146v8 M216 18h8 M216 62h8 M216 106h8 M216 194h8 M216 238h8 M216 282h8" class="math-ticks"/>
-              <text x="408" y="139" class="math-axis-label">x</text><text x="230" y="24" class="math-axis-label">y</text><text x="228" y="166" class="math-axis-label">0</text>
-              <path d="M234 11.71 L239 48.11 L244 69.33 L249 83.24 L254 93.06 L259 100.36 L264 106.00 L269 110.49 L274 114.15 L279 117.19 L284 119.75 L289 121.94 L294 123.84 L299 125.49 L304 126.95 L309 128.25 L314 129.40 L319 130.44 L324 131.38 L329 132.24 L334 133.02 L339 133.73 L344 134.39 L349 134.99 L354 135.55 L359 136.07 L364 136.56 L369 137.01 L374 137.43 L379 137.82 L384 138.20 L389 138.54 L394 138.87 L399 139.18 L404 139.48 L409 139.76 L414 140.02 L419 140.27 L424 140.51" class="math-curve math-curve-positive"/>
-              <path d="M16 159.49 L21 159.73 L26 159.98 L31 160.24 L36 160.52 L41 160.82 L46 161.13 L51 161.46 L56 161.80 L61 162.18 L66 162.57 L71 162.99 L76 163.44 L81 163.93 L86 164.45 L91 165.01 L96 165.61 L101 166.27 L106 166.98 L111 167.76 L116 168.62 L121 169.56 L126 170.60 L131 171.75 L136 173.05 L141 174.51 L146 176.16 L151 178.06 L156 180.25 L161 182.81 L166 185.85 L171 189.51 L176 194.00 L181 199.64 L186 206.94 L191 216.76 L196 230.67 L201 251.89 L206 288.29" class="math-curve math-curve-negative"/>
-              <g class="math-points"><circle cx="44" cy="161" r="2.8"/><circle cx="88" cy="164.7" r="2.8"/><circle cx="132" cy="172" r="2.8"/><circle cx="176" cy="194" r="2.8"/><circle cx="198" cy="238" r="2.8"/><circle cx="242" cy="62" r="2.8"/><circle cx="264" cy="106" r="2.8"/><circle cx="308" cy="128" r="2.8"/><circle cx="352" cy="135" r="2.8"/><circle cx="396" cy="139" r="2.8"/></g>
-              <text x="286" y="111" class="math-curve-label">y = 4/x</text>
-              <text x="25" y="278" class="math-note">III ЧЕТВЕРТЬ</text><text x="329" y="34" class="math-note">I ЧЕТВЕРТЬ</text>
-            </svg>
-            <div class="math-legend"><span><i></i> График y = 4/x</span><span><i></i> Оси — асимптоты</span></div>
-          </div>
-          <div class="math-facts"><div class="math-facts-title"><b>СВОЙСТВА</b><span>КОРОТКО И ПО ДЕЛУ</span></div>
-            <table><tbody>
-              <tr><th>Область определения</th><td>x ≠ 0</td></tr>
-              <tr><th>Область значений</th><td>y ≠ 0</td></tr>
-              <tr><th>График</th><td>Гипербола</td></tr>
-              <tr><th>Центр симметрии</th><td>(0; 0)</td></tr>
-              <tr><th>Асимптоты</th><td>x = 0 и y = 0</td></tr>
-              <tr><th>Нули функции</th><td>Отсутствуют</td></tr>
-              <tr><th>Чётность</th><td>Нечётная</td></tr>
-              <tr><th>Непрерывность</th><td>(−∞; 0) и (0; +∞)</td></tr>
-              <tr><th>Монотонность при k &gt; 0</th><td>Убывает на каждом промежутке</td></tr>
-              <tr><th>Монотонность при k &lt; 0</th><td>Возрастает на каждом промежутке</td></tr>
-              <tr><th>Знак при k &gt; 0</th><td>Положительна в I, отрицательна в III</td></tr>
-              <tr><th>Знак при k &lt; 0</th><td>Положительна в II, отрицательна в IV</td></tr>
-              <tr><th>Расположение при k &gt; 0</th><td>I и III четверти</td></tr>
-              <tr><th>Расположение при k &lt; 0</th><td>II и IV четверти</td></tr>
-            </tbody></table>
-            <p class="math-footnote">Здесь k ≠ 0. Производная y′ = −k/x²: поэтому при k &gt; 0 график убывает, а при k &lt; 0 возрастает — отдельно на каждом промежутке области определения. Функция не ограничена сверху и снизу, экстремумов не имеет.</p>
-          </div>
-        </div>
-        <div class="math-bottomline"><span>НЕ ВСЕ ГЕРОИ НОСЯТ ПИШУЩИЕ РУЧКИ</span><span>y = k/x <b>♥</b></span></div>
-      </div>
-    
-</section>
-<section id="contact" class="gpd-section">
-
-      <div class="section-heading"><p class="section-kicker">10 / СВЯЗЬ</p><h2>Основные ссылки. Без лабиринта.</h2><p class="section-copy">Самое важное — в первом ряду. Остальные площадки не потерялись: они аккуратно собраны ниже.</p></div>
-      <div class="contact-primary">
-        <a class="contact pixel" href="https://t.me/german_gpd" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">TG</div><div><strong>Telegram</strong><span>Написать лично</span></div></a>
-        <a class="contact pixel" href="https://github.com/German-GPD" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">GH</div><div><strong>GitHub</strong><span>German-GPD</span></div></a>
-        <a class="contact pixel" href="https://t.me/g_code_team" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">DEV</div><div><strong>German'$ Code Team</strong><span>Моя Telegram-группа и проекты</span></div></a>
-        <a class="contact pixel" href="https://www.youtube.com/@german_gpd" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">YT</div><div><strong>YouTube</strong><span>@german_gpd</span></div></a>
-      </div>
-      
-      <details class="extra-links"><summary>Ещё мои площадки (10)</summary><div class="grid3">
-        <a class="contact pixel" href="https://t.me/german_gpd" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">TG</div><div><strong>Telegram</strong><span>@german_gpd</span></div></a>
-        <a class="contact pixel" href="https://t.me/redfox_g56" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">RF</div><div><strong>RedFox</strong><span>Telegram channel</span></div></a>
-        <a class="contact pixel" href="https://discord.gg/mTkQtrHABz" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">DC</div><div><strong>Discord</strong><span>Сервер сообщества</span></div></a>
-        <a class="contact pixel" href="https://www.tiktok.com/@dev.german" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">TT</div><div><strong>TikTok</strong><span>@dev.german</span></div></a>
-        <a class="contact pixel" href="https://www.instagram.com/german_gpd" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">IG</div><div><strong>Instagram</strong><span>@german_gpd</span></div></a>
-        <a class="contact pixel" href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">STM</div><div><strong>Steam</strong><span>Магазин игр</span></div></a>
-        <a class="contact pixel" href="https://open.spotify.com/user/3122jc3ee3bcca6lar2jmgo3tmwe" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">SP</div><div><strong>Spotify</strong><span>Мой профиль и музыка</span></div></a>
-        <a class="contact pixel" href="https://www.xbox.com/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">XB</div><div><strong>Xbox</strong><span>Платформа и игры</span></div></a>
-        <a class="contact pixel" href="https://www.pinterest.com/german_gpd/" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">PIN</div><div><strong>Pinterest</strong><span>@german_gpd · подборки и идеи</span></div></a>
-        <a class="contact pixel" href="https://www.behance.net/german_gpd" target="_blank" rel="noopener noreferrer"><div class="badge px" style="margin:0">BE</div><div><strong>Behance</strong><span>@german_gpd · портфолио</span></div></a>
-      </div></details>
-    
-</section>
-      <footer class="new-footer"><div class="footer-brand"><span class="brand-mark">G/</span><div><b>GERMAN / GPD</b><small>PERSONAL DIGITAL SPACE</small></div></div><div class="footer-links"><a href="https://github.com/German-GPD" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://t.me/german_gpd" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div><div class="footer-note">BUILT WITH CURIOSITY · <span id="year">2026</span></div></footer>
-    </div>
-  </main>
-</div>
-</body>
-</html>
+</main>
+<footer><a class="wordmark" href="#top"><span class="wordmark-icon">G<span>/</span></span><span>GERMAN <b>/</b> GPD</span></a><span>BUILT WITH CURIOSITY & CODE</span><span>© <span id="year">2026</span></span></footer>
+</body></html>

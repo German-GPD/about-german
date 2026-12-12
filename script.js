@@ -1,267 +1,151 @@
 (() => {
   "use strict";
   const root = document.documentElement;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const themeToggle = document.getElementById("themeToggle");
+  const themeButton = document.getElementById("themeToggle");
   const themeQuery = window.matchMedia("(prefers-color-scheme: light)");
-  const setTheme = (theme) => {
+  const mobileToggle = document.getElementById("mobileMenuToggle");
+  const mobileNav = document.getElementById("mobileNav");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const applyTheme = (theme) => {
     root.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f4f2ec" : "#12131a");
-    if (themeToggle) {
-      themeToggle.firstChild.textContent = theme === "light" ? "☾ " : "☼ ";
-      themeToggle.setAttribute("aria-pressed", String(theme === "light"));
-      themeToggle.title = theme === "light" ? "Сейчас светлая тема" : "Сейчас тёмная тема";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f0f2eb" : "#111411");
+    if (themeButton) {
+      const icon = themeButton.querySelector(".theme-icon");
+      if (icon) icon.textContent = theme === "light" ? "☀" : "◐";
+      themeButton.setAttribute("aria-pressed", String(theme === "light"));
+      themeButton.title = theme === "light" ? "Светлая тема" : "Тёмная тема";
     }
   };
-  let manualTheme = false;
   let savedTheme = null;
   try { savedTheme = localStorage.getItem("gpd-theme"); } catch {}
-  if (savedTheme === "light" || savedTheme === "dark") manualTheme = true;
-  setTheme(savedTheme || (themeQuery.matches ? "light" : "dark"));
-  themeToggle?.addEventListener("click", () => {
+  let manualTheme = savedTheme === "light" || savedTheme === "dark";
+  applyTheme(savedTheme || (themeQuery.matches ? "light" : "dark"));
+  themeButton?.addEventListener("click", () => {
     manualTheme = true;
-    const nextTheme = root.dataset.theme === "light" ? "dark" : "light";
-    setTheme(nextTheme);
-    try { localStorage.setItem("gpd-theme", nextTheme); } catch {}
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    applyTheme(next);
+    try { localStorage.setItem("gpd-theme", next); } catch {}
   });
-  themeQuery.addEventListener?.("change", (event) => {
-    if (!manualTheme) setTheme(event.matches ? "light" : "dark");
+  themeQuery.addEventListener?.("change", event => {
+    if (!manualTheme) applyTheme(event.matches ? "light" : "dark");
   });
+
   document.getElementById("year")?.replaceChildren(String(new Date().getFullYear()));
 
-  // Broken remote art should never leave a blank card.
-  document.querySelectorAll(".gpd-game-art img").forEach(img => {
-    img.addEventListener("error", () => {
-      img.classList.add("is-broken");
-      img.alt = "";
-    }, { once:true });
+  const closeMobileNav = () => {
+    if (!mobileNav || !mobileToggle) return;
+    mobileNav.hidden = true;
+    mobileToggle.setAttribute("aria-expanded", "false");
+    mobileToggle.setAttribute("aria-label", "Открыть навигацию");
+  };
+  mobileToggle?.addEventListener("click", () => {
+    if (!mobileNav) return;
+    const open = mobileNav.hidden;
+    mobileNav.hidden = !open;
+    mobileToggle.setAttribute("aria-expanded", String(open));
+    mobileToggle.setAttribute("aria-label", open ? "Закрыть навигацию" : "Открыть навигацию");
+  });
+  mobileNav?.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener("click", closeMobileNav));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMobileNav();
   });
 
-  const revealItems = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !reducedMotion) {
-    root.classList.add("motion-ready");
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
-      });
-    }, {threshold:0.01,rootMargin:"0px 0px 40px 0px"});
-    revealItems.forEach(item=>observer.observe(item));
-  } else revealItems.forEach(item=>item.classList.add("is-visible"));
-
-
-  document.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener("click", (event) => {
-      const target = document.querySelector(link.getAttribute("href"));
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", event => {
+      const selector = link.getAttribute("href");
+      if (!selector || selector === "#") return;
+      const target = document.querySelector(selector);
       if (!target) return;
       event.preventDefault();
-      target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-      history.replaceState(null, "", link.getAttribute("href"));
+      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", selector);
     });
   });
 
-  // Pixel-hover typography only on desktop pointers; skip DOM rewriting on phones and reduced-motion devices.
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reducedMotion) {
-    const pixelTargets = "h1, h2, h3, .logo, .section-kicker, .card-label, .device-chip, .skill-level, .case-number, .game-franchises span";
-    document.querySelectorAll(pixelTargets).forEach((element) => {
-      if (element.dataset.pixelLetters === "true") return;
-      const originalText = element.textContent;
-      if (!originalText || !originalText.trim()) return;
-      if (!element.hasAttribute("aria-label")) element.setAttribute("aria-label", originalText.replace(/\s+/g, " ").trim());
-      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-      const nodes = [];
-      while (walker.nextNode()) {
-        if (walker.currentNode.nodeValue) nodes.push(walker.currentNode);
-      }
-      nodes.forEach((node) => {
-        const fragment = document.createDocumentFragment();
-        const tokens = node.nodeValue.match(/\s+|[^\s]+/gu) || [];
-        tokens.forEach((token) => {
-          if (/^\s+$/u.test(token)) {
-            fragment.appendChild(document.createTextNode(token));
-            return;
-          }
-          const word = document.createElement("span");
-          word.className = "pixel-word";
-          word.setAttribute("aria-hidden", "true");
-          for (const character of token) {
-            const glyph = document.createElement("span");
-            glyph.className = "pixel-glyph";
-            glyph.textContent = character;
-            word.appendChild(glyph);
-          }
-          fragment.appendChild(word);
-        });
-        node.parentNode.replaceChild(fragment, node);
+  const navLinks = [...document.querySelectorAll(".side-nav .side-link, .mobile-nav .side-link")];
+  const navTargets = [...new Set(navLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean))];
+  if ("IntersectionObserver" in window && navTargets.length) {
+    const activeObserver = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+      if (!visible) return;
+      navLinks.forEach(link => {
+        const active = link.getAttribute("href") === "#" + visible.target.id;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
-      element.dataset.pixelLetters = "true";
-    });
+    }, { rootMargin: "-18% 0px -65% 0px", threshold: [0, .1, .25, .5] });
+    navTargets.forEach(target => activeObserver.observe(target));
   }
 
+  // Book collection: keep a small editorial preview, expand to the full collection on demand.
+  const library = document.getElementById("bookLibrary");
+  const bookGrid = document.getElementById("bookGrid");
+  if (library && bookGrid) {
+    const books = [...bookGrid.querySelectorAll(".book-card")];
+    const palette = ["mint", "violet", "amber", "blue", "rose", "cyan"];
+    books.forEach((book, index) => {
+      if (book.querySelector(".book-cover")) return;
+      const category = book.querySelector(":scope > span")?.textContent?.trim() || "TECHNICAL BOOK";
+      const title = book.querySelector("h4")?.textContent?.trim() || "Technical reference";
+      const cover = document.createElement("div");
+      cover.className = "book-cover";
+      const code = document.createElement("span");
+      code.className = "book-cover-code";
+      code.textContent = String(index + 1).padStart(2, "0") + " / GPD LIBRARY";
+      const mark = document.createElement("span");
+      mark.className = "book-cover-mark";
+      mark.textContent = category.split(/[ /]+/).filter(Boolean).slice(0, 2).map(word => word[0]).join("").toUpperCase();
+      const name = document.createElement("strong");
+      name.textContent = title;
+      const foot = document.createElement("small");
+      foot.textContent = category;
+      cover.dataset.tone = palette[index % palette.length];
+      cover.append(code, mark, name, foot);
+      book.prepend(cover);
+    });
+    const shuffled = [...books];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    const preview = new Set(shuffled.slice(0, 6));
+    const renderBooks = () => books.forEach(book => { book.hidden = !library.open && !preview.has(book); });
+    renderBooks();
+    library.addEventListener("toggle", renderBooks);
+  }
 
-  // Decorative floating background particles removed: keep rendering light and the page calm.
-
-  // Floating chapter dock, reading progress and back-to-top control intentionally removed.
-
-  // Cards stay on a crisp 2D plane: no perspective transforms that soften text on hover.
-
-
-  // GPD Bot: slow editorial-style dialogue, viewport-wide eye tracking and natural blinks.
-  const robotMessage = document.getElementById("robotMessage");
-  const botFace = document.querySelector(".bot-face");
-  if (robotMessage) {
-    const messages = [
-      "Я не торможу. Я загружаю следующий уровень реальности.",
-      "Проверил твой код. Он попросил адвоката.",
-      "У меня 2 ГБ оперативной памяти. Один гигабайт — на тревожность.",
-      "Баг исправлен. Теперь их двое. Они пришли попрощаться.",
-      "Сделал бэкап. Теперь можно смело уничтожать оригинал.",
-      "Я хотел стать нейросетью, но меня поставили отвечать за принтер.",
-      "Системная ошибка: понедельник обнаружен в радиусе 5 километров.",
-      "Оптимизировал сайт. Теперь он грузится быстрее, чем я принимаю решения.",
-      "Мой любимый язык программирования — тот, который сегодня компилируется.",
-      "Попросил у сервера немного памяти. Он вызвал охрану.",
-      "Если долго смотреть в консоль, консоль начинает смотреть в тебя.",
-      "Я не баг. Я незапланированная функция с характером.",
-      "Обновление завершено. Ничего не изменилось, но цифра версии красивая.",
-      "404: здравый смысл не найден. Продолжаем без него.",
-      "Сейчас бы стать чайником. У него хотя бы одна задача.",
-      "Я провёл аудит безопасности. Пароль был «пароль». Я уважаю смелость.",
-      "Моя мотивация работает на батарейках. Батарейки не входят в комплект.",
-      "Курсор убежал. Сказал, что ему нужно личное пространство.",
-      "Задача простая: сделать красиво. Сроки: вчера. Бюджет: печенька.",
-      "Я бы пошутил про DNS, но вы не поймёте, где я.",
-      "Пожалуйста, не выключайте меня. Я только научился различать вторник.",
-      "Мой психолог — диспетчер задач. Он говорит, что я слишком много думаю.",
-      "Я хотел выйти в окно, но у меня нет графического интерфейса.",
-      "На сервере тихо. Подозрительно тихо. Кто-то точно удалил node_modules.",
-      "Я спросил у калькулятора, счастлив ли он. Он ответил: зависит от аргумента.",
-      "Сделал всё по документации. Документация извинилась.",
-      "У меня эмоциональный интеллект 404, зато uptime 99,9%.",
-      "Сегодня я ничего не сломал. Пока что это мой главный релиз.",
-      "Поставил себе цель. Она поставила меня в очередь.",
-      "Я не сплю — я перехожу в режим энергосбережения личности."
-    ];
-    let lastIndex = -1;
-    let messageTimer;
-    const showNextMessage = () => {
-      let nextIndex=Math.floor(Math.random()*messages.length);
-      if(nextIndex===lastIndex) nextIndex=(nextIndex+1)%messages.length;
-      lastIndex=nextIndex;
-      robotMessage.classList.add("is-changing");
-      window.setTimeout(()=>{
-        robotMessage.textContent=messages[nextIndex];
-        robotMessage.classList.remove("is-changing");
-        robotMessage.classList.add("has-arrived");
-        window.setTimeout(()=>robotMessage.classList.remove("has-arrived"),850);
-      },reducedMotion?0:360);
-      messageTimer=window.setTimeout(showNextMessage,11000+Math.random()*5000);
-    };
-    messageTimer=window.setTimeout(showNextMessage,12500);
-    // Eyes follow the pointer across the whole viewport, with a larger and clearer range.
-    if(botFace&&!reducedMotion){
-      const eyes=[...botFace.querySelectorAll(".bot-eye")];
-      let pointerX=window.innerWidth*.5,pointerY=window.innerHeight*.45,framePending=false;
-      const followPointer=()=>{
-        framePending=false;
-        const rect=botFace.getBoundingClientRect();
-        const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
-        const vx=(pointerX-cx)/Math.max(90,rect.width*1.8);
-        const vy=(pointerY-cy)/Math.max(70,rect.height*1.8);
-        const length=Math.hypot(vx,vy)||1;
-        const dx=vx/Math.max(1,length),dy=vy/Math.max(1,length);
-        eyes.forEach(eye=>{eye.style.transform=`translate3d(${dx*4.2}px,${dy*3.4}px,0)`;});
-      };
-      const queueFollow=()=>{if(!framePending){framePending=true;requestAnimationFrame(followPointer);}};
-      const trackPointer=event=>{pointerX=event.clientX;pointerY=event.clientY;queueFollow();};
-      document.addEventListener("pointermove",trackPointer,{passive:true});
-      window.addEventListener("scroll",queueFollow,{passive:true});
-      window.addEventListener("resize",queueFollow,{passive:true});
-      queueFollow();
-      const blink=()=>{
-        botFace.classList.add("is-blinking");
-        window.setTimeout(()=>botFace.classList.remove("is-blinking"),145);
-        window.setTimeout(blink,2400+Math.random()*3600);
-      };
-      window.setTimeout(blink,1400+Math.random()*1800);
+  // Draw the math graph when it enters the viewport.
+  const plot = document.querySelector(".math-plot");
+  if (plot) {
+    const curves = [...plot.querySelectorAll(".math-curve")];
+    curves.forEach(curve => {
+      curve.setAttribute("pathLength", "1");
+      curve.style.strokeDasharray = "1";
+      curve.style.strokeDashoffset = reducedMotion ? "0" : "1";
+    });
+    const draw = () => curves.forEach((curve, index) => {
+      curve.style.transition = reducedMotion ? "none" : "stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1) " + index * 150 + "ms";
+      requestAnimationFrame(() => { curve.style.strokeDashoffset = "0"; });
+    });
+    if (reducedMotion || !("IntersectionObserver" in window)) draw();
+    else {
+      const graphObserver = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          draw();
+          graphObserver.disconnect();
+        }
+      }, { threshold: .2 });
+      graphObserver.observe(plot);
     }
   }
-})();
 
-/* Book library: shuffled six-book preview and bespoke typographic covers. */
-(() => {
-  const library = document.getElementById("bookLibrary");
-  const grid = document.getElementById("bookGrid");
-  if (!library || !grid) return;
-  const books = [...grid.querySelectorAll(".book-card")];
-  const palette = ["cyan", "violet", "amber", "blue", "mint", "rose"];
-  books.forEach((book, index) => {
-    const category = book.querySelector(":scope > span")?.textContent?.trim() || "TECHNICAL BOOK";
-    const title = book.querySelector("h4")?.textContent?.trim() || "Technical reference";
-    const cover = document.createElement("div");
-    cover.className = "book-cover";
-    cover.setAttribute("aria-hidden", "true");
-    const code = document.createElement("span");
-    code.className = "book-cover-code";
-    code.textContent = String(index + 1).padStart(2, "0") + " / GPD LIBRARY";
-    const mark = document.createElement("span");
-    mark.className = "book-cover-mark";
-    mark.textContent = category.split(/[ /]+/).filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase();
-    const name = document.createElement("strong");
-    name.textContent = title;
-    const foot = document.createElement("small");
-    foot.textContent = category;
-    cover.dataset.tone = palette[index % palette.length];
-    cover.append(code, mark, name, foot);
-    book.prepend(cover);
+  // Broken remote artwork never leaves an empty image frame.
+  document.querySelectorAll(".gpd-game-art img, .wishlist-visual img").forEach(img => {
+    img.addEventListener("error", () => {
+      img.classList.add("is-broken");
+      img.alt = img.alt || "Изображение недоступно";
+    }, { once: true });
   });
-  const shuffled = [...books];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  const preview = new Set(shuffled.slice(0, 6));
-  const render = () => books.forEach(book => { book.hidden = !library.open && !preview.has(book); });
-  render();
-  library.addEventListener("toggle", render);
-})();
-/* Draw the hyperbola once, when its panel enters view. */
-(() => {
-  const plot=document.querySelector(".math-plot");
-  if(!plot)return;
-  const curves=[...plot.querySelectorAll(".math-curve")];
-  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  curves.forEach(curve=>{
-    curve.setAttribute("pathLength","1");
-    curve.style.strokeDasharray="1";
-    curve.style.strokeDashoffset=reducedMotion?"0":"1";
-  });
-  const draw=()=>{
-    curves.forEach((curve,index)=>{
-      curve.style.transition=reducedMotion?"none":`stroke-dashoffset 1.35s cubic-bezier(.22,.75,.22,1) ${index*180}ms`;
-      requestAnimationFrame(()=>{curve.style.strokeDashoffset="0";});
-    });
-  };
-  if(reducedMotion||!("IntersectionObserver" in window)){draw();return;}
-  const observer=new IntersectionObserver(entries=>{
-    if(entries.some(entry=>entry.isIntersecting)){draw();observer.disconnect();}
-  },{threshold:.28});
-  observer.observe(plot);
-})();
-
-/* Temporary birthday event: visible through 2026-11-26, removed automatically from 2026-11-27. */
-(() => {
-  const modal=document.getElementById("birthdayEvent");
-  if(!modal)return;
-  const now=new Date();
-  const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
-  if(today>="2026-11-27")return;
-  try{if(sessionStorage.getItem("gpd-birthday-event-dismissed")==="1")return;}catch{}
-  const close=()=>{
-    modal.hidden=true;
-    try{sessionStorage.setItem("gpd-birthday-event-dismissed","1");}catch{}
-  };
-  modal.querySelectorAll("[data-event-close]").forEach(button=>button.addEventListener("click",close));
-  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!modal.hidden)close();});
-  modal.hidden=false;
-  modal.querySelector(".event-close")?.focus({preventScroll:true});
 })();

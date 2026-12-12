@@ -613,3 +613,17 @@ body :is(p,li,dd,dt,label,input,textarea,button){
  .animal-penguin{width:50px}
 }
 @media(prefers-reduced-motion:reduce){.ambient-animal{animation:none!important}}
+
+
+/* Expanded skills + software inventory */
+.stack-showcase{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stack-showcase .stack-feature{grid-column:1/-1}
+.stack-showcase .stack-card{min-height:360px}
+.tool-showcase>div{grid-template-columns:42px minmax(0,1fr) minmax(120px,auto);gap:22px}
+.tool-showcase .tool-note{display:block;margin-top:8px;color:#8f8e88;font:10px/1.6 var(--mono)}
+.tech-wordmark{display:inline-flex;align-items:center;gap:8px;padding:0 2px}
+.tech-wordmark small{font:8px var(--mono);letter-spacing:.08em;color:#8b8982;border:1px solid #494949;padding:4px 5px}
+.tech-item{flex-shrink:0}
+.marquee-track{animation-duration:100s}
+@media(max-width:900px){.stack-showcase{grid-template-columns:1fr 1fr}.stack-showcase .stack-feature{grid-column:1/-1}.tool-showcase>div{grid-template-columns:32px minmax(0,1fr)}.tool-showcase .tool-logos{grid-column:2;grid-row:auto}}
+@media(max-width:650px){.stack-showcase{grid-template-columns:1fr}.stack-showcase .stack-feature{grid-column:auto}.stack-showcase .stack-card{min-height:0}.tool-showcase>div{grid-template-columns:28px minmax(0,1fr);gap:12px}.tool-showcase .tool-logos{grid-column:2;grid-row:2}.tech-wordmark small{font-size:7px}}

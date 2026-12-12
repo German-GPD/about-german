@@ -33,13 +33,14 @@
   }));
 
   const navLinks = [...document.querySelectorAll(".topbar-nav .topbar-nav-link, .mobile-nav .side-link")];
-  const navTargets = [...new Set(navLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean))];
+  const navTargets = [...new Set([...navLinks.map(link => document.querySelector(link.getAttribute("href"))), document.getElementById("math-lab")].filter(Boolean))];
   if ("IntersectionObserver" in window && navTargets.length) {
     const observer = new IntersectionObserver(entries => {
       const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
       if (!visible) return;
       navLinks.forEach(link => {
-        const active = link.getAttribute("href") === "#" + visible.target.id;
+        const activeId = visible.target.id === "math-lab" ? "mini-game" : visible.target.id;
+        const active = link.getAttribute("href") === "#" + activeId;
         link.classList.toggle("active", active);
         if (active) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");

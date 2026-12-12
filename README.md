@@ -73,7 +73,7 @@ python -m http.server 8000
 ```text
 about-german/
 ├── index.html   # страница и контент
-├── style.css    # визуальная система и адаптивность
+├── site.css     # новая визуальная система и адаптивность
 ├── script.js    # интерфейс и интерактивность
 ├── game.js      # логика мини-игры
 ├── LICENSE

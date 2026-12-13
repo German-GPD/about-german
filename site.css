@@ -1168,3 +1168,8 @@ footer{width:min(100%,var(--content-width));margin-inline:auto;flex-wrap:wrap;ro
 @media(prefers-reduced-motion:reduce){
   .pixel-rainbow,.section .ambient-animal,.animal-eye,.hero-eagle{animation:none!important}
 }
+
+
+/* STACK HOVER — keep the original grayscale-to-brand-color icon behavior only. */
+.stack-showcase article::before{display:none!important;content:none!important}
+.stack-showcase article:hover{background:#242424}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#343434" stroke-width="1"/></pattern><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#171717"/><stop offset="1" stop-color="#202020"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#fade)"/><rect width="1200" height="630" fill="url(#grid)" opacity=".72"/>
+<path d="M60 72H1140" stroke="#454545"/><path d="M60 558H1140" stroke="#454545"/>
+<text x="60" y="52" fill="#aaa" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">INDEPENDENT DIGITAL SPACE</text>
+<text x="60" y="190" fill="#f1f0ed" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="2">GERMAN <tspan fill="#a5a39f">/</tspan> GPD</text>
+<text x="55" y="330" fill="#f1f0ed" font-family="Arial,sans-serif" font-size="96" font-weight="800" letter-spacing="-6">СОЗДАЮ</text>
+<text x="55" y="430" fill="#f1f0ed" font-family="Arial,sans-serif" font-size="96" font-weight="800" letter-spacing="-6">ЦИФРОВЫЕ</text>
+<text x="60" y="505" fill="#a5a39f" font-family="Arial,sans-serif" font-size="25">Проекты · код · интерфейсы · эксперименты</text>
+<g transform="translate(815 105)"><path d="M0 180L62 122 119 95 185 50 235 74 280 30 330 76 386 91 430 148 376 134 342 175 294 152 249 200 205 171 163 212 112 177 66 221Z" fill="#e9e8e4" opacity=".96"/><path d="M250 72L284 10 312 77 289 107Z" fill="#e9e8e4"/><path d="M310 110L365 94 342 128Z" fill="#e9e8e4"/><path d="M98 183L40 258 145 222Z" fill="#e9e8e4"/></g>
+<rect x="60" y="580" width="8" height="8" fill="#c8f36b"/><text x="82" y="591" fill="#777" font-family="monospace" font-size="14" letter-spacing="2">GERMAN-GPD.GITHUB.IO</text>
+</svg>

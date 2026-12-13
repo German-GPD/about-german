@@ -845,3 +845,326 @@ footer{
 @media(prefers-reduced-motion:reduce){
   .section .ambient-animal,.animal-eye{animation:none!important}
 }
+
+
+/* LAYOUT AUDIT — consistent rhythm, resilient grids and safe responsive spacing */
+:root{
+  --space-section:clamp(76px,8.2vw,124px);
+  --space-content:clamp(20px,2.4vw,34px);
+  --page-gutter:clamp(24px,4.6vw,76px);
+}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,canvas{max-width:100%}
+:is(.section,.hero,.section-main,.about-copy,.bot-panel,.stack-showcase,.stack-card,
+.tool-list,.resource-grid,.contact-feature,.all-links,.social-grid,.game-shell){
+  min-width:0;
+}
+:is(.section-main,.about-copy,.bot-message,.stack-feature,.stack-card,
+.tool-showcase>div,.resource-grid article,.contact-feature>a){
+  overflow-wrap:anywhere;
+}
+
+/* Header: avoid squeezing navigation into the logo and GitHub link. */
+.topbar{gap:clamp(16px,2.4vw,36px)}
+.topbar nav{min-width:0;flex-wrap:wrap;justify-content:center}
+.topbar nav a{white-space:nowrap}
+.header-github{flex:none;white-space:nowrap}
+
+/* Hero: let content determine height instead of forcing items into one viewport. */
+.hero{
+  min-height:max(680px,calc(100svh - 76px));
+  padding:clamp(26px,3.2vw,44px) var(--page-gutter) 22px;
+  gap:clamp(24px,4vh,44px);
+}
+.hero-meta,.hero-index{flex-wrap:wrap;align-items:center;row-gap:8px}
+.hero-content{
+  width:100%;
+  min-width:0;
+  padding:clamp(38px,6vh,72px) 0 clamp(28px,4vh,46px);
+}
+.hero-title{
+  max-width:100%;
+  font-size:clamp(64px,11.2vw,184px);
+  line-height:1.08;
+  overflow-wrap:normal;
+}
+.title-line{padding:.015em 0 .075em}
+.title-last{min-width:0;flex-wrap:wrap;gap:clamp(10px,1.8vw,24px)}
+.hero-bottom{
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:22px 32px;
+  margin-top:clamp(28px,4vw,44px);
+}
+.hero-bottom>p{flex:1 1 300px;min-width:min(100%,260px)}
+.hero-links{flex:0 1 auto;min-width:0}
+.hero-eagle{pointer-events:none}
+.tech-marquee{flex:none}
+.marquee-heading{align-items:center;flex-wrap:wrap;row-gap:7px}
+.marquee-window{min-width:0}
+.hero-index{padding-top:6px}
+
+/* Every section uses the same outer rhythm and a non-sticky index column. */
+.section{
+  align-items:start;
+  grid-template-columns:minmax(92px,140px) minmax(0,1fr);
+  gap:clamp(24px,3.8vw,58px);
+  padding:var(--space-section) var(--page-gutter) clamp(112px,12vw,148px);
+}
+.section-label{
+  position:static;
+  top:auto;
+  height:auto;
+  min-width:0;
+  padding-top:8px;
+  line-height:1.5;
+  flex-wrap:wrap;
+  gap:8px 12px;
+}
+.section-main{
+  width:100%;
+  min-width:0;
+  display:grid;
+  align-content:start;
+  justify-items:stretch;
+  row-gap:var(--space-content);
+}
+.display-heading{
+  width:fit-content;
+  max-width:100%;
+  margin:0;
+  font-size:clamp(48px,6.8vw,104px);
+  line-height:1.08;
+  overflow-wrap:anywhere;
+  hyphens:auto;
+}
+.display-heading::after{margin-top:clamp(10px,1.3vw,18px)}
+.section-intro{
+  max-width: min(100%,720px);
+  margin:0;
+  line-height:1.8;
+}
+
+/* Profile columns: title, copy and bot occupy explicit non-overlapping tracks. */
+.about-section .section-main{
+  grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);
+  align-items:start;
+  column-gap:clamp(24px,3.5vw,54px);
+  row-gap:26px;
+}
+.about-section .display-heading{grid-column:1/-1;margin:0}
+.about-section .about-copy{
+  grid-column:1;
+  grid-row:2;
+  width:100%;
+  max-width:680px;
+  padding:0;
+}
+.about-section .bot-panel{
+  grid-column:2;
+  grid-row:2;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  height:auto;
+  align-self:stretch;
+  margin:0;
+}
+.bot-middle{
+  grid-template-columns:minmax(58px,72px) minmax(0,1fr) 18px;
+  gap:clamp(12px,1.6vw,20px);
+  padding:clamp(16px,2vw,22px);
+}
+.bot-message{min-width:0}
+.bot-message p{overflow-wrap:anywhere}
+.mini-game{min-width:0}
+.game-shell{width:100%;max-width:100%;overflow:hidden}
+.game-top,.game-controls{flex-wrap:wrap;gap:10px}
+.game-scores{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Stack cards: flexible content height, consistent inner spacing, no forced empty blocks. */
+.stack-overview{margin:0;padding:clamp(18px,2.2vw,28px) 0}
+.stack-showcase{
+  width:100%;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  margin:0;
+}
+.stack-showcase .stack-feature,
+.stack-showcase .stack-card{
+  min-width:0;
+  min-height:0;
+  height:100%;
+  padding:clamp(22px,2.8vw,38px);
+}
+.stack-showcase .stack-feature{grid-column:1/-1}
+.stack-card-top{flex-wrap:wrap;align-items:flex-start;row-gap:8px}
+.stack-feature-body{min-width:0;align-items:center;gap:clamp(18px,2.8vw,40px)}
+.stack-feature-copy{min-width:0;max-width:100%}
+.stack-feature .stack-art{min-width:0;max-width:100%}
+.stack-card-art{max-width:100%}
+.stack-showcase h3{max-width:100%;overflow-wrap:anywhere}
+.stack-showcase p{max-width:62ch}
+.stack-logos{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.stack-logos span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.stack-card-index{pointer-events:none}
+
+/* Tool rows: logos wrap beneath copy before they can squeeze the text column. */
+.tool-list{width:100%;min-width:0;margin:0}
+.tool-showcase>div{
+  grid-template-columns:36px minmax(0,1fr) minmax(104px,auto);
+  align-items:center;
+  gap:clamp(12px,2vw,24px);
+  min-height:0;
+  padding:clamp(18px,2.1vw,26px) 4px;
+}
+.tool-showcase>div>div{min-width:0}
+.tool-showcase h3{line-height:1.35;overflow-wrap:anywhere}
+.tool-showcase p{overflow-wrap:anywhere}
+.tool-logos{min-width:0;max-width:100%;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px}
+.tool-logos img{flex:none}
+
+/* Resource and contact grids use equal tracks and content-driven height. */
+.resource-grid,.contact-feature{width:100%;min-width:0;align-items:stretch}
+.resource-grid article{
+  min-width:0;
+  min-height:0;
+  padding:clamp(20px,2.5vw,32px);
+}
+.resource-grid article>a{overflow-wrap:anywhere}
+.community-link{align-items:flex-start;flex-wrap:wrap;line-height:1.6}
+.contact-feature>a{
+  min-width:0;
+  min-height:96px;
+  padding:clamp(16px,2vw,23px);
+  gap:clamp(12px,1.6vw,18px);
+}
+.contact-feature>a>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.contact-feature b{overflow-wrap:anywhere}
+.contact-feature strong{flex:none}
+.all-links{margin-top:clamp(18px,2.4vw,26px)}
+.all-links summary{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px}
+.social-grid{grid-template-columns:repeat(3,minmax(0,1fr));padding:0 16px 16px}
+.social-grid a{min-width:0;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.social-grid a img{width:18px;height:18px;flex:none;object-fit:contain}
+footer{width:min(100%,var(--content-width));margin-inline:auto;flex-wrap:wrap;row-gap:12px}
+
+/* Tablet: collapse columns before the available content width gets tight. */
+@media(max-width:1050px){
+  .topbar{gap:14px}
+  .topbar nav{gap:10px}
+  .section{grid-template-columns:92px minmax(0,1fr);gap:24px}
+  .about-section .section-main{grid-template-columns:minmax(0,1fr)}
+  .about-section .about-copy{grid-column:1;grid-row:2}
+  .about-section .bot-panel{grid-column:1;grid-row:3;max-width:760px}
+  .stack-showcase .stack-card,.stack-showcase .stack-feature{padding:24px}
+  .tool-showcase>div{grid-template-columns:32px minmax(0,1fr)}
+  .tool-showcase .tool-logos{grid-column:2;grid-row:2;justify-content:flex-start;margin-top:10px}
+}
+
+/* Compact navigation and single-column content on narrow screens. */
+@media(max-width:820px){
+  .topbar{height:64px;padding-inline:20px}
+  .topbar nav,.header-github{display:none}
+  .menu-toggle{display:block;flex:none}
+  .mobile-menu{top:64px}
+  .hero{min-height:0;padding:22px 20px 18px;gap:26px}
+  .hero-content{padding:42px 0 30px}
+  .hero-title{font-size:clamp(46px,11.5vw,94px);line-height:1.12}
+  .hero-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-top:28px}
+  .hero-bottom>p{max-width:540px;flex:none}
+  .hero-index{gap:8px 18px}
+  .section{
+    display:block;
+    padding:72px 20px 108px;
+  }
+  .section-label{margin:0 0 22px;padding:0}
+  .section-main{display:grid;row-gap:22px}
+  .display-heading{font-size:clamp(44px,9vw,76px);line-height:1.12}
+  .about-section .section-main{display:grid;grid-template-columns:minmax(0,1fr);row-gap:22px}
+  .about-section .display-heading{grid-column:1;margin:0}
+  .about-section .about-copy{grid-column:1;grid-row:auto}
+  .about-section .bot-panel{grid-column:1;grid-row:auto;margin-top:4px}
+  .stack-showcase{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stack-showcase .stack-feature{grid-column:1/-1}
+  .stack-showcase .stack-card,.stack-showcase .stack-feature{padding:22px}
+  .tool-showcase>div{grid-template-columns:30px minmax(0,1fr);gap:12px}
+  .tool-showcase .tool-logos{grid-column:2;grid-row:2}
+  .resource-grid,.contact-feature{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer{padding:24px 20px}
+}
+
+/* Phone: generous vertical rhythm and no side-by-side controls that collide. */
+@media(max-width:560px){
+  .hero-meta,.hero-index{font-size:7px;letter-spacing:.035em}
+  .hero-meta span,.hero-index span{max-width:100%;overflow-wrap:anywhere}
+  .hero-meta span:last-child{text-align:right}
+  .hero-title{font-size:clamp(42px,12.2vw,68px);letter-spacing:-.045em}
+  .title-last{gap:10px}
+  .pixel-rainbow{grid-template-columns:repeat(4,6px);grid-auto-rows:6px;gap:2px}
+  .hero-links{width:100%;flex-wrap:wrap}
+  .button{min-height:44px;height:auto;padding:12px 14px}
+  .tech-marquee{margin-inline:-20px}
+  .marquee-heading{padding:10px 20px}
+  .marquee-heading span{max-width:100%;font-size:7px}
+  .section{padding:64px 18px 100px}
+  .section-label{margin-bottom:18px;font-size:7px}
+  .section-main{row-gap:18px}
+  .display-heading{font-size:clamp(38px,10vw,58px);line-height:1.16}
+  .section-intro{font-size:12px;line-height:1.75}
+  .about-section .section-main{row-gap:18px}
+  .about-copy p{font-size:12px;line-height:1.8}
+  .bot-top{padding:12px;flex-wrap:wrap}
+  .bot-middle{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:14px}
+  .robot{width:46px;height:48px}
+  .bot-message small{font-size:7px;overflow-wrap:anywhere}
+  .bot-message p{font-size:12px}
+  .stack-showcase{grid-template-columns:minmax(0,1fr)}
+  .stack-showcase .stack-feature{grid-column:1}
+  .stack-showcase .stack-card,.stack-showcase .stack-feature{padding:20px}
+  .stack-showcase .stack-feature h3,.stack-showcase .stack-card h3{font-size:25px;line-height:1.25}
+  .stack-feature-body{display:flex;flex-direction:column;align-items:stretch}
+  .stack-feature .stack-art{width:100%;height:auto;min-height:96px}
+  .stack-card-art{margin:18px 0;height:64px}
+  .stack-logos span{font-size:10px}
+  .tool-showcase>div{grid-template-columns:24px minmax(0,1fr);gap:10px;padding:18px 0}
+  .tool-showcase h3{font-size:14px}
+  .tool-showcase p{font-size:11px;line-height:1.65}
+  .tool-showcase .tool-logos{gap:8px}
+  .tool-logos img{width:23px;height:23px}
+  .tool-showcase .tool-note{font-size:8px;line-height:1.6}
+  .resource-grid,.contact-feature{grid-template-columns:minmax(0,1fr)}
+  .resource-grid article{padding:20px}
+  .contact-feature>a{min-height:82px;padding:15px}
+  .contact-feature b{font-size:15px}
+  .contact-feature em{font-size:9px}
+  .social-grid{grid-template-columns:minmax(0,1fr)}
+  .social-grid a{min-height:44px}
+  .community-link{font-size:10px}
+  .section:has(.ambient-animal){padding-bottom:96px}
+  .section .ambient-animal{width:27px!important;max-width:27px;bottom:14px!important}
+  .section .animal-frog,.section .animal-dino,.section .animal-axolotl,.section .animal-penguin{right:calc(16px + 31px)!important}
+  .section .animal-cat,.section .animal-parrot{right:calc(16px + 62px)!important}
+  footer{gap:10px 18px;padding:22px 18px;font-size:7px}
+}
+
+/* Very narrow devices: prevent labels, scores and action buttons from colliding. */
+@media(max-width:380px){
+  .hero-title{font-size:clamp(38px,11.5vw,46px)}
+  .hero-meta,.hero-index{font-size:6px}
+  .hero-meta span:last-child{max-width:46%;text-align:right}
+  .bot-middle{grid-template-columns:1fr}
+  .robot{display:none}
+  .tool-number{font-size:8px}
+  .stack-card-top{font-size:7px}
+  .contact-feature>a{gap:10px}
+  .contact-icon{width:38px;height:38px}
+  .contact-icon img{width:22px;height:22px}
+  .section .ambient-animal{width:24px!important;max-width:24px}
+}
+
+/* Keep keyboard focus and motion settings intact after responsive overrides. */
+@media(prefers-reduced-motion:reduce){
+  .pixel-rainbow,.section .ambient-animal,.animal-eye,.hero-eagle{animation:none!important}
+}

@@ -744,3 +744,104 @@ footer{
 @media(max-width:900px){.ambient-animal{opacity:.78}.animal-extra{width:56px}.animal-fox,.animal-bee,.animal-axolotl{left:16px;top:24px}.animal-frog,.animal-turtle,.animal-bird{left:16px;bottom:24px}}
 @media(max-width:650px){.ambient-animal{width:48px;opacity:.72}.animal-extra{width:42px!important}.animal-fox,.animal-bee,.animal-axolotl{left:10px;top:18px}.animal-frog,.animal-turtle,.animal-bird{left:10px;bottom:18px}.animal-cat,.animal-parrot{right:12px;top:18px}.animal-dino,.animal-penguin{right:12px;bottom:18px}.section::before,.hero::before{transform:translateX(-50%) scale(.8)}}
 @media(prefers-reduced-motion:reduce){.ambient-animal,.animal-eye{animation:none!important}}
+
+
+/* PIXEL WORLD REFINEMENT — one accent language, no collisions */
+:root{
+  --pixel-coral:#ef887b;
+  --pixel-amber:#e9bd69;
+  --pixel-yellow:#e7d77d;
+  --pixel-mint:#8fc49a;
+  --pixel-blue:#83b7d6;
+  --pixel-lilac:#b09bd1;
+}
+
+/* Remove the floating rainbow noise; keep color attached to deliberate details. */
+.pixel-spectrum{display:none!important}
+.hero::after,.section::after{
+  height:1px;
+  background:linear-gradient(90deg,#454545 0%,#555 72%,#454545 100%);
+}
+.hero::before,.section::before{
+  width:4px;height:4px;bottom:-2px;
+  background:var(--pixel-yellow);
+  box-shadow:-6px 0 0 var(--pixel-coral),6px 0 0 var(--pixel-mint);
+}
+
+/* The hero mark becomes a compact 4×3 pixel signature. */
+.pixel-rainbow{
+  grid-template-columns:repeat(4,clamp(6px,.68vw,10px));
+  grid-auto-rows:clamp(6px,.68vw,10px);
+  gap:2px;
+  margin-left:clamp(4px,1vw,14px);
+  transform:rotate(-5deg);
+  align-self:center;
+}
+.pixel-rainbow i:nth-child(n+13){display:none}
+.pixel-rainbow i:nth-child(3n){opacity:.72}
+
+/* Marquee gets one short color marker instead of a second full-width rainbow. */
+.marquee-rainbow{
+  width:min(100%,156px);
+  height:3px;
+  gap:2px;
+  margin-left:clamp(24px,4.6vw,76px);
+}
+.marquee-rainbow i{height:3px;min-width:0;flex:1;animation:none!important;opacity:1!important}
+.marquee-rainbow i:nth-child(n+7){display:none}
+.marquee-rainbow i:nth-child(1){background:var(--pixel-coral)}
+.marquee-rainbow i:nth-child(2){background:var(--pixel-amber)}
+.marquee-rainbow i:nth-child(3){background:var(--pixel-yellow)}
+.marquee-rainbow i:nth-child(4){background:var(--pixel-mint)}
+.marquee-rainbow i:nth-child(5){background:var(--pixel-blue)}
+.marquee-rainbow i:nth-child(6){background:var(--pixel-lilac)}
+
+/* Reserve a real mascot lane at the bottom of each illustrated section.
+   Characters sit together as a small pixel crew, never over headings or cards. */
+.section:has(.ambient-animal){
+  padding-bottom:clamp(112px,12vw,156px);
+}
+.section .ambient-animal{
+  top:auto!important;
+  bottom:24px!important;
+  left:auto!important;
+  right:clamp(24px,4.6vw,76px)!important;
+  width:42px!important;
+  max-width:42px;
+  height:auto;
+  opacity:.92;
+  z-index:1;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.28));
+  animation:mascot-bob 6.5s ease-in-out infinite;
+}
+.section .animal-fox,.section .animal-bee,.section .animal-turtle,.section .animal-bird{right:clamp(24px,4.6vw,76px)!important}
+.section .animal-frog,.section .animal-dino,.section .animal-axolotl,.section .animal-penguin{right:calc(clamp(24px,4.6vw,76px) + 48px)!important}
+.section .animal-cat,.section .animal-parrot{right:calc(clamp(24px,4.6vw,76px) + 96px)!important}
+.section .animal-frog{animation-delay:-1.6s}
+.section .animal-cat{animation-delay:-3.2s}
+.section .animal-dino{animation-delay:-2.1s}
+.section .animal-axolotl{animation-delay:-3.7s}
+.section .animal-parrot{animation-delay:-1.1s}
+.section .animal-penguin{animation-delay:-2.8s}
+@keyframes mascot-bob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+.animal-eye{animation-duration:6.2s}
+@media(max-width:900px){
+  .section:has(.ambient-animal){padding-bottom:104px}
+  .section .ambient-animal{width:36px!important;max-width:36px;bottom:20px!important}
+  .section .animal-frog,.section .animal-dino,.section .animal-axolotl,.section .animal-penguin{right:calc(24px + 40px)!important}
+  .section .animal-cat,.section .animal-parrot{right:calc(24px + 80px)!important}
+}
+@media(max-width:650px){
+  .section:has(.ambient-animal){padding-bottom:88px}
+  .section .ambient-animal{width:30px!important;max-width:30px;bottom:16px!important}
+  .section .animal-frog,.section .animal-dino,.section .animal-axolotl,.section .animal-penguin{right:calc(16px + 34px)!important}
+  .section .animal-cat,.section .animal-parrot{right:calc(16px + 68px)!important}
+  .marquee-rainbow{margin-left:20px;width:108px}
+  .pixel-rainbow{grid-template-columns:repeat(4,6px);grid-auto-rows:6px;gap:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .section .ambient-animal,.animal-eye{animation:none!important}
+}

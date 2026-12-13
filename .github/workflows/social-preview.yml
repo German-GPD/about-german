@@ -31,4 +31,5 @@ jobs:
             exit 0
           fi
           git commit -m "Generate social preview PNG"
+          git pull --rebase origin main
           git push

@@ -662,3 +662,60 @@ footer .wordmark{font-family:var(--display)}
  .eyebrow,.hero-index,.section-label{font-size:6px}
  .stack-card-top,.marquee-heading,.tool-note{font-size:5px}
 }
+
+
+/* GERMAN / GPD — FINAL TYPE SYSTEM
+   Rubik Mono One: expressive display headlines.
+   JetBrains Mono: readable interface and content, variable weights.
+   Press Start 2P: intentionally rare playful pixel accents. */
+:root{
+  --display:'Rubik Mono One','Arial Black',sans-serif;
+  --mono:'JetBrains Mono',Consolas,monospace;
+  --pixel:'Press Start 2P',monospace;
+  --sans:var(--mono);
+}
+html,body,button,input,textarea,select{
+  font-family:var(--mono);
+}
+body{
+  font-weight:400;
+  font-synthesis:none;
+}
+.hero-title,.display-heading{
+  font-family:var(--display)!important;
+  font-weight:400;
+  letter-spacing:-.055em;
+  line-height:1.12;
+  text-wrap:balance;
+}
+h3,h4,
+.stack-showcase h3,.tool-list h3,.resource-grid h3,
+.contact-feature b{
+  font-family:var(--mono);
+  font-weight:700;
+  letter-spacing:-.035em;
+}
+.topbar nav a,.header-github,.button,
+.hero-bottom>p,.about-copy p,.section-intro,
+.stack-showcase p,.tool-list p,.resource-grid p,
+.contact-feature em,.community-link{
+  font-family:var(--mono);
+}
+.eyebrow,.hero-meta,.hero-index,.section-label,
+.stack-card-top,.tool-number,.resource-grid small,
+.contact-feature small,.marquee-heading,.tool-note,
+footer{
+  font-family:var(--mono);
+}
+.eyebrow,.hero-index,.section-label{font-size:9px}
+.tool-number,.stack-card-index,.resource-grid small,
+.contact-feature small{font-size:9px}
+.marquee-heading,.tool-note{font-size:9px}
+.pixel-tag,.pixel-label,.game-pixel-accent{
+  font-family:var(--pixel);
+}
+@media(max-width:650px){
+  .hero-title,.display-heading{line-height:1.16}
+  .eyebrow,.hero-index,.section-label{font-size:7px}
+  .marquee-heading,.tool-note{font-size:7px}
+}

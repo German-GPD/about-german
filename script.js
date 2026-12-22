@@ -6,8 +6,8 @@ function closeMenu(){if(!menu||!mobile)return;mobile.hidden=true;menu.setAttribu
 menu?.addEventListener('click',()=>{const open=mobile.hidden;mobile.hidden=!open;menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню')});
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=$(a.getAttribute('href'));if(!target)return;e.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'));closeMenu()}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-const reveal=$('.reveal');
 $('.stack-feature,.stack-card,.tool-list>div,.resource-grid article,.contact-feature>a').forEach(el=>el.classList.add('reveal'));
+const reveal=$('.reveal');
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.12});reveal.forEach(el=>io.observe(el))}else reveal.forEach(el=>el.classList.add('is-visible'));
 const topNav=$('.topbar nav'),topNavLinks=topNav?$$('a[href^="#"]',topNav):[];
 if(topNavLinks.length&&'IntersectionObserver'in window){
